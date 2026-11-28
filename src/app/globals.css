@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --text-primary: #1a202c;
+  --text-muted: #4a5568;
+  --accent-navy: #1e3a5f;
+  --border-subtle: #e2e8f0;
+}
+
+@theme inline {
+  --color-surface-primary: var(--bg-primary);
+  --color-surface-secondary: var(--bg-secondary);
+  --color-ink-primary: var(--text-primary);
+  --color-ink-muted: var(--text-muted);
+  --color-academic-navy: var(--accent-navy);
+  --color-academic-border: var(--border-subtle);
+
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  a {
+    color: var(--accent-navy);
+    text-underline-offset: 0.2em;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent-navy);
+    outline-offset: 2px;
+  }
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.45in 0.55in;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 9.25pt;
+    line-height: 1.38;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  nav,
+  aside,
+  .no-print {
+    display: none !important;
+  }
+
+  section {
+    padding-top: 0.7rem !important;
+    padding-bottom: 0.7rem !important;
+    border-color: #cbd5e1 !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  p,
+  ul,
+  ol,
+  dl {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Headings and subsection intros stay attached to following content */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .print-keep-with-next {
+    color: #000000 !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  h1 {
+    font-size: 19pt !important;
+    line-height: 1.15 !important;
+  }
+
+  h2 {
+    font-size: 13pt !important;
+    line-height: 1.25 !important;
+  }
+
+  h3 {
+    font-size: 10.25pt !important;
+    line-height: 1.28 !important;
+  }
+
+  h4 {
+    font-size: 9pt !important;
+    line-height: 1.28 !important;
+  }
+
+  /* Large containers flow naturally across pages */
+  article,
+  .print-flow {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  /* Small atomic units and heading + first-2-item anti-stub lead groups */
+  li,
+  tr,
+  .print-atomic,
+  .print-lead-group,
+  .print-avoid-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Chrome-safe multi-column layouts replacing CSS Grid in print */
+  .print-cols-2 {
+    display: block !important;
+    column-count: 2 !important;
+    column-gap: 1.1rem !important;
+  }
+
+  .print-cols-3 {
+    display: block !important;
+    column-count: 3 !important;
+    column-gap: 0.6rem !important;
+  }
+
+  .print-cols-2 > *,
+  .print-cols-3 > * {
+    display: inline-block !important;
+    width: 100% !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-bottom: 0.35rem !important;
+    vertical-align: top;
+  }
+
+  /* Compact table density in print */
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+    font-size: 8.4pt !important;
+    line-height: 1.33 !important;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  th,
+  td {
+    padding: 0.22rem 0.45rem !important;
+    border-color: #cbd5e1 !important;
+    color: #000000 !important;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+
+  a[href^="http"]:not([data-print-url-shown="true"])::after {
+    content: " (" attr(href) ")";
+    font-family: var(--font-mono);
+    font-size: 7.75pt;
+    color: #333333;
+    word-break: break-all;
+  }
+}

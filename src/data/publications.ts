@@ -1,0 +1,953 @@
+export type PublicationType = "journal" | "conference";
+
+export type PublicationTopic =
+  | "AI in Education"
+  | "Wearable Sensing & Health"
+  | "Privacy, Security & IoT"
+  | "Computer Vision & Signal Processing";
+
+export interface Publication {
+  id: string;
+  title: string;
+  authors: string[];
+  correspondingAuthor?: boolean;
+  firstAuthor?: boolean;
+  venue: string;
+  venueShort?: string;
+  year: number;
+  type: PublicationType;
+  volume?: string;
+  issue?: string;
+  pages?: string;
+  doi?: string;
+  indexing: string[];
+  jcrQuartile?: "JCR-Q1" | "JCR-Q2" | "JCR-Q3";
+  impactFactor?: number;
+  notes?: string;
+  topics: PublicationTopic[];
+}
+
+export const journalArticles: Publication[] = [
+  {
+    id: "j-2025-wu-cje",
+    title: "Multi-Use Learning Instance for Optimized Image Retrieval",
+    authors: ["Wu Hao", "Junqi Guo", "Bie Rongfang"],
+    venue: "Chinese Journal of Electronics",
+    venueShort: "CJE",
+    year: 2025,
+    type: "journal",
+    volume: "34",
+    issue: "3",
+    pages: "1002–1005",
+    doi: "10.23919/cje.2023.00.419",
+    indexing: ["SCI"],
+    jcrQuartile: "JCR-Q2",
+    impactFactor: 3,
+    topics: ["Computer Vision & Signal Processing"],
+  },
+  {
+    id: "j-2023-guo-cmc",
+    title:
+      "A Double-Compensation-Based Federated Learning Scheme for Data Privacy Protection in a Social IoT Scenario",
+    authors: ["Junqi Guo", "Xiong Qingyun", "Yang Minghui", "Zhao Ziyun"],
+    firstAuthor: true,
+    venue: "CMC-Computers, Materials & Continua",
+    venueShort: "CMC",
+    year: 2023,
+    type: "journal",
+    volume: "76",
+    issue: "1",
+    pages: "827–848",
+    doi: "10.32604/cmc.2023.036450",
+    indexing: ["SCI"],
+    jcrQuartile: "JCR-Q3",
+    impactFactor: 1.7,
+    topics: ["Privacy, Security & IoT"],
+  },
+  {
+    id: "j-2023-guo-puc",
+    title:
+      "Innovative Chest X-Ray Image Recognition Technique and Its Economic Value",
+    authors: ["Junqi Guo", "Li Yueli", "Wu Hao", "Wang Jun"],
+    firstAuthor: true,
+    venue: "Personal and Ubiquitous Computing",
+    venueShort: "PUC",
+    year: 2023,
+    type: "journal",
+    volume: "27",
+    issue: "4",
+    pages: "1551–1559",
+    indexing: ["EI", "CCF-Recommended"],
+    notes: "Journal recommended by the China Computer Federation (CCF)",
+    topics: ["Computer Vision & Signal Processing"],
+  },
+  {
+    id: "j-2022-guo-biosensors",
+    title:
+      "A Teenager Physical Fitness Evaluation Model Based on 1D-CNN with LSTM and Wearable Running PPG Recordings",
+    authors: [
+      "Junqi Guo",
+      "Wan Boxin",
+      "Zheng Siyu",
+      "Song Aohua",
+      "Huang Wenshan",
+    ],
+    firstAuthor: true,
+    venue: "Biosensors",
+    year: 2022,
+    type: "journal",
+    volume: "12",
+    issue: "4",
+    doi: "10.3390/bios12040202",
+    indexing: ["SCI"],
+    jcrQuartile: "JCR-Q1",
+    impactFactor: 5.7,
+    topics: ["Wearable Sensing & Health"],
+  },
+  {
+    id: "j-2022-guo-electronics",
+    title:
+      "A Virtual Reality and Online Learning Immersion Experience Evaluation Model Based on SVM and Wearable Recordings",
+    authors: [
+      "Junqi Guo",
+      "Wan Boxin",
+      "Wu Hao",
+      "Zhao Ziyun",
+      "Huang Wenshan",
+    ],
+    firstAuthor: true,
+    venue: "Electronics",
+    year: 2022,
+    type: "journal",
+    volume: "11",
+    issue: "9",
+    doi: "10.3390/electronics11091429",
+    indexing: ["SCI"],
+    jcrQuartile: "JCR-Q2",
+    impactFactor: 2.6,
+    topics: ["AI in Education", "Wearable Sensing & Health"],
+  },
+  {
+    id: "j-2021-guo-sensors",
+    title:
+      "An AI-Application-Oriented In-Class Teaching Evaluation Model by Using Statistical Modeling and Ensemble Learning",
+    authors: [
+      "Junqi Guo",
+      "Bai Ludi",
+      "Yu Zehui",
+      "Zhao Ziyun",
+      "Wan Boxin",
+    ],
+    firstAuthor: true,
+    venue: "Sensors",
+    year: 2021,
+    type: "journal",
+    volume: "21",
+    issue: "1",
+    doi: "10.3390/s21010241",
+    indexing: ["SCI"],
+    jcrQuartile: "JCR-Q2",
+    impactFactor: 3.7,
+    topics: ["AI in Education"],
+  },
+  {
+    id: "j-2021-guo-symmetry",
+    title:
+      "A Practical Privacy-Preserving Publishing Mechanism Based on Personalized k-Anonymity and Temporal Differential Privacy for Wearable IoT Applications",
+    authors: ["Junqi Guo", "Yang Minghui", "Wan Boxin"],
+    firstAuthor: true,
+    venue: "Symmetry",
+    year: 2021,
+    type: "journal",
+    volume: "13",
+    issue: "6",
+    doi: "10.3390/sym13061043",
+    indexing: ["SCI"],
+    jcrQuartile: "JCR-Q2",
+    impactFactor: 2.2,
+    topics: ["Privacy, Security & IoT", "Wearable Sensing & Health"],
+  },
+  {
+    id: "j-2020-guo-mta",
+    title:
+      "Blockchain-Enabled Digital Rights Management for Multimedia Resources of Online Education",
+    authors: [
+      "Junqi Guo",
+      "Li Chuyang",
+      "Zhang Guangzhi",
+      "Sun Yunchuan",
+      "Bie Rongfang",
+    ],
+    firstAuthor: true,
+    venue: "Multimedia Tools and Applications",
+    venueShort: "MTA",
+    year: 2020,
+    type: "journal",
+    volume: "79",
+    issue: "15–16",
+    pages: "9735–9755",
+    doi: "10.1007/s11042-019-08059-1",
+    indexing: ["SCI"],
+    jcrQuartile: "JCR-Q2",
+    impactFactor: 3,
+    topics: ["AI in Education", "Privacy, Security & IoT"],
+  },
+  {
+    id: "j-2020-guo-spe-foe",
+    title: "Field of Experts Optimization-Based Noisy Image Retrieval",
+    authors: [
+      "Junqi Guo",
+      "Shen Guicheng",
+      "Su Yichen",
+      "Zhao Jin",
+      "Wu Hao",
+      "Zhu Zhilin",
+    ],
+    firstAuthor: true,
+    venue: "Software: Practice and Experience",
+    venueShort: "SPE",
+    year: 2020,
+    type: "journal",
+    volume: "50",
+    issue: "11",
+    pages: "2110–2118",
+    doi: "10.1002/spe.2788",
+    indexing: ["SCI"],
+    jcrQuartile: "JCR-Q2",
+    impactFactor: 2.8,
+    topics: ["Computer Vision & Signal Processing"],
+  },
+  {
+    id: "j-2020-guo-sensors-shooting",
+    title:
+      "A Random Forest-Based Accuracy Prediction Model for Augmented Biofeedback in a Precision Shooting Training System",
+    authors: [
+      "Junqi Guo",
+      "Yang Lan",
+      "Umek Anton",
+      "Bie Rongfang",
+      "Tomazic Saso",
+      "Kos Anton",
+    ],
+    firstAuthor: true,
+    venue: "Sensors",
+    year: 2020,
+    type: "journal",
+    volume: "20",
+    issue: "16",
+    doi: "10.3390/s20164512",
+    indexing: ["SCI"],
+    jcrQuartile: "JCR-Q2",
+    impactFactor: 3.7,
+    topics: ["Wearable Sensing & Health"],
+  },
+  {
+    id: "j-2020-guo-spe-cognitive",
+    title:
+      "A Physiological Data-Driven Model for Learners' Cognitive Load Detection Using HRV-PRV Feature Fusion and Optimized XGBoost Classification",
+    authors: [
+      "Junqi Guo",
+      "Dai Yazhu",
+      "Wang Chixiang",
+      "Wu Hao",
+      "Xu Tianyou",
+      "Lin Kai",
+    ],
+    firstAuthor: true,
+    venue: "Software: Practice and Experience",
+    venueShort: "SPE",
+    year: 2020,
+    type: "journal",
+    volume: "50",
+    issue: "11",
+    pages: "2046–2064",
+    doi: "10.1002/spe.2730",
+    indexing: ["SCI"],
+    jcrQuartile: "JCR-Q2",
+    impactFactor: 2.8,
+    topics: ["AI in Education", "Wearable Sensing & Health"],
+  },
+  {
+    id: "j-2019-guo-comnet",
+    title:
+      "An XGBoost-Based Physical Fitness Evaluation Model Using Advanced Feature Selection and Bayesian Hyper-Parameter Optimization for Wearable Running Monitoring",
+    authors: [
+      "Junqi Guo",
+      "Yang Lan",
+      "Bie Rongfang",
+      "Yu Jiguo",
+      "Gao Yuan",
+      "Shen Yan",
+      "Kos Anton",
+    ],
+    firstAuthor: true,
+    venue: "Computer Networks",
+    year: 2019,
+    type: "journal",
+    volume: "151",
+    pages: "166–180",
+    doi: "10.1016/j.comnet.2019.01.026",
+    indexing: ["SCI"],
+    jcrQuartile: "JCR-Q1",
+    impactFactor: 5,
+    topics: ["Wearable Sensing & Health"],
+  },
+  {
+    id: "j-2019-yu-spe",
+    title:
+      "The Role of Superior Image Composition in Children's Analogical Reasoning",
+    authors: ["Yu Xiao", "Han Congcong", "Junqi Guo", "Chen Yinghe"],
+    correspondingAuthor: true,
+    venue: "Software: Practice and Experience",
+    venueShort: "SPE",
+    year: 2019,
+    type: "journal",
+    volume: "50",
+    issue: "11",
+    pages: "2082–2094",
+    doi: "10.1002/spe.2767",
+    indexing: ["SCI"],
+    jcrQuartile: "JCR-Q2",
+    impactFactor: 2.8,
+    topics: ["AI in Education", "Computer Vision & Signal Processing"],
+  },
+  {
+    id: "j-2019-wu-mva",
+    title:
+      "Weighted-Learning-Instance-Based Retrieval Model Using Instance Distance",
+    authors: [
+      "Wu Hao",
+      "Li Yueli",
+      "Xiong Jie",
+      "Bi Xiaohan",
+      "Zhang Linna",
+      "Bie Rongfang",
+      "Junqi Guo",
+    ],
+    correspondingAuthor: true,
+    venue: "Machine Vision and Applications",
+    venueShort: "MVA",
+    year: 2019,
+    type: "journal",
+    volume: "30",
+    issue: "1",
+    pages: "163–176",
+    doi: "10.1007/s00138-018-0988-x",
+    indexing: ["SCI"],
+    jcrQuartile: "JCR-Q3",
+    impactFactor: 2.5,
+    topics: ["Computer Vision & Signal Processing"],
+  },
+  {
+    id: "j-2018-wu-optik",
+    title:
+      "Optimized CNN Based Image Recognition Through Target Region Selection",
+    authors: [
+      "Wu Hao",
+      "Bie Rongfang",
+      "Junqi Guo",
+      "Meng Xin",
+      "Wang Shenling",
+    ],
+    correspondingAuthor: true,
+    venue: "Optik",
+    year: 2018,
+    type: "journal",
+    volume: "156",
+    pages: "772–777",
+    doi: "10.1016/j.ijleo.2017.11.153",
+    indexing: ["SCI"],
+    jcrQuartile: "JCR-Q2",
+    impactFactor: 3.1,
+    topics: ["Computer Vision & Signal Processing"],
+  },
+  {
+    id: "j-2017-wang-sensors",
+    title:
+      "Context Sensing System Analysis for Privacy Preservation Based on Game Theory",
+    authors: [
+      "Wang Shengling",
+      "Li Luyun",
+      "Sun Weiman",
+      "Junqi Guo",
+      "Bie Rongfang",
+      "Lin Kai",
+    ],
+    correspondingAuthor: true,
+    venue: "Sensors",
+    year: 2017,
+    type: "journal",
+    volume: "17",
+    issue: "2",
+    doi: "10.3390/s17020339",
+    indexing: ["SCI"],
+    jcrQuartile: "JCR-Q2",
+    impactFactor: 3.7,
+    topics: ["Privacy, Security & IoT"],
+  },
+  {
+    id: "j-2017-wu-optik",
+    title:
+      "CNN Refinement Based Object Recognition Through Optimized Segmentation",
+    authors: [
+      "Wu Hao",
+      "Bie Rongfang",
+      "Junqi Guo",
+      "Meng Xin",
+      "Zhang Chenyun",
+    ],
+    correspondingAuthor: true,
+    venue: "Optik",
+    year: 2017,
+    type: "journal",
+    volume: "150",
+    pages: "76–82",
+    doi: "10.1016/j.ijleo.2017.09.071",
+    indexing: ["SCI"],
+    jcrQuartile: "JCR-Q2",
+    impactFactor: 3.1,
+    topics: ["Computer Vision & Signal Processing"],
+  },
+  {
+    id: "j-2016-guo-jms",
+    title:
+      "Smartphone-Based Patients' Activity Recognition by Using a Self-Learning Scheme for Medical Monitoring",
+    authors: [
+      "Junqi Guo",
+      "Zhou Xi",
+      "Sun Yunchuan",
+      "Ping Gong",
+      "Zhao Guoxing",
+      "Li Zhuorong",
+    ],
+    firstAuthor: true,
+    venue: "Journal of Medical Systems",
+    venueShort: "JMS",
+    year: 2016,
+    type: "journal",
+    volume: "40",
+    issue: "6",
+    doi: "10.1007/s10916-016-0497-2",
+    indexing: ["SCI"],
+    jcrQuartile: "JCR-Q1",
+    impactFactor: 5.7,
+    topics: ["Wearable Sensing & Health"],
+  },
+];
+
+export const conferencePapers: Publication[] = [
+  {
+    id: "c-2024-zheng-smc",
+    title:
+      "Innovating Educational Assessment: A Hybrid TCN-LSTM Model for Knowledge Tracing",
+    authors: [
+      "Zheng Siyu",
+      "Xiong Qingyun",
+      "Li Yutong",
+      "Han Tianli",
+      "Junqi Guo",
+    ],
+    correspondingAuthor: true,
+    venue:
+      "IEEE International Conference on Systems, Man, and Cybernetics (SMC 2024)",
+    venueShort: "IEEE SMC",
+    year: 2024,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["AI in Education"],
+  },
+  {
+    id: "c-2023-guo-icann",
+    title:
+      "An Ensemble Scheme Based on the Optimization of TOPSIS and AdaBoost for In-Class Teaching Quality Evaluation",
+    authors: [
+      "Junqi Guo",
+      "Song Aohua",
+      "Bai Ludi",
+      "Zhao Ziyun",
+      "Zheng Siyu",
+    ],
+    firstAuthor: true,
+    venue:
+      "32nd International Conference on Artificial Neural Networks (ICANN 2023)",
+    venueShort: "ICANN",
+    year: 2023,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["AI in Education"],
+  },
+  {
+    id: "c-2023-zhao-icivc",
+    title:
+      "MMST-GCN+: A Multi-Modal ST-GCN+ for Computer-Aided Education by Introducing a Sensor Skeleton",
+    authors: [
+      "Zhao Ziyun",
+      "Song Aohua",
+      "Xiong Qingyun",
+      "Zheng Siyu",
+      "Junqi Guo",
+    ],
+    correspondingAuthor: true,
+    venue:
+      "8th International Conference on Image, Vision and Computing (ICIVC 2023)",
+    venueShort: "ICIVC",
+    year: 2023,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["AI in Education", "Computer Vision & Signal Processing"],
+  },
+  {
+    id: "c-2023-song-icivc",
+    title:
+      "A Hybrid CNN-LSTM Model for Video-Based Teaching Style Evaluation",
+    authors: ["Song Aohua", "Bai Ludi", "Xiong Qingyun", "Junqi Guo"],
+    correspondingAuthor: true,
+    venue:
+      "8th International Conference on Image, Vision and Computing (ICIVC 2023)",
+    venueShort: "ICIVC",
+    year: 2023,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["AI in Education", "Computer Vision & Signal Processing"],
+  },
+  {
+    id: "c-2022-song-icbaie",
+    title:
+      "Improving Classroom Object Detection with Bootstrapped Semi-Supervised Learning",
+    authors: ["Song Aohua", "Zhao Ziyun", "Xiong Qingyun", "Junqi Guo"],
+    correspondingAuthor: true,
+    venue:
+      "3rd International Conference on Big Data, Artificial Intelligence and Internet of Things Engineering (ICBAIE 2022)",
+    venueShort: "ICBAIE",
+    year: 2022,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["AI in Education", "Computer Vision & Signal Processing"],
+  },
+  {
+    id: "c-2022-song-cvidl",
+    title: "Lightweight the Focus module in YOLOv5 by Dilated Convolution",
+    authors: ["Song Aohua", "Zhao Ziyun", "Xiong Qingyun", "Junqi Guo"],
+    correspondingAuthor: true,
+    venue:
+      "3rd International Conference on Computer Vision, Image and Deep Learning and International Conference on Computer Engineering and Applications (CVIDL and ICCEA 2022)",
+    venueShort: "CVIDL / ICCEA",
+    year: 2022,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["Computer Vision & Signal Processing"],
+  },
+  {
+    id: "c-2021-wang-aied",
+    title:
+      "AI-Powered Teaching Behavior Analysis by Using 3D-MobileNet and Statistical Optimization",
+    authors: ["Wang Ruhan", "Lyu Jiahao", "Xiong Qingyun", "Junqi Guo"],
+    correspondingAuthor: true,
+    venue:
+      "22nd International Conference on Artificial Intelligence in Education (AIED 2021)",
+    venueShort: "AIED",
+    year: 2021,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["AI in Education", "Computer Vision & Signal Processing"],
+  },
+  {
+    id: "c-2021-wan-ilrn",
+    title:
+      "Using Support Vector Machine on EEG Signals for College Students' Immersive Learning Evaluation",
+    authors: ["Wan Boxin", "Huang Wenshan", "Bai Ludi", "Junqi Guo"],
+    correspondingAuthor: true,
+    venue:
+      "7th International Conference of the Immersive Learning Research Network (iLRN 2021)",
+    venueShort: "iLRN",
+    year: 2021,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["AI in Education", "Wearable Sensing & Health"],
+  },
+  {
+    id: "c-2021-huang-iiki",
+    title:
+      "Wearable Health Monitoring System Based on Layered 3D-MobileNet",
+    authors: ["Huang Wenshan", "Song Aohua", "Wan Boxin", "Junqi Guo"],
+    correspondingAuthor: true,
+    venue:
+      "12th International Conference on Identification, Information and Knowledge in the Internet of Things (IIKI 2021)",
+    venueShort: "IIKI",
+    year: 2021,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["Wearable Sensing & Health"],
+  },
+  {
+    id: "c-2021-wan-iiki",
+    title:
+      "Teenager Physical Fitness Evaluation Model Based on Wearable Running Recordings",
+    authors: [
+      "Wan Boxin",
+      "Song Aohua",
+      "Huang Wenshan",
+      "Bai Ludi",
+      "Junqi Guo",
+    ],
+    correspondingAuthor: true,
+    venue:
+      "12th International Conference on Identification, Information and Knowledge in the Internet of Things (IIKI 2021)",
+    venueShort: "IIKI",
+    year: 2021,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["Wearable Sensing & Health"],
+  },
+  {
+    id: "c-2020-wan-icpics",
+    title:
+      "Learning Immersion Assessment Model Based on Multi-dimensional Physiological Characteristics",
+    authors: ["Wan Boxin", "Junqi Guo"],
+    correspondingAuthor: true,
+    venue:
+      "IEEE International Conference on Power, Intelligent Computing and Systems (ICPICS 2020)",
+    venueShort: "IEEE ICPICS",
+    year: 2020,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["AI in Education", "Wearable Sensing & Health"],
+  },
+  {
+    id: "c-2020-yu-icbda",
+    title:
+      "A LSTM Network-based Learners' Monitoring Model for Academic Self-efficacy Evaluation Using EEG Signal Analysis",
+    authors: ["Yu Zehui", "Zhao Hang", "Guo Cheng", "Junqi Guo", "et al."],
+    correspondingAuthor: true,
+    venue:
+      "5th IEEE International Conference on Big Data Analytics (ICBDA 2020)",
+    venueShort: "IEEE ICBDA",
+    year: 2020,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["AI in Education", "Wearable Sensing & Health"],
+  },
+  {
+    id: "c-2020-yang-picom",
+    title:
+      "A Data Privacy-preserving Method for Students' Physical Health Monitoring by Using Smart Wearable Devices",
+    authors: ["Yang Minghui", "Junqi Guo", "Bai Ludi"],
+    correspondingAuthor: true,
+    venue:
+      "18th IEEE International Conference on Pervasive Intelligent and Computing (PICom 2020)",
+    venueShort: "IEEE PICom",
+    year: 2020,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["Privacy, Security & IoT", "Wearable Sensing & Health"],
+  },
+  {
+    id: "c-2020-zhao-iciscae",
+    title:
+      "An FFM-based Model for Students' In-class Learning Postures Estimation",
+    authors: [
+      "Zhao Ziyun",
+      "Zhang Shifeng",
+      "Hu Kangying",
+      "Chen Zhan",
+      "Junqi Guo",
+    ],
+    correspondingAuthor: true,
+    venue:
+      "3rd IEEE International Conference on Information Systems and Computer Aided Education (ICISCAE 2020)",
+    venueShort: "IEEE ICISCAE",
+    year: 2020,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["AI in Education", "Computer Vision & Signal Processing"],
+  },
+  {
+    id: "c-2019-bai-iiki",
+    title:
+      "Emotional Monitoring of Learners Based on EEG Signal Recognition",
+    authors: ["Bai Ludi", "Junqi Guo", "Xu Tianyou", "Yang Minghui"],
+    correspondingAuthor: true,
+    venue:
+      "8th International Conference on Identification, Information and Knowledge in the Internet of Things (IIKI 2019)",
+    venueShort: "IIKI",
+    year: 2019,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["AI in Education", "Wearable Sensing & Health"],
+  },
+  {
+    id: "c-2019-xu-iiki",
+    title:
+      "A Fast Teacher Pose Estimation Framework Based on Kernelized Correlation Filter and Spatial Transformed High-Resolution Network",
+    authors: ["Xu Tianyou", "Junqi Guo", "Hong Muzhu", "Bai Ludi"],
+    correspondingAuthor: true,
+    venue:
+      "8th International Conference on Identification, Information and Knowledge in the Internet of Things (IIKI 2019)",
+    venueShort: "IIKI",
+    year: 2019,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["AI in Education", "Computer Vision & Signal Processing"],
+  },
+  {
+    id: "c-2019-yang-iiki",
+    title:
+      "Teenager Health Oriented Data Security and Privacy Protection Research for Smart Wearable Devices",
+    authors: [
+      "Yang Minghui",
+      "Junqi Guo",
+      "Zhao Ziyun",
+      "Xu Tianyou",
+      "Bai Ludi",
+    ],
+    correspondingAuthor: true,
+    venue:
+      "8th International Conference on Identification, Information and Knowledge in the Internet of Things (IIKI 2019)",
+    venueShort: "IIKI",
+    year: 2019,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["Privacy, Security & IoT", "Wearable Sensing & Health"],
+  },
+  {
+    id: "c-2019-guo-mn",
+    title:
+      "A Novel Reading and Writing Posture Reminding System Based on Kalman Filtering Preprocessing and Neural Network Classification",
+    authors: ["Guo Cheng", "Hu Yujie", "Niu Yifan", "Junqi Guo"],
+    correspondingAuthor: true,
+    venue:
+      "5th IEEE International Symposium on Measurements and Networking (M&N 2019)",
+    venueShort: "IEEE M&N",
+    year: 2019,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["AI in Education", "Wearable Sensing & Health"],
+  },
+  {
+    id: "c-2019-zhang-icpics",
+    title:
+      "Design and Implementation of a Face Recognition System Based on Edge Computing",
+    authors: [
+      "Zhang Jianqi",
+      "Niu Yifan",
+      "Bai Ludi",
+      "Guo Cheng",
+      "Hu Yujie",
+      "Junqi Guo",
+    ],
+    correspondingAuthor: true,
+    venue:
+      "IEEE International Conference on Power, Intelligent Computing and Systems (ICPICS 2019)",
+    venueShort: "IEEE ICPICS",
+    year: 2019,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["Computer Vision & Signal Processing", "Privacy, Security & IoT"],
+  },
+  {
+    id: "c-2019-hong-iet",
+    title:
+      "A Novel Lightweight Multimedia Network for Teacher Pose Estimation in Classroom Videos",
+    authors: ["Hong Muzhu", "Xu Tianyou", "Junqi Guo"],
+    correspondingAuthor: true,
+    venue:
+      "IET International Conference on Wireless, Mobile and Multimedia Networks",
+    venueShort: "IET ICWMMN",
+    year: 2019,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["AI in Education", "Computer Vision & Signal Processing"],
+  },
+  {
+    id: "c-2018-hong-iiki",
+    title:
+      "A Novel FMH Model for Road Extraction from High-resolution Remote Sensing Images in Urban Areas",
+    authors: ["Hong Muzhu", "Junqi Guo", "Dai Yazhu", "Yin Zhaoyang"],
+    correspondingAuthor: true,
+    venue:
+      "7th International Conference on Identification, Information and Knowledge in the Internet of Things (IIKI 2018)",
+    venueShort: "IIKI",
+    year: 2018,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["Computer Vision & Signal Processing"],
+  },
+  {
+    id: "c-2018-wang-iiki",
+    title:
+      "A Data-driven Framework for Learners' Cognitive Load Detection Using ECG-PPG Physiological Feature Fusion and XGBoost Classification",
+    authors: ["Wang Chixiang", "Junqi Guo"],
+    correspondingAuthor: true,
+    venue:
+      "7th International Conference on Identification, Information and Knowledge in the Internet of Things (IIKI 2018)",
+    venueShort: "IIKI",
+    year: 2018,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["AI in Education", "Wearable Sensing & Health"],
+  },
+  {
+    id: "c-2018-dai-iiki",
+    title:
+      "A New Approach of Intelligent Physical Health Evaluation Based on GRNN and BPNN by Using a Wearable Smart Bracelet System",
+    authors: ["Dai Yazhu", "Junqi Guo", "Yang Lan", "You Wenwan"],
+    correspondingAuthor: true,
+    venue:
+      "7th International Conference on Identification, Information and Knowledge in the Internet of Things (IIKI 2018)",
+    venueShort: "IIKI",
+    year: 2018,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["Wearable Sensing & Health"],
+  },
+  {
+    id: "c-2018-yang-wasa",
+    title:
+      "A Gradient-Boosting-Regression Based Physical Health Evaluation Model for Running Monitoring by Using a Wearable Smartband System",
+    authors: ["Yang Lan", "Junqi Guo", "Dai Yazhu", "Lu Di", "Bie Rongfang"],
+    correspondingAuthor: true,
+    venue:
+      "13th International Conference on Wireless Algorithms, Systems, and Applications (WASA 2018)",
+    venueShort: "WASA",
+    year: 2018,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["Wearable Sensing & Health"],
+  },
+  {
+    id: "c-2018-you-iiki",
+    title:
+      "A Novel Trajectory-VLAD Based Action Recognition Algorithm for Video Analysis",
+    authors: ["You Wenwan", "Junqi Guo", "Shan Ke", "Dai Yazhu"],
+    correspondingAuthor: true,
+    venue:
+      "7th International Conference on Identification, Information and Knowledge in the Internet of Things (IIKI 2018)",
+    venueShort: "IIKI",
+    year: 2018,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["Computer Vision & Signal Processing"],
+  },
+  {
+    id: "c-2017-shan-sera",
+    title:
+      "Automatic Facial Expression Recognition Based on a Deep Convolutional Neural Network Structure",
+    authors: ["Shan Ke", "Junqi Guo", "You Wenwan", "Lu Di", "Bie Rongfang"],
+    correspondingAuthor: true,
+    venue:
+      "15th IEEE/ACIS International Conference on Software Engineering Research, Management and Applications (SERA 2017)",
+    venueShort: "IEEE/ACIS SERA",
+    year: 2017,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["Computer Vision & Signal Processing"],
+  },
+  {
+    id: "c-2017-you-5gwn",
+    title:
+      "Research on Peak-to-Average Power Ratio Reduction for FBMC-Based 5G Transmission",
+    authors: ["You Wenwan", "Junqi Guo", "Shan Ke", "Bie Rongfang"],
+    correspondingAuthor: true,
+    venue:
+      "International Conference on 5G for Future Wireless Networks (5GWN 2017)",
+    venueShort: "5GWN",
+    year: 2017,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["Privacy, Security & IoT", "Computer Vision & Signal Processing"],
+  },
+  {
+    id: "c-2017-li-iisa",
+    title: "Real-time Dynamic Data Analysis Model Based on Wearable Smartband",
+    authors: ["Li Xiangyu", "Wang Chixiang", "Wang Haodi", "Junqi Guo"],
+    correspondingAuthor: true,
+    venue:
+      "2nd International Conference on Intelligent and Interactive Systems and Applications (IISA 2017)",
+    venueShort: "IISA",
+    year: 2017,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["Wearable Sensing & Health"],
+  },
+  {
+    id: "c-2016-zhong-iceict",
+    title:
+      "Bit Error Rate Analysis of a MIMO-Generalized Frequency Division Multiplexing Scheme for 5th Generation Cellular Systems",
+    authors: ["Zhong Zhipeng", "Junqi Guo"],
+    correspondingAuthor: true,
+    venue:
+      "IEEE International Conference on Electronic Information and Communication Technology (ICEICT 2016)",
+    venueShort: "IEEE ICEICT",
+    year: 2016,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["Privacy, Security & IoT", "Computer Vision & Signal Processing"],
+  },
+  {
+    id: "c-2016-lu-wasa",
+    title:
+      "Self-learning Based Motion Recognition Using Sensors Embedded in a Smartphone for Mobile Healthcare",
+    authors: ["Lu Di", "Junqi Guo", "Zhou Xi", "Zhao Guoxing", "Bie Rongfang"],
+    correspondingAuthor: true,
+    venue:
+      "11th International Conference on Wireless Algorithms, Systems, and Applications (WASA 2016)",
+    venueShort: "WASA",
+    year: 2016,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["Wearable Sensing & Health"],
+  },
+  {
+    id: "c-2016-zhou-uic",
+    title:
+      "Deep Learning Based Affective Model for Speech Emotion Recognition",
+    authors: ["Zhou Xi", "Junqi Guo", "Bie Rongfang"],
+    correspondingAuthor: true,
+    venue:
+      "IEEE International Conference on Ubiquitous Intelligence and Computing (UIC 2016)",
+    venueShort: "IEEE UIC",
+    year: 2016,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["Computer Vision & Signal Processing"],
+  },
+  {
+    id: "c-2015-li-iiki",
+    title:
+      "A Generic Framework for Human Motion Recognition Based on Smartphones",
+    authors: [
+      "Li Zhuorong",
+      "Xie Xiaobo",
+      "Zhou Xi",
+      "Junqi Guo",
+      "Bie Rongfang",
+    ],
+    correspondingAuthor: true,
+    venue:
+      "International Conference on Identification, Information, and Knowledge in the Internet of Things (IIKI 2015)",
+    venueShort: "IIKI",
+    year: 2015,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["Wearable Sensing & Health"],
+  },
+  {
+    id: "c-2015-zhou-wasa",
+    title:
+      "Motion Recognition by Using a Stacked Autoencoder-Based Deep Learning Algorithm with Smartphones",
+    authors: ["Zhou Xi", "Junqi Guo", "Wang Shenling"],
+    correspondingAuthor: true,
+    venue:
+      "10th International Conference on Wireless Algorithms, Systems, and Applications (WASA 2015)",
+    venueShort: "WASA",
+    year: 2015,
+    type: "conference",
+    indexing: ["EI"],
+    topics: ["Wearable Sensing & Health"],
+  },
+];
+
+export const publications: Publication[] = [
+  ...journalArticles,
+  ...conferencePapers,
+].sort((a, b) => b.year - a.year);
