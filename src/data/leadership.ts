@@ -1,3 +1,5 @@
+import { bnuCollegeName, bnuTeachingAndResearch } from "./profile";
+
 export type LeadershipCategory =
   | "academic-administration"
   | "international-partnerships"
@@ -5,6 +7,7 @@ export type LeadershipCategory =
 
 export interface LeadershipPillar {
   id: string;
+  anchor?: string;
   title: string;
   items: string[];
 }
@@ -20,40 +23,62 @@ export interface LeadershipRole {
   responsibilities?: string[];
 }
 
+export const viceDeanAppointment = {
+  id: "vice-dean-fai",
+  role: "Vice Dean",
+  faculty: "Faculty of Artificial Intelligence",
+  organization: bnuTeachingAndResearch.institution,
+  period: "2019–2024",
+};
+
+const campusProgramEstablishments = [
+  { campus: "Beijing Campus", programs: ["Artificial Intelligence"] },
+  { campus: "Zhuhai Campus", programs: ["Artificial Intelligence", "Data Science and Big Data Technology"] },
+];
+
+export const undergraduateProgramEstablishments = {
+  detailId: "undergraduate-program-establishments",
+  campuses: campusProgramEstablishments,
+  count: campusProgramEstablishments.flatMap(({ programs }) => programs).length,
+  scope: "Across two campuses and two academic fields.",
+};
+
 export const leadershipRoles: LeadershipRole[] = [
   {
-    id: "vice-dean-fai",
-    role: "Vice Dean, Faculty of Artificial Intelligence",
-    organization: "Beijing Normal University",
-    period: "2019–2024",
+    id: viceDeanAppointment.id,
+    role: `${viceDeanAppointment.role}, ${viceDeanAppointment.faculty}`,
+    organization: viceDeanAppointment.organization,
+    period: viceDeanAppointment.period,
     category: "academic-administration",
     pillars: [
       {
         id: "program-founding-accreditation",
-        title: "Program Founding & Accreditation",
+        anchor: undergraduateProgramEstablishments.detailId,
+        title: "Program Establishment & Quality Assurance",
         items: [
-          "Oversaw daily teaching administration of the three existing Undergraduate Programs, including Computer Science and Technology, Electronic Information Science and Technology, and Computer Science Teacher Education.",
-          "Led the successful approval and establishment of three new Undergraduate Programs, including the Artificial Intelligence Program at Beijing Normal University, the Artificial Intelligence Program, and the Data Science and Big Data Technology Program at Zhuhai Campus of Beijing Normal University, and played a leading role in their early-stage curriculum construction.",
-          "Led the development and academic construction of all the above undergraduate programs within the Faculty of Artificial Intelligence, and successfully supported these programs in passing the periodic undergraduate education and teaching evaluation conducted by the Ministry of Education of China.",
-          "Led the successful application for the National First-Class Undergraduate Program designation in Computer Science and Technology, as well as the Beijing Municipal First-Class Undergraduate Program designation in Artificial Intelligence.",
+          "Oversaw day-to-day teaching administration for three existing undergraduate programs: Computer Science and Technology, Electronic Information Science and Technology, and Computer Science Teacher Education.",
+          `Led the proposal, approval, and launch of ${undergraduateProgramEstablishments.count} undergraduate offerings at Beijing Normal University. Played a leading role in designing their initial curricula.`,
+          "Led program development within the Faculty of Artificial Intelligence and supported the programs through a periodic undergraduate teaching evaluation by China's Ministry of Education. The programs passed the evaluation.",
+          "Led successful applications for National First-Class Undergraduate Program designation in Computer Science and Technology and Beijing Municipal First-Class Undergraduate Program designation in Artificial Intelligence.",
         ],
       },
       {
         id: "curriculum-architecture",
-        title: "Curriculum Architecture",
+        anchor: "curriculum-development",
+        title: "Curriculum Design and Development",
         items: [
-          'Led the 2023 comprehensive revision and curriculum redevelopment of undergraduate programs for the Artificial Intelligence, Computer Science and Technology, and Data Science and Big Data Technology across the Beijing and Zhuhai campuses of Beijing Normal University. The revised programs emphasized the educational principles of "strong foundations, increased academic rigor, and practice-oriented learning." Through a rigorous academic review and consultation process, established a structured curriculum framework consisting of six major modules and approximately 180 specialized course offerings.',
-          "Led the development of a university-wide information literacy public curriculum system at Beijing Normal University. Coordinated cross-faculty academic resources and organized consultation meetings with associate deans for teaching from multiple schools and departments to assess disciplinary needs for information literacy education. Led the formulation and official release of the 2023 revised university-wide computer public curriculum training framework, with the Faculty of Artificial Intelligence responsible for seven core public courses.",
+          'Led the 2023 curriculum revision for Artificial Intelligence, Computer Science and Technology, and Data Science and Big Data Technology across the Beijing and Zhuhai campuses. The revision emphasized "strong foundations, increased academic rigor, and practice-oriented learning." Following academic review and consultation, established a framework with six major modules and about 180 specialized courses.',
+          "Led the development of a university-wide information literacy curriculum. Coordinated resources across faculties and consulted associate deans for teaching from multiple schools and departments about the needs of their disciplines. Led the development and official release of the revised university-wide computing curriculum framework in 2023. The Faculty of Artificial Intelligence was responsible for seven core courses in that framework.",
         ],
       },
       {
         id: "industry-university-partnerships",
-        title: "Industry-University Partnerships & Instructional Infrastructure",
+        title: "Industry Partnerships and Teaching Resources",
         items: [
-          "Led practical teaching enhancement and instructional resource development initiatives by introducing external industry resources and strengthening professional training programs. Established partnerships with leading technology enterprises including Dolphin BigData, UnionTech Software, Baidu, and Huawei, and organized professional training programs covering data engineering, desktop operating system development, AI, OpenHarmony, large language model applications, and CSP programming certification training.",
-          "Established and supported specialized teaching and innovation laboratory spaces, including the Innovation Design Laboratory and Robotics Laboratory, to enhance interdisciplinary innovation training for undergraduate students.",
-          "Emphasized the development of high-quality teaching resources, instructional courseware, and teaching plans, and led the establishment of provincial-level industry-university collaborative education platforms. Over the past three years, the Faculty received Beijing municipal awards for undergraduate teaching plans and teaching materials/courseware, and was approved for one Beijing municipal industry-university-research collaborative education platform and two Ministry of Education industry-university collaborative education projects.",
-          "Contributed to major teaching achievement awards, national first-class undergraduate course development, excellence in course and thesis management, undergraduate admissions promotion, and professional internship program development.",
+          "Brought industry resources into hands-on instruction and professional training. Established partnerships with Dolphin BigData, UnionTech Software, Baidu, and Huawei. Organized training in data engineering, desktop operating system development, AI, OpenHarmony, large language model applications, and preparation for CSP programming certification.",
+          "Established and supported teaching labs, including the Innovation Design Laboratory and Robotics Laboratory, so undergraduates could work on projects across disciplines.",
+          "Prioritized the development of teaching plans, instructional courseware, and other teaching resources. Led the establishment of provincial-level education platforms linking industry and universities. From 2022 to 2024, the Faculty received Beijing municipal awards for undergraduate teaching plans and materials. It also received approval for one Beijing municipal platform linking industry, universities, and research organizations and two Ministry of Education industry–university education projects.",
+          "Contributed to work recognized by major teaching achievement awards, development of national first-class undergraduate courses, improvements in course and thesis management, undergraduate admissions outreach, and the development of professional internships.",
         ],
       },
     ],
@@ -61,18 +86,18 @@ export const leadershipRoles: LeadershipRole[] = [
   {
     id: "head-dept-electronics",
     role: "Head, Department of Electronics",
-    unit: "School of Information Science and Technology",
+    unit: bnuCollegeName,
     organization: "Beijing Normal University",
     period: "2015–2019",
     category: "academic-administration",
     responsibilities: [
       "Coordinated undergraduate course scheduling, faculty teaching assignments, and academic resource planning for the Department of Electronics.",
-      "Led continuous improvement initiatives for undergraduate teaching quality, curriculum alignment, and learning outcome assessment.",
-      "Organized departmental teaching meetings, faculty mentoring activities, and interdisciplinary academic collaboration initiatives.",
-      "Supported student academic advising, undergraduate research participation, and career development initiatives within the department.",
-      "Promoted practical and project-based learning through laboratory development, enterprise collaboration, and internship integration.",
-      "Participated in faculty recruitment, teaching performance evaluation, and academic development activities for junior faculty members.",
-      "Coordinated departmental preparation for undergraduate program reviews, academic inspections, and institutional quality assurance processes.",
+      "Led efforts to improve undergraduate teaching, align curricula, and assess student learning outcomes.",
+      "Organized departmental teaching meetings, faculty mentoring, and collaboration across disciplines.",
+      "Supported academic advising, undergraduate research participation, and career development in the department.",
+      "Promoted hands-on and project-based learning by developing labs, working with industry partners, and incorporating internships.",
+      "Took part in faculty recruitment, teaching evaluations, and professional development for junior faculty members.",
+      "Coordinated the department's preparation for undergraduate program reviews, academic inspections, and university quality assurance processes.",
     ],
   },
   {
@@ -83,28 +108,29 @@ export const leadershipRoles: LeadershipRole[] = [
     period: "2019–2021",
     category: "international-partnerships",
     responsibilities: [
-      "Led and coordinated international exchange and global partnership initiatives for undergraduate students within the Faculty of Artificial Intelligence, promoting international academic collaboration and global learning opportunities.",
-      "Organized and coordinated overseas summer study and short-term international learning programs with international partner institutions, including Cardiff University (United Kingdom), the University of California, Berkeley (United States) and the University of Ljubljana (Slovenia), with selected students receiving faculty-supported funding opportunities.",
-      "Supported international faculty exchange and academic communication activities, including participation in international summer schools, academic visits, and collaborative educational events with overseas universities and research institutions.",
-      "Contributed to the establishment of international cooperation bases and overseas talent development partnerships with universities including Cardiff University and Dublin City University (Ireland), supporting the Faculty's internationalization strategy and global engagement objectives.",
-      "Established collaborative innovation initiatives with the Manitoba Technology Accelerator (Canada) to provide North American entrepreneurship guidance, and international start-up mentorship opportunities for graduating students interested in global innovation and technology commercialization.",
+      "Led undergraduate exchange and partnership initiatives for the Faculty of Artificial Intelligence, creating opportunities for students to study abroad and for faculty to collaborate internationally.",
+      "Organized summer and short-term study programs with partners including Cardiff University (United Kingdom), the University of California, Berkeley (United States), and the University of Ljubljana (Slovenia). Selected students received funding support from the Faculty.",
+      "Supported faculty exchanges and other academic activities with universities and research institutions abroad, including international summer schools, academic visits, and joint educational events.",
+      "Helped establish venues for international collaboration and partnerships for student development with universities including Cardiff University and Dublin City University (Ireland), supporting the Faculty's international engagement strategy.",
+      "Established joint initiatives with the Manitoba Technology Accelerator (Canada) to offer North American entrepreneurship guidance and international startup mentorship to graduating students interested in innovation and technology commercialization.",
     ],
   },
   {
     id: "admissions-outreach-leader",
-    role: "Group Leader for Undergraduate Admissions Outreach in Middle China",
+    role: "Group Leader for Undergraduate Admissions Outreach",
+    unit: "Henan and Anhui Provinces",
     organization: "Beijing Normal University",
     period: "2019–2024",
     category: "admissions-outreach",
     responsibilities: [
-      "Led undergraduate admissions outreach and recruitment initiatives for Beijing Normal University in Middle China, coordinated a large-scale recruitment and outreach network consisting of high school liaisons, admissions ambassadors, academic advisors, and student outreach representatives.",
-      "Expanded and optimized strategic high-quality student source school partnerships across both provinces, establishing multiple new key recruitment base schools and strengthening long-term collaboration with leading secondary schools.",
-      "Developed diversified online and offline recruitment and communication channels, including social media groups and platforms, livestream information sessions, educational media platforms, and on-site consultation events, substantially increasing student and parent engagement.",
-      "Organized annual large-scale admissions consultation activities during the national college entrance examination period, including online livestream seminars, offline information sessions, and extensive telephone consultation services for prospective students and families.",
-      "Strengthened internal university outreach and interdisciplinary student recruitment initiatives by organizing on-campus major information sessions and academic promotion activities to enhance program visibility and attractiveness.",
-      "Contributed to significant improvements in undergraduate program recruitment performance and first-choice application rates for Artificial Intelligence and Computer Science-related programs, achieving record-high admission preference rates in 2023.",
-      "Supported and coordinated undergraduate international student recruitment initiatives for the Faculty of Artificial Intelligence, including international admissions outreach, program promotion, and communication with prospective international applicants.",
-      "Received multiple university-level awards for excellence in undergraduate admissions outreach and recruitment services.",
+      "Led undergraduate admissions outreach and recruitment for Beijing Normal University in Henan and Anhui provinces from 2019 to 2024, coordinating a network of high school liaisons, admissions ambassadors, academic advisors, and student outreach representatives.",
+      "Expanded the recruitment network across both provinces, adding several secondary schools as recruitment sites and strengthening long-standing relationships with schools.",
+      "Expanded outreach through social media groups, livestreamed information sessions, education media, and in-person consultations, increasing engagement with students and families.",
+      "Organized large annual admissions outreach events during the national college entrance examination period, with livestreamed seminars, in-person information sessions, and telephone consultations for prospective students and families.",
+      "Organized on-campus information sessions and other recruitment activities to introduce students across disciplines to available majors and raise program visibility.",
+      "From 2022 to 2024, helped improve recruitment results and first-choice application rates for Artificial Intelligence and computer science-related programs. Admissions preference rates reached a record high in 2023.",
+      "Coordinated and supported international undergraduate recruitment for the Faculty of Artificial Intelligence through admissions outreach, program information, and communication with prospective applicants.",
+      "Received multiple university-level awards for undergraduate admissions outreach and recruitment.",
     ],
   },
 ];

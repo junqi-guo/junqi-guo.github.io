@@ -1,113 +1,63 @@
-import Image from "next/image";
 import { profile } from "@/data/profile";
+
+const secondaryAction =
+  "inline-flex min-h-10 items-center justify-center border border-control bg-white px-2 py-2 text-center text-[13px] font-medium text-academic-navy hover:border-academic-navy hover:underline sm:px-3 sm:text-sm";
 
 export function HeroHeader() {
   return (
-    <header id="top" className="pb-12 print:pb-3">
-      <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:gap-10 print:flex-row print:items-start print:gap-4">
-        {/* Rectangular editorial portrait frame */}
-        <div className="w-36 shrink-0 sm:w-44 print:w-20">
-          <div className="relative aspect-[4/5] w-full overflow-hidden border border-academic-border bg-surface-secondary">
-            <Image
-              src={profile.avatarPath}
-              alt={`Portrait of ${profile.displayName}`}
-              fill
-              priority
-              sizes="(max-width: 640px) 144px, 176px"
-              className="object-cover object-top"
-            />
-          </div>
-        </div>
+    <header
+      id="top"
+      className="-mt-4 scroll-mt-20 border-t-[3px] border-academic-navy pt-4 sm:mt-0 sm:pt-6 print:mt-0 print:border-0 print:bg-transparent print:p-0"
+    >
+      <div className="grid grid-cols-[minmax(0,1fr)_4rem] items-start gap-x-3 gap-y-2.5 min-[375px]:grid-cols-[minmax(0,1fr)_5rem] sm:grid-cols-[minmax(0,1fr)_11rem] sm:gap-x-8 sm:gap-y-3.5 print:grid-cols-[minmax(0,1fr)_5rem] print:gap-y-1">
+        <p className="col-span-2 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-academic-navy sm:col-span-1 print:text-[7.5pt]">
+          {profile.portfolioTitle}
+        </p>
 
-        {/* Scholarly identity & contact block */}
-        <div className="min-w-0 flex-1">
-          <p className="font-mono text-xs uppercase tracking-widest text-academic-navy print:text-[7.5pt]">
-            Faculty Homepage &amp; Curriculum Vitae
-          </p>
-          <h1 className="mt-2 font-serif text-3xl font-medium tracking-tight text-ink-primary sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12] print:mt-0.5">
+        <div className="col-start-1 row-start-2 self-center sm:self-start">
+          <h1 className="font-serif text-[1.65rem] font-normal leading-[1.04] tracking-tight text-ink-primary min-[375px]:text-[1.9rem] sm:text-4xl lg:text-[3.3rem] print:text-[20pt]">
             {profile.displayName}
           </h1>
-          <p className="mt-2.5 text-base font-medium leading-snug text-ink-primary/90 sm:text-lg print:mt-0.5 print:text-[9.5pt]">
+          <p className="mt-2.5 text-sm font-semibold leading-snug text-academic-navy sm:text-base print:mt-1 print:text-[9.5pt]">
             {profile.subtitle}
           </p>
-
-          <dl className="mt-5 space-y-1.5 text-sm text-ink-muted print:mt-1.5 print:space-y-0.5 print:text-[8.25pt]">
-            <div className="flex flex-wrap items-baseline gap-x-2">
-              <dt className="font-mono text-xs uppercase tracking-wider text-ink-muted">
-                Location:
-              </dt>
-              <dd className="text-ink-primary">{profile.location}</dd>
-            </div>
-            <div className="flex flex-wrap items-baseline gap-x-2">
-              <dt className="font-mono text-xs uppercase tracking-wider text-ink-muted">
-                Email:
-              </dt>
-              <dd>
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="text-academic-navy hover:underline"
-                >
-                  {profile.email}
-                </a>
-              </dd>
-            </div>
-          </dl>
-
-          <div className="no-print mt-6 flex flex-wrap items-center gap-3 print:hidden">
-            <a
-              href={profile.cvPath}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-academic-navy bg-academic-navy px-4 py-2 text-sm font-medium text-white no-underline transition-colors hover:bg-academic-navy/90"
-            >
-              <svg
-                className="h-4 w-4"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                aria-hidden="true"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"
-                />
-              </svg>
-              Download Full CV (PDF)
-            </a>
-            <a
-              href={`mailto:${profile.email}`}
-              className="inline-flex items-center gap-2 border border-academic-border bg-surface-primary px-4 py-2 text-sm font-medium text-ink-primary no-underline transition-colors hover:border-academic-navy hover:text-academic-navy"
-            >
-              Contact via Email
-            </a>
-          </div>
         </div>
-      </div>
 
-      {/* Restrained typographic 4-column institutional metrics strip */}
-      <div className="print-atomic mt-10 border-y border-academic-border py-6 print:mt-3 print:py-2">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4 xl:gap-0 xl:divide-x xl:divide-academic-border print:grid-cols-4 print:gap-3 print:divide-x-0">
-          {profile.metrics.map((metric, idx) => (
-            <div
-              key={metric.id}
-              className={
-                idx === 0
-                  ? "xl:pr-5 print:p-0"
-                  : idx === profile.metrics.length - 1
-                    ? "xl:pl-5 print:p-0"
-                    : "xl:px-5 print:p-0"
-              }
-            >
-              <p className="font-serif text-2xl font-medium tracking-tight text-academic-navy print:text-[12pt]">
-                {metric.value}
-              </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-ink-muted print:mt-0.5 print:text-[7.25pt] print:leading-tight">
-                {metric.label}
-              </p>
-            </div>
-          ))}
+        <div className="relative col-start-2 row-start-2 aspect-[4/5] overflow-hidden border border-academic-border bg-white sm:row-span-4 sm:row-start-1 print:row-span-3 print:row-start-1">
+          <picture>
+            <source media="(max-width: 639px)" srcSet="/avatar-small.webp" type="image/webp" />
+            <img
+              src={profile.avatarPath}
+              alt={`Portrait of ${profile.displayName}`}
+              width={533}
+              height={800}
+              fetchPriority="high"
+              className="absolute inset-0 h-full w-full object-cover object-top"
+            />
+          </picture>
+        </div>
+
+        <div className="col-span-2 row-start-3 max-w-[58ch] space-y-2 sm:col-span-1 sm:space-y-2.5 print:space-y-1">
+          <p className="text-sm font-medium leading-snug text-ink-primary print:text-[9pt]">
+            {profile.formerRole}
+          </p>
+          <p className="text-xs text-ink-muted print:text-[8.25pt]">{profile.location}</p>
+          <p className="text-[15px] leading-relaxed text-ink-muted sm:text-base print:text-[8.75pt]">
+            {profile.introduction}
+          </p>
+        </div>
+
+        <div className="col-span-2 row-start-4 mt-1 grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-2 min-[375px]:flex min-[375px]:flex-wrap sm:col-span-1 print:hidden">
+          <a
+            href={profile.cvPath}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="col-span-2 inline-flex min-h-10 items-center justify-self-start border border-academic-navy bg-academic-navy px-3 py-2 text-sm font-medium text-white hover:underline"
+          >
+            Academic CV (PDF)
+          </a>
+          <a href="#research" className={secondaryAction}>Explore My Research</a>
+          <a href="#cv-contact" className={secondaryAction}>Contact Me</a>
         </div>
       </div>
     </header>

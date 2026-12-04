@@ -1,18 +1,22 @@
-import { leadershipRoles } from "@/data/leadership";
+import { leadershipRoles, undergraduateProgramEstablishments, viceDeanAppointment } from "@/data/leadership";
 
 export function LeadershipSection() {
   return (
-    <section
-      id="leadership"
-      className="scroll-mt-20 border-b border-academic-border py-14"
-    >
-      <div className="print-keep-with-next mb-6 flex items-baseline justify-between gap-4 border-b border-academic-border pb-3 print:mb-2.5 print:pb-1">
-        <h2 className="font-serif text-2xl font-medium text-ink-primary sm:text-[1.75rem]">
-          Academic Leadership &amp; Governance
-        </h2>
-        <span className="font-mono text-xs text-ink-muted">02</span>
+    <>
+      <div className="mb-8 border-b border-academic-border pb-4 print:mb-3">
+        <h3 className="font-serif text-lg font-medium text-ink-primary">Leadership Overview</h3>
+        <p className="mt-2 text-sm text-ink-primary">
+          Former {viceDeanAppointment.role}, {viceDeanAppointment.faculty}, {viceDeanAppointment.organization} ({viceDeanAppointment.period}).
+        </p>
+        <p className="mt-1.5 text-sm text-ink-muted">
+          My administrative work included cross-campus program establishment, curriculum design, teaching evaluation, university partnerships, and admissions outreach.
+        </p>
+        <div className="no-print mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+          <a href={`#${undergraduateProgramEstablishments.detailId}`} className="underline">Program establishment and evaluation</a>
+          <a href="#curriculum-development" className="underline">Curriculum revision</a>
+          <a href="#admissions-outreach-leader" className="underline">Admissions in Henan and Anhui</a>
+        </div>
       </div>
-
       <div className="space-y-10 print:space-y-4">
         {leadershipRoles.map((entry) => {
           const leadResponsibilities = entry.responsibilities?.slice(0, 2) ?? [];
@@ -21,7 +25,9 @@ export function LeadershipSection() {
           return (
             <article
               key={entry.id}
-              className="print-flow space-y-4 print:space-y-2"
+              id={entry.id}
+              tabIndex={-1}
+              className="print-flow scroll-mt-20 space-y-4 print:space-y-2"
             >
               {entry.pillars ? (
                 <div className="space-y-5 print:space-y-2">
@@ -31,7 +37,7 @@ export function LeadershipSection() {
                     const isFirstPillar = pillarIdx === 0;
 
                     return (
-                      <div key={pillar.id} className="print-flow">
+                      <div key={pillar.id} id={pillar.anchor} tabIndex={pillar.anchor ? -1 : undefined} className="print-flow scroll-mt-20">
                         {/* For the first pillar, bind the Role header + Pillar header + first 2 bullets
                             so neither the role nor the pillar ever leaves a stub at a page bottom */}
                         {isFirstPillar ? (
@@ -54,7 +60,7 @@ export function LeadershipSection() {
                               </div>
 
                               <div
-                                className={`border-l-2 border-academic-navy/80 bg-surface-secondary/70 pt-4 pr-5 pl-5 print:bg-transparent print:pt-1.5 print:pr-1 print:pl-3 ${
+                                className={`border-l-2 border-muted-gold bg-surface-secondary pt-4 pr-5 pl-5 print:bg-transparent print:pt-1.5 print:pr-1 print:pl-3 ${
                                   restItems.length === 0
                                     ? "pb-4 print:pb-1.5"
                                     : "pb-0"
@@ -63,6 +69,21 @@ export function LeadershipSection() {
                                 <h4 className="print-keep-with-next font-mono text-xs font-semibold uppercase tracking-wider text-academic-navy print:text-[8pt]">
                                   {pillar.title}
                                 </h4>
+                                {pillar.anchor === undergraduateProgramEstablishments.detailId && (
+                                  <div className="mt-3 border-b border-academic-border pb-3 print:mt-1.5 print:pb-1.5">
+                                    <p className="text-sm font-medium text-ink-primary">
+                                      {undergraduateProgramEstablishments.count} campus-specific program establishments. {undergraduateProgramEstablishments.scope}
+                                    </p>
+                                    <dl className="mt-3 grid gap-x-6 gap-y-3 border-y border-academic-border py-3 text-sm sm:grid-cols-2 print:mt-1">
+                                      {undergraduateProgramEstablishments.campuses.map(({ campus, programs }) => (
+                                        <div key={campus}>
+                                          <dt className="font-medium text-academic-navy">{campus}</dt>
+                                          {programs.map((program) => <dd key={program}>{program}</dd>)}
+                                        </div>
+                                      ))}
+                                    </dl>
+                                  </div>
+                                )}
                                 <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-ink-primary/90 print:mt-1 print:space-y-1 print:text-[8.75pt] print:leading-[1.36]">
                                   {leadItems.map((item, idx) => (
                                     <li
@@ -81,7 +102,7 @@ export function LeadershipSection() {
                             </div>
 
                             {restItems.length > 0 && (
-                              <div className="border-l-2 border-academic-navy/80 bg-surface-secondary/70 pt-2.5 pr-5 pb-4 pl-5 print:bg-transparent print:pt-1 print:pr-1 print:pb-1.5 print:pl-3">
+                              <div className="border-l-2 border-muted-gold bg-surface-secondary pt-2.5 pr-5 pb-4 pl-5 print:bg-transparent print:pt-1 print:pr-1 print:pb-1.5 print:pl-3">
                                 <ul className="space-y-2.5 text-sm leading-relaxed text-ink-primary/90 print:space-y-1 print:text-[8.75pt] print:leading-[1.36]">
                                   {restItems.map((item, idx) => (
                                     <li
@@ -100,7 +121,7 @@ export function LeadershipSection() {
                             )}
                           </div>
                         ) : (
-                          <div className="print-flow border-l-2 border-academic-navy/80 bg-surface-secondary/70 py-4 pr-5 pl-5 print:bg-transparent print:py-1.5 print:pr-1 print:pl-3">
+                          <div className="print-flow border-l-2 border-muted-gold bg-surface-secondary py-4 pr-5 pl-5 print:bg-transparent print:py-1.5 print:pr-1 print:pl-3">
                             {/* Anti-stub lead group: pillar header + first 2 bullets stay together */}
                             <div className="print-lead-group">
                               <h4 className="print-keep-with-next font-mono text-xs font-semibold uppercase tracking-wider text-academic-navy print:text-[8pt]">
@@ -198,6 +219,6 @@ export function LeadershipSection() {
           );
         })}
       </div>
-    </section>
+    </>
   );
 }

@@ -1,3 +1,5 @@
+import { bnuCollegeName } from "./profile";
+
 export type ServiceCategory =
   | "Editorial Board"
   | "National & Municipal Committees"
@@ -17,7 +19,7 @@ export const serviceEntries: ServiceEntry[] = [
     id: "svc-elsevier-iot",
     role: "Editorial Board Member",
     organization:
-      "Internet of Things (an international academic journal of Elsevier)",
+      "Internet of Things (international journal published by Elsevier)",
     period: "2019",
     category: "Editorial Board",
   },
@@ -70,8 +72,7 @@ export const serviceEntries: ServiceEntry[] = [
   {
     id: "svc-head-electronics",
     role: "Head, Department of Electronics",
-    organization:
-      "School of Information Science and Technology, Beijing Normal University",
+    organization: `${bnuCollegeName}, Beijing Normal University`,
     period: "2015–2019",
     category: "University & Faculty Governance",
   },

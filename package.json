@@ -23,5 +23,11 @@
     "eslint-config-next": "^15.3.2",
     "tailwindcss": "^4.1.7",
     "typescript": "^5.8.3"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.0",
+    "next": {
+      "postcss": "8.5.34"
+    }
   }
 }

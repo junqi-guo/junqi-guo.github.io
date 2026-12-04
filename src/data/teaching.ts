@@ -1,3 +1,5 @@
+import { annualTeachingPeriodsThreshold } from "./profile";
+
 export type TeachingLevel = "undergraduate" | "graduate";
 
 export interface CourseEntry {
@@ -30,18 +32,6 @@ export interface TeachingReformProject {
   role: string;
 }
 
-export interface GraduateAdvisee {
-  name: string;
-  degree: string;
-  distinction?: string;
-}
-
-export interface UndergraduateThesisAdvisee {
-  name: string;
-  thesisTitle: string;
-  distinction: string;
-}
-
 export interface ApIbSubjectRow {
   subject: string;
   advancedPlacement: string[];
@@ -60,7 +50,7 @@ export interface MathContestPrep {
 }
 
 export const teachingSummary =
-  "Taught undergraduate and graduate courses in probability theory and stochastic processes, information theory foundations, Introduction to Artificial Intelligence, digital signal processing and digital image processing, modern communication principles, digital communications, Internet of Things and its applications, and Python programming. Annual teaching workload during the current appointment period averaged approximately 200 teaching hours, achieving consistently high student evaluation scores for teaching effectiveness and course quality.";
+  `Taught undergraduate and graduate courses at Beijing Normal University, from probability and information theory to AI, signal and image processing, communications, the Internet of Things, and Python programming. The annual university teaching workload averaged more than ${annualTeachingPeriodsThreshold} teaching periods. Student evaluations consistently rated teaching effectiveness and course quality highly.`;
 
 export const undergraduateCourses: CourseEntry[] = [
   {
@@ -69,7 +59,7 @@ export const undergraduateCourses: CourseEntry[] = [
     years: "2020–2025",
     level: "undergraduate",
     scope:
-      "Required course for Computer Science and Artificial Intelligence students; probability models and stochastic processes.",
+      "Required for Computer Science and Artificial Intelligence students. Covers probability models and stochastic processes.",
   },
   {
     id: "ug-intro-ai",
@@ -77,7 +67,7 @@ export const undergraduateCourses: CourseEntry[] = [
     years: "2017–2023",
     level: "undergraduate",
     scope:
-      "Required course; fundamental principles of artificial intelligence and intelligent systems, search algorithms, knowledge representation, reasoning methods, machine learning, neural networks, deep learning fundamentals, computer vision, natural language processing, and ethical/social/practical applications of AI.",
+      "Required course on AI and intelligent systems. Covers search, knowledge representation, reasoning, machine learning, neural networks, deep learning fundamentals, computer vision, and natural language processing. Examines practical applications and their ethical and social implications.",
   },
   {
     id: "ug-modern-comm",
@@ -85,7 +75,7 @@ export const undergraduateCourses: CourseEntry[] = [
     years: "2012–2022",
     level: "undergraduate",
     scope:
-      "Required course; communication systems, signal transmission, modulation and demodulation, modern communication technologies.",
+      "Required course on communication systems, signal transmission, modulation and demodulation, and modern communication technologies.",
   },
   {
     id: "ug-python-internship",
@@ -93,7 +83,7 @@ export const undergraduateCourses: CourseEntry[] = [
     years: "2019–2020",
     level: "undergraduate",
     scope:
-      "Python programming fundamentals and computational thinking, data structures, algorithms, object-oriented programming, data analysis, visualization, and AI-related programming applications.",
+      "Covers Python fundamentals, computational thinking, data structures, algorithms, and object-oriented programming. Applies Python to data analysis, visualization, and AI programming.",
   },
   {
     id: "ug-iot-internship",
@@ -101,7 +91,7 @@ export const undergraduateCourses: CourseEntry[] = [
     years: "2018–2019",
     level: "undergraduate",
     scope:
-      "Required practical course; Internet of Things systems, sensing technologies, data acquisition, applied system design, and engineering practice.",
+      "Required hands-on course on Internet of Things systems, sensing, data acquisition, applied system design, and engineering practice.",
   },
   {
     id: "ug-info-security",
@@ -109,7 +99,7 @@ export const undergraduateCourses: CourseEntry[] = [
     years: "2017–2018",
     level: "undergraduate",
     scope:
-      "Elective course; information security concepts and practical applications.",
+      "Elective on information security concepts and their practical applications.",
   },
   {
     id: "ug-mobile-comm",
@@ -117,7 +107,7 @@ export const undergraduateCourses: CourseEntry[] = [
     years: "2016–2017",
     level: "undergraduate",
     scope:
-      "Elective course; mobile networks, wireless transmission, and cellular communication technologies.",
+      "Elective on mobile networks, wireless transmission, and cellular communication technologies.",
   },
   {
     id: "ug-dsp-dip",
@@ -125,7 +115,7 @@ export const undergraduateCourses: CourseEntry[] = [
     years: "2010–2016",
     level: "undergraduate",
     scope:
-      "Required course; discrete-time signals and systems, Fourier analysis, digital filters, image processing, DSP applications.",
+      "Required course on discrete-time signals and systems, Fourier analysis, digital filters, image processing, and digital signal processing applications.",
   },
   {
     id: "ug-design-thinking",
@@ -133,7 +123,7 @@ export const undergraduateCourses: CourseEntry[] = [
     years: "2015–2016",
     level: "undergraduate",
     scope:
-      "Elective course; innovation-oriented thinking, interdisciplinary design, and student-centered problem solving.",
+      "Elective on creative thinking, interdisciplinary design, and student-centred problem solving.",
   },
 ];
 
@@ -144,7 +134,7 @@ export const graduateCourses: CourseEntry[] = [
     years: "2020–2025",
     level: "graduate",
     scope:
-      "Graduate foundational course; stochastic modeling, Markov processes, random signals, and applications in business analysis, communication and data systems.",
+      "Foundational graduate course on stochastic modelling, Markov processes, and random signals, with applications in business analysis, communications, and data systems.",
   },
   {
     id: "grad-digital-comm",
@@ -152,7 +142,7 @@ export const graduateCourses: CourseEntry[] = [
     years: "2016–2022",
     level: "graduate",
     scope:
-      "Graduate foundational course; digital modulation, coding, transmission theory, and communication system analysis.",
+      "Foundational graduate course on digital modulation, coding, transmission theory, and the analysis of communication systems.",
   },
   {
     id: "grad-info-theory",
@@ -160,9 +150,11 @@ export const graduateCourses: CourseEntry[] = [
     years: "2017–2020",
     level: "graduate",
     scope:
-      "Graduate foundational course; entropy, channel capacity, source coding, and information transmission.",
+      "Foundational graduate course on entropy, channel capacity, source coding, and information transmission.",
   },
 ];
+
+export const universityCourseCount = undergraduateCourses.length + graduateCourses.length;
 
 export const teachingAwards: TeachingAward[] = [
   {
@@ -278,12 +270,31 @@ export const teachingAwards: TeachingAward[] = [
   },
 ];
 
+export const teachingAwardRoles: Readonly<Record<string, string>> = {
+  "award-baogang-2022": "Individual teaching award",
+  "award-beijing-first-2022": "Teaching achievement · ranked first",
+  "award-beijing-thesis-2022": "Thesis supervision",
+  "award-national-innovation-2022": "Student project · advisor",
+  "award-bnu-teaching-first-2021": "Teaching achievement · ranked first",
+  "award-bnu-basic-edu-2021": "Teaching achievement · ranked first",
+  "award-liyun-2021": "Individual teaching award",
+  "award-internship-2021": "Internship supervision",
+  "award-jingshi-cup-2021": "Student project · advisor",
+  "award-top-ten-2020": "Individual teaching recognition",
+  "award-national-student-prog-2016-2020": "Project advisor recognition",
+  "award-freshman-advisor": "Academic advising",
+  "award-high-quality-course-2015": "Course award",
+  "award-tongding-2014": "Individual faculty award",
+  "award-bnu-undergrad-2014": "Individual teaching award",
+  "award-beijing-skills-2011": "Teaching competition award",
+};
+
 export const teachingReformProjects: TeachingReformProject[] = [
   {
     id: "reform-robotics",
     project:
       "Artificial Intelligence Innovation Practice Course Development Based on Robotics Platform",
-    levelSource: "University-level teaching reform project",
+    levelSource: "University-level curriculum and instructional innovation project",
     funding: "RMB 50,000",
     period: "2021–2022",
     role: "Principal Investigator",
@@ -291,7 +302,7 @@ export const teachingReformProjects: TeachingReformProject[] = [
   {
     id: "reform-cs-program",
     project: "Comprehensive Reform of Computer Science Program",
-    levelSource: "National-level teaching reform project",
+    levelSource: "National-level curriculum and instructional innovation project",
     funding: "RMB 80,000",
     period: "2019–2020",
     role: "Principal Investigator",
@@ -300,106 +311,45 @@ export const teachingReformProjects: TeachingReformProject[] = [
     id: "reform-kg-frontier",
     project:
       'Knowledge-Graph-Based Teaching Reform for "Frontier Technologies in Electronic Information"',
-    levelSource: "University-level teaching reform project",
+    levelSource: "University-level curriculum and instructional innovation project",
     funding: "RMB 20,000",
     period: "2018–2019",
     role: "Principal Investigator",
   },
 ];
 
-export const graduateSupervisionSummary =
-  "Supervised multiple full-time academic and professional master's students in information and communication engineering, computer science, artificial intelligence, wearable sensing, educational technology, computer vision, and AI-based learning analytics. Supervised 18 master's students listed below, including multiple students whose theses were recognized as college-level excellent theses.";
-
-export const graduateAdvisees: GraduateAdvisee[] = [
-  { name: "Student 01", degree: "M.Eng.", distinction: "College-level excellent thesis" },
-  { name: "Student 02", degree: "M.Eng.", distinction: "College-level excellent thesis" },
-  { name: "Student 03", degree: "M.Eng.", distinction: "College-level excellent thesis" },
-  { name: "Student 04", degree: "M.Eng.", distinction: "College-level excellent thesis" },
-  { name: "Student 05", degree: "M.Eng." },
-  { name: "Student 06", degree: "M.Eng.", distinction: "College-level excellent thesis" },
-  { name: "Student 07", degree: "M.Eng.", distinction: "College-level excellent thesis" },
-  { name: "Student 08", degree: "M.Eng." },
-  { name: "Student 09", degree: "M.Eng.", distinction: "College-level excellent thesis" },
-  { name: "Student 10", degree: "Professional Master of Engineering" },
-  { name: "Student 11", degree: "M.Eng.", distinction: "College-level excellent thesis" },
-  { name: "Student 12", degree: "M.Eng.", distinction: "College-level excellent thesis" },
-  { name: "Student 13", degree: "M.Eng." },
-  { name: "Student 14", degree: "M.Eng.", distinction: "College-level excellent thesis" },
-  { name: "Student 15", degree: "M.Eng." },
-  { name: "Student 16", degree: "M.Eng.", distinction: "College-level excellent thesis" },
-  { name: "Student 17", degree: "M.Eng.", distinction: "College-level excellent thesis" },
-  { name: "Student 18", degree: "M.Eng." },
-];
+export const graduateSupervision = {
+  total: 18,
+  thesisHonours: 12,
+  summary:
+    "Supervised 18 documented full-time master's students in academic and professional programs. Their research covered information and communication engineering, computer science, AI, wearable sensing, educational technology, computer vision, and learning analytics.",
+};
 
 export const undergraduateSupervisionSummary =
-  "Supervised undergraduate theses and capstone projects mainly in artificial intelligence, wearable sensing, educational technology, computer vision, and AI-based learning analytics.";
+  "Supervised undergraduate theses and capstone projects, primarily in AI, wearable sensing, educational technology, computer vision, and AI-based learning analytics.";
 
-export const undergraduateThesisAdvisees: UndergraduateThesisAdvisee[] = [
-  {
-    name: "Student 19",
-    thesisTitle: "Undergraduate thesis",
-    distinction: "University-level excellent thesis",
-  },
-  {
-    name: "Student 20",
-    thesisTitle: "Undergraduate thesis",
-    distinction: "College-level excellent thesis",
-  },
-  {
-    name: "Student 21",
-    thesisTitle: "Undergraduate thesis",
-    distinction: "College-level excellent thesis",
-  },
-  {
-    name: "Student 22",
-    thesisTitle: "Undergraduate thesis",
-    distinction: "College-level excellent thesis",
-  },
-  {
-    name: "Student 23",
-    thesisTitle: "Undergraduate thesis",
-    distinction: "College-level excellent thesis",
-  },
-  {
-    name: "Student 24",
-    thesisTitle: "Undergraduate thesis",
-    distinction: "College-level excellent thesis",
-  },
-  {
-    name: "Student 25",
-    thesisTitle: "Undergraduate thesis",
-    distinction: "College-level excellent thesis",
-  },
-  {
-    name: "Student 26",
-    thesisTitle: "Undergraduate thesis",
-    distinction: "College-level excellent thesis",
-  },
-  {
-    name: "Student 27",
-    thesisTitle: "Undergraduate thesis",
-    distinction: "University-level excellent thesis",
-  },
-  {
-    name: "Student 28",
-    thesisTitle: "Undergraduate thesis",
-    distinction: "Beijing Outstanding Undergraduate Thesis",
-  },
-  {
-    name: "Student 29",
-    thesisTitle: "Undergraduate thesis",
-    distinction: "University-level excellent thesis",
-  },
+export const undergraduateThesisOutcomes = [
+  { topic: "Multiplexing methods for 5G cellular communications", distinction: "University-level excellent thesis" },
+  { topic: "Semantic retrieval robotics", distinction: "College-level excellent thesis" },
+  { topic: "Acquisition and analysis of cardiac and pulse signals", distinction: "College-level excellent thesis" },
+  { topic: "Physiological sensing for emotion recognition", distinction: "College-level excellent thesis" },
+  { topic: "Blockchain-based food traceability", distinction: "College-level excellent thesis" },
+  { topic: "Edge hardware for face recognition", distinction: "College-level excellent thesis" },
+  { topic: "Privacy protection for wearable sensor data", distinction: "College-level excellent thesis" },
+  { topic: "Physiological sensing for learning immersion assessment", distinction: "College-level excellent thesis" },
+  { topic: "Classroom teaching evaluation with statistical and machine-learning models", distinction: "University-level excellent thesis" },
+  { topic: "Intelligent vehicle traffic simulation", distinction: "Beijing Outstanding Undergraduate Thesis" },
+  { topic: "Explainable design for lightweight scene-text detection", distinction: "University-level excellent thesis" },
 ];
 
 export const classAdvisingNotes: string[] = [
-  "Class Advisor for 52 full-time academic master's students in Computer Science, 2018–2021.",
-  "Undergraduate Freshman Advisor from 2011 to 2025, supporting academic guidance, major selection, university adaptation, and career planning.",
+  "Served as class advisor to 52 full-time academic master's students in Computer Science (2018–2021).",
+  "Served as a first-year student advisor (2011–2025), helping undergraduates adjust to university, choose a major, plan their studies, and explore careers.",
 ];
 
 export const k12StemOutreach = {
   apIbIntro:
-    "Advanced Placement (AP) and International Baccalaureate Diploma Programme (IB DP). Tutoring covers both Standard Level (SL) and Higher Level (HL) for each IB subject in the table.",
+    "These proposed curriculum focus areas use the College Board Advanced Placement (AP) and International Baccalaureate (IB) Diploma Programme course names shown below. SL and HL indicate standard and higher level.",
   apIbSubjects: [
     {
       subject: "Mathematics",
@@ -433,42 +383,40 @@ export const k12StemOutreach = {
       ibDiploma: ["Physics (SL, HL)"],
     },
   ] as ApIbSubjectRow[],
-  additionalApNote:
-    "AP Cybersecurity and AP Networking (2026–27 pilot, general launch in 2027–28).",
   relatedIbNote:
-    "AI and computing in Digital society, engineering projects in Design technology, and applied physics in Astronomy where schools offer the IB-approved syllabus.",
+    "Related topics include AI and computing in Digital society, engineering projects in Design technology, and applied physics in Astronomy where schools offer the IB-approved syllabus.",
   mathContests: [
     {
       name: "AMC 8",
       description:
-        "Use diagrams and systematic counting to solve problems in ratios, geometry and probability.",
+        "Use diagrams and systematic counting to solve problems involving ratios, geometry, and probability.",
     },
     {
       name: "AMC 10",
       description:
-        "Work through timed sets in algebra, geometry and number theory, then compare solution strategies.",
+        "Work through timed sets in algebra, geometry, and number theory, then compare solution strategies.",
     },
   ] as MathContestPrep[],
   secondaryLecturesIntro:
-    "Delivered AI outreach lectures and provided on-site STEM guidance for secondary students. Outreach schools included Beijing Tongzhou No. 6 Middle School and Zhengzhou Foreign Language Middle School. The following workshop designs pair each topic with a hands-on exercise.",
+    "Delivered AI outreach lectures and provided on-site STEM guidance to secondary students at schools including Beijing Tongzhou No. 6 Middle School and Zhengzhou Foreign Language Middle School. The sample workshop plans below pair each topic with a hands-on exercise.",
   workshops: [
     {
       id: "workshop-cnn",
       title: "A Brief History of AI and a Hands-on Introduction to Classic CNNs",
       description:
-        "Students trace the shift from rule-based systems and the perceptron to convolutional neural networks (CNNs) and transformers. With Codex, they train a small LeNet-style CNN on clothing images, inspect its first-layer feature maps and test it on images held out of training.",
+        "Students trace the shift from rule-based systems and the perceptron to convolutional neural networks (CNNs) and transformers. Using OpenAI Codex, they train a small LeNet-style CNN on clothing images, inspect its first-layer feature maps, and test it on images set aside from training.",
     },
     {
       id: "workshop-transformers",
       title: "Transformers in Large Language Models — Principles and Practice",
       description:
-        'Students break a sentence into tokens and use query, key and value cards to model one self-attention calculation. They then change "river bank" to "savings bank" in a prompt and compare a small language model\'s next-token probabilities.',
+        'Students break a sentence into tokens and use query, key, and value cards to model one self-attention calculation. They then change "river bank" to "savings bank" in a prompt and compare a small language model\'s next-token probabilities.',
     },
     {
       id: "workshop-running-monitor",
       title: "Build a Running Monitor with Codex and Python",
       description:
-        "Students use OpenAI Codex to write and run a Python monitor for a sample student running session. They align heart rate and three-axis acceleration by timestamp, plot the two signals and check the detected running and recovery intervals against the session log.",
+        "Students use OpenAI Codex to write and run a Python monitor for a sample running session. They align heart rate and three-axis acceleration by timestamp, plot the two signals, and check the detected running and recovery intervals against the session log.",
     },
   ] as StemWorkshop[],
 };

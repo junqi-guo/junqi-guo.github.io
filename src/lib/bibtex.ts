@@ -1,4 +1,5 @@
 import type { Publication } from "@/data/publications";
+import { normalizePublicationDoi, publicationDoiUrl } from "@/lib/publicationCitation";
 
 const STOP_WORDS = new Set([
   "a",
@@ -17,31 +18,21 @@ const STOP_WORDS = new Set([
   "from",
 ]);
 
-function formatBibtexAuthor(author: string): string {
-  const trimmed = author.trim();
-  if (trimmed.toLowerCase() === "et al." || trimmed.toLowerCase() === "etc.") {
-    return "others";
-  }
-  if (trimmed === "Junqi Guo") {
-    return "Guo, Junqi";
-  }
-  const parts = trimmed.split(/\s+/);
-  if (parts.length >= 2) {
-    return `${parts[0]}, ${parts.slice(1).join(" ")}`;
-  }
-  return trimmed;
-}
-
 function escapeBibtexValue(value: string): string {
-  return value.replace(/&/g, "\\&").replace(/–/g, "--").replace(/—/g, "---");
+  return value.replace(/[\\{}&%$#_^~]/g, (char) => {
+    if (char === "\\") return "\\textbackslash{}";
+    if (char === "^") return "\\textasciicircum{}";
+    if (char === "~") return "\\textasciitilde{}";
+    return `\\${char}`;
+  });
 }
 
 export function generateBibtexKey(pub: Publication): string {
-  const firstAuthor = pub.authors[0] ?? "guo";
-  const surname =
-    firstAuthor === "Junqi Guo"
-      ? "guo"
-      : firstAuthor.split(/\s+/)[0].toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (pub.citationKey) return pub.citationKey;
+  const surname = pub.authors[0].split(",")[0]
+    .normalize("NFD")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
 
   const titleWords = pub.title
     .toLowerCase()
@@ -59,16 +50,16 @@ export function generateBibtexKey(pub: Publication): string {
 }
 
 export function generateBibtex(pub: Publication): string {
-  const entryType = pub.type === "journal" ? "article" : "inproceedings";
+  const entryType = pub.citationType ?? (pub.type === "journal" ? "article" : "inproceedings");
   const key = generateBibtexKey(pub);
-  const authors = pub.authors.map(formatBibtexAuthor).join(" and ");
+  const authors = pub.authors.map(escapeBibtexValue).join(" and ");
   const title = escapeBibtexValue(pub.title);
   const venue = escapeBibtexValue(pub.venue);
 
   const fields: Array<[string, string]> = [
     ["author", `{${authors}}`],
     ["title", `{{${title}}}`],
-    [pub.type === "journal" ? "journal" : "booktitle", `{${venue}}`],
+    [entryType === "article" ? "journal" : "booktitle", `{${venue}}`],
     ["year", `{${pub.year}}`],
   ];
 
@@ -79,10 +70,18 @@ export function generateBibtex(pub: Publication): string {
     fields.push(["number", `{${escapeBibtexValue(pub.issue)}}`]);
   }
   if (pub.pages) {
-    fields.push(["pages", `{${escapeBibtexValue(pub.pages)}}`]);
+    fields.push(["pages", `{${escapeBibtexValue(pub.pages.replace(/\s*[-–—]+\s*/g, "--"))}}`]);
   }
-  if (pub.doi) {
-    fields.push(["doi", `{${pub.doi}}`]);
+  if (pub.articleNumber) {
+    fields.push(["eid", `{${escapeBibtexValue(pub.articleNumber)}}`]);
+  }
+  if (entryType === "inproceedings" && pub.publisher) {
+    fields.push(["publisher", `{${escapeBibtexValue(pub.publisher)}}`]);
+  }
+  const doi = normalizePublicationDoi(pub.doi);
+  if (doi) {
+    fields.push(["doi", `{${doi}}`]);
+    fields.push(["url", `{${publicationDoiUrl(doi)}}`]);
   }
 
   const body = fields

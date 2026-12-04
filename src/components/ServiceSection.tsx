@@ -9,24 +9,14 @@ const CATEGORY_ORDER: ServiceCategory[] = [
 
 export function ServiceSection() {
   return (
-    <section
-      id="service"
-      className="scroll-mt-20 border-b border-academic-border py-14"
-    >
-      <div className="print-keep-with-next mb-6 flex items-baseline justify-between gap-4 border-b border-academic-border pb-3 print:mb-3 print:pb-1.5">
-        <h2 className="font-serif text-2xl font-medium text-ink-primary sm:text-[1.75rem]">
-          Academic &amp; Professional Service
-        </h2>
-        <span className="font-mono text-xs text-ink-muted">05</span>
-      </div>
-
+    <>
       <div className="space-y-8 print:space-y-3.5">
         {CATEGORY_ORDER.map((category) => {
           const items = serviceEntries.filter((e) => e.category === category);
           if (items.length === 0) return null;
           return (
             <div key={category}>
-              <h3 className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-academic-navy print:mb-1 print:text-[8pt]">
+              <h3 className="mb-2.5 font-serif text-lg font-medium text-academic-navy print:mb-1 print:text-[8pt]">
                 {category}
               </h3>
               <ul className="divide-y divide-academic-border border-y border-academic-border">
@@ -43,7 +33,7 @@ export function ServiceSection() {
                         , {item.organization}
                       </span>
                     </div>
-                    <span className="shrink-0 font-mono text-xs text-academic-navy print:text-[8pt]">
+                    <span className="self-start shrink-0 bg-surface-primary font-mono text-[13px] text-academic-navy print:text-[8pt]">
                       {item.period}
                     </span>
                   </li>
@@ -53,6 +43,6 @@ export function ServiceSection() {
           );
         })}
       </div>
-    </section>
+    </>
   );
 }

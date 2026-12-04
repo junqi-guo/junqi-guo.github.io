@@ -11,7 +11,9 @@ export interface AppliedImpactCase {
   id: string;
   title: string;
   badge: string;
+  officialTitle?: string;
   highlights: string[];
+  announcementUrl?: string;
 }
 
 export interface FundedGrant {
@@ -29,7 +31,7 @@ export const researchContributions: ResearchContribution[] = [
     id: "contrib-muduollm",
     title: "Educational Large Language Model Development at Beijing Normal University",
     summary:
-      "Contributed to the research and development of MuduoLLM with the Faculty of Artificial Intelligence at Beijing Normal University. The university and TAL Education Group developed the model around China's school curriculum. It supports guided tutoring, generates practice questions for specific learning objectives and helps teachers prepare lessons. Beijing schools gained trial access in 2025.",
+      "Contributed to MuduoLLM research and development as part of the Faculty of Artificial Intelligence at Beijing Normal University. The university and TAL Education Group developed the model to align with China's school curriculum. It supports guided tutoring, generates practice questions for specific learning objectives, and helps teachers prepare lessons. Beijing schools gained trial access in 2025.",
     keywords: [
       "MuduoLLM",
       "Curriculum-Aligned LLMs",
@@ -41,11 +43,11 @@ export const researchContributions: ResearchContribution[] = [
     id: "contrib-wearable-sensing",
     title: "Scenario-Driven Wearable Sensing and Computing",
     summary:
-      "Developed a scenario-driven sensing and computing framework for wearable devices, with applications in intelligent physical fitness testing, mobile health monitoring, and rehabilitation movement recognition. Contributions include physiological signal modeling using PPG data, deep learning models combining 1D-CNN and LSTM for adolescent physical fitness classification, wearable cardiopulmonary fitness assessment using XGBoost and Bayesian hyperparameter optimization, and self-learning motion recognition for post-operative rehabilitation monitoring.",
+      "Developed a framework for using wearable devices in physical fitness testing, mobile health monitoring, and movement recognition during rehabilitation. The work included modelling photoplethysmography (PPG) signals and combining one-dimensional convolutional neural networks (1D CNNs) with long short-term memory (LSTM) networks to classify adolescent physical fitness. It also used XGBoost with Bayesian hyperparameter optimization to assess cardiopulmonary fitness using wearable sensors and applied self-learning motion recognition to monitor postoperative rehabilitation.",
     keywords: [
       "Wearable Sensing",
-      "PPG Signal Modeling",
-      "1D-CNN & LSTM",
+      "PPG Signal Modelling",
+      "1D CNNs and LSTM",
       "XGBoost",
       "Mobile Health",
     ],
@@ -55,20 +57,20 @@ export const researchContributions: ResearchContribution[] = [
     title:
       "Intelligent Information Processing for Educational Management and Evaluation",
     summary:
-      "Developed AI-enabled models and systems for educational resource management, learning analytics, online education data protection, and classroom evaluation. Contributions include physiological-data-driven learner cognitive load detection, blockchain-enabled digital rights management for online education multimedia resources, and image-composition-based assessment of children's analogical reasoning.",
+      "Developed AI-enabled models and systems for managing educational resources, analyzing learning data, protecting online education data, and assessing classroom teaching. The work used physiological data to detect learners' cognitive load, blockchain to manage digital rights for online multimedia learning resources, and image composition to assess children's analogical reasoning.",
     keywords: [
       "Learning Analytics",
       "Cognitive Load Detection",
       "Classroom Evaluation",
-      "Educational DRM",
+      "Digital Rights Management",
     ],
   },
   {
     id: "contrib-image-processing",
     title:
-      "Image Processing, Image Retrieval, and Intelligent Medical/Educational Applications",
+      "Image Processing and Retrieval for Medical and Educational Applications",
     summary:
-      "Conducted research on image retrieval, object recognition, image preprocessing, and small-sample image recognition. Contributions include field-of-experts-based noisy image retrieval, weighted-learning-instance retrieval models, optimized CNN-based image recognition, and medical image recognition with economic value.",
+      "Studied image retrieval, object recognition, image preprocessing, and recognition with small training samples. The work used field-of-experts models to retrieve noisy images, weighted training instances for retrieval, and optimized convolutional neural networks for image recognition. It also explored medical image recognition for applications with economic value.",
     keywords: [
       "Image Retrieval",
       "Computer Vision",
@@ -78,27 +80,45 @@ export const researchContributions: ResearchContribution[] = [
   },
 ];
 
+export const educationalAiResearchInterests = [
+  "Educational Large Language Models",
+  "Intelligent Tutoring Systems",
+  "Multimodal Learning Analytics",
+  "AI-Assisted Teaching and Assessment",
+  "Personalized Learning Technologies",
+];
+
+export const classroomAssessmentRecognition = {
+  id: "impact-ai-classroom",
+  inauguralCaseCount: 18,
+  year: 2024,
+  selectingBody: "China's Ministry of Education",
+};
+
 export const appliedImpactCases: AppliedImpactCase[] = [
   {
-    id: "impact-ai-classroom",
-    title: "AI-Enabled Teaching and Learning Assessment",
-    badge: "Ministry of Education National Exemplary Scenario (1 of 18, 2023)",
+    id: classroomAssessmentRecognition.id,
+    title: 'Innovation “AI+” Classroom Teaching Intelligent Evaluation',
+    officialTitle: '创新“AI+”课堂教学智能评测',
+    badge: `Ministry of Education Exemplary Application Case (1 of ${classroomAssessmentRecognition.inauguralCaseCount}, ${classroomAssessmentRecognition.year})`,
+    announcementUrl:
+      "https://news.bnu.edu.cn/zx/zhxw/d14eb5fbbf54470fae517b2d2996825c.htm",
     highlights: [
-      "Served as Principal Investigator and led the project of the Innovative AI-Enabled Classroom Teaching Assessment System, selected by the Ministry of Education of China as one of only 18 national exemplary application scenarios for AI + Higher Education in 2023.",
-      "The project developed an advanced smart education platform designed to transform traditional classroom evaluation through artificial intelligence and data-driven educational analytics. It designed an integrated AI assessment framework combining computer vision, natural language processing, multimodal learning analytics, ensemble learning, and statistical modeling to enable intelligent, real-time analysis of teaching effectiveness, student engagement, classroom interaction, and instructional quality.",
-      "The system established a scalable and interpretable AI-driven teaching evaluation model capable of quantitatively analyzing complex classroom teaching and learning behaviors across multiple dimensions. It quantified and visualized 15 categories of indicators across teacher, student, and slide deck content dimensions, including teacher behavior, teaching posture, teaching tool use, courseware dependence, emotion, movement, gaze, student behavior, attention, activity level, syllabus knowledge-point deviation, key knowledge points, and sensitive words.",
-      "The system was deployed in Smart Classroom 102 of the Faculty of Artificial Intelligence at Beijing Normal University and used to support AI-assisted teaching evaluation for award-winning faculty members and the 2024 Faculty of Artificial Intelligence teaching skills selection process.",
-      "The research outcomes contributed to the advancement of AI-enabled smart education technologies and supported the digital transformation of higher education teaching management, instructional quality assurance, and educational decision-making. AI data models developed through this project have been integrated into smart education products of Hangzhou Hikvision Digital Technology Co., Ltd. and deployed in hundreds of primary and secondary schools across multiple provinces in China.",
+      `Led the research team behind the AI-enabled classroom teaching assessment project, which ${classroomAssessmentRecognition.selectingBody} selected in ${classroomAssessmentRecognition.year} as one of ${classroomAssessmentRecognition.inauguralCaseCount} inaugural exemplary application cases for AI in higher education.`,
+      "The team built a classroom assessment platform that combines computer vision, natural language processing, multimodal learning analytics, ensemble learning, and statistical modelling. The platform was designed to analyze teaching effectiveness, student engagement, classroom interaction, and instructional quality in real time.",
+      "The team designed the evaluation model to scale and produce interpretable results. It measured and visualized 15 categories of indicators for teachers, students, and slide content. Examples included teacher behaviour and posture, use of teaching tools, reliance on courseware, emotion, movement, gaze, student behaviour, attention and activity levels, departures from syllabus topics, key concepts, and sensitive words.",
+      "The Faculty deployed the system in Smart Classroom 102 at Beijing Normal University. It supported AI-assisted evaluations of award-winning instructors and the Faculty of Artificial Intelligence's 2024 teaching skills selection process.",
+      "The work supported the use of data in higher education teaching administration, instructional quality assurance, and decision-making. Hangzhou Hikvision Digital Technology Co., Ltd. incorporated models from the project into education products deployed in hundreds of primary and secondary schools across several provinces in China.",
     ],
   },
   {
     id: "impact-wearable-health",
     title:
-      "Wearable Intelligent Sensing and Physiological Signal Analysis, AI-Based Smart Health Monitoring",
+      "Wearable Sensing and Physiological Signal Analysis for Health Monitoring",
     badge: "BNU-SMARTBAND-V1.0 & -V2.0 Field Deployment",
     highlights: [
-      "Served as Principal Investigator and led projects including Wearable Real-Time Monitoring System for Teenagers' Physical Fitness and Health, AI-Based Physical Fitness Evaluation Model for Teenagers Using Intelligent Wearable Devices, and PPG Physiological Signal Feature Extraction Scheme for Sports Evaluation. These projects collectively focused on wearable intelligent sensing and computing technologies for physical fitness evaluation and health monitoring in secondary school physical education settings.",
-      "Representative research outcomes included the independently developed wearable physical fitness monitoring systems BNU-SMARTBAND-V1.0 and -V2.0, both of which were successfully deployed in physical education teaching and testing practices at Beijing Tongzhou District No. 6 Middle School.",
+      "Served as principal investigator on projects including Wearable Real-Time Monitoring System for Teenagers' Physical Fitness and Health, AI Evaluation Model for Teenagers' Physical Fitness Based on Intelligent Wearables, and PPG Physiological Signal Feature Extraction for Sports Evaluation. The projects used wearable sensing, computing, and AI for fitness assessment and health monitoring in secondary school physical education.",
+      "The projects produced independently developed wearable fitness monitoring systems, BNU-SMARTBAND-V1.0 and -V2.0. Both were used in physical education classes and fitness testing at Beijing Tongzhou District No. 6 Middle School.",
     ],
   },
 ];
@@ -216,3 +236,7 @@ export const fundedGrants: FundedGrant[] = [
     role: "Core Participant",
   },
 ];
+
+export const principalInvestigatorGrants = fundedGrants.filter(
+  ({ role }) => role === "Principal Investigator",
+);
