@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>k-Nearest Neighbours — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+</head>
+<body>
+<h1>k-Nearest Neighbours</h1>
+<p class="lead">Tap to add points of the selected class. Drag the black ★ query point: the lines show its k nearest neighbours, and it takes the class that most of them vote for. The background shows what the classifier would answer at every location.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). Predictions match scikit-learn's KNeighborsClassifier.</p>
+<script src="models.js"></script>
+<script src="frame.js"></script>
+<script>
+var CLASSES = [
+  { name: "Red", color: "#d8574a", light: [248, 201, 196] },
+  { name: "Blue", color: "#3a7fc1", light: [196, 219, 242] },
+  { name: "Amber", color: "#e5a228", light: [249, 228, 180] }
+];
+function looAccuracy(X, y, k, metric) {          // leave-one-out: classify each point using all the others
+  if (X.length < 2) return null;
+  var ok = 0;
+  for (var i = 0; i < X.length; i++) {
+    var m = new StudioModels.KNN(), X2 = X.slice(), y2 = y.slice();
+    X2.splice(i, 1); y2.splice(i, 1);
+    m.train(X2, y2, 3, { k: k, metric: metric });
+    if (StudioModels.argmax(m.predict(X[i])) === y[i]) ok++;
+  }
+  return ok / X.length;
+}
+StudioFrame({
+  classes: CLASSES,
+  presets: ["blobs3", "noisy3", "moons", "xor", "outlier", "empty"],
+  query: [0.6, 0.4],
+  hint: "Tap or click to add a point. Drag the ★ to move the query point.",
+  controls: [
+    { id: "k", label: "k", type: "range", min: 1, max: 25, step: 1, value: 3, fmt: function (v) { return v.toFixed(0); } },
+    { id: "metric", label: "Distance", type: "select", value: "l2", options: [["l2", "Euclidean (L2)"], ["l1", "Manhattan (L1)"]] },
+    { id: "lines", label: "Neighbours", type: "check", value: true }
+  ],
+  makeModel: function () { return new StudioModels.KNN(); },
+  overlay: function (ctx, model, st, h) {
+    if (!st.query) return;
+    var q = h.toPx(st.query);
+    if (st.X.length && st.params.lines) {
+      var nb = model.neighbours(st.query);
+      ctx.strokeStyle = "rgba(0,0,0,0.7)"; ctx.lineWidth = 1.5;
+      nb.forEach(function (i) { var p = h.toPx(st.X[i]); ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); });
+      // circle (or diamond for L1) through the k-th neighbour
+      var far = st.X[nb[nb.length - 1]], r;
+      if (st.params.metric === "l1") {
+        r = (Math.abs(far[0] - st.query[0]) + Math.abs(far[1] - st.query[1])) / 10 * h.SIZE;
+        ctx.beginPath(); ctx.moveTo(q[0], q[1] - r); ctx.lineTo(q[0] + r, q[1]); ctx.lineTo(q[0], q[1] + r); ctx.lineTo(q[0] - r, q[1]); ctx.closePath();
+      } else {
+        r = Math.hypot(far[0] - st.query[0], far[1] - st.query[1]) / 10 * h.SIZE;
+        ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 2 * Math.PI);
+      }
+      ctx.setLineDash([5, 4]); ctx.strokeStyle = "rgba(0,0,0,0.5)"; ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.font = "26px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.lineWidth = 3; ctx.strokeStyle = "#fff"; ctx.strokeText("★", q[0], q[1]);
+    ctx.fillStyle = "#111"; ctx.fillText("★", q[0], q[1]);
+    ctx.textAlign = "start"; ctx.textBaseline = "alphabetic";
+  },
+  stats: function (model, st) {
+    if (!st.X.length) return "Add some points to start.";
+    var k = Math.min(Math.round(st.params.k), st.X.length), votes = model.predict(st.query).map(function (v) { return Math.round(v * k); });
+    var win = StudioModels.argmax(votes), loo = looAccuracy(st.X, st.y, Math.round(st.params.k), st.params.metric);
+    return "★ at (" + st.query[0].toFixed(2) + ", " + st.query[1].toFixed(2) + ") → <b>" + CLASSES[win].name + "</b>" +
+      "<br>Votes of the " + k + " nearest: " + CLASSES.map(function (c, i) { return c.name + " " + votes[i]; }).join(", ") +
+      "<br>Points: " + st.X.length + " · leave-one-out accuracy: <b>" + (loo == null ? "–" : (100 * loo).toFixed(1) + "%") + "</b>";
+  }
+});
+</script>
+</body>
+</html>

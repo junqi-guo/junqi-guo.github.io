@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Support Vector Machine — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+</head>
+<body>
+<h1>Support Vector Machine</h1>
+<p class="lead">Tap to add points. The solid line is the decision boundary <i>f</i>(<b>x</b>) = 0, the dashed lines are the margins <i>f</i>(<b>x</b>) = ±1, and ringed points are support vectors — the only points the boundary depends on. Try the linear kernel first, then the RBF kernel.</p>
+<div id="app"></div>
+<p class="credit">SVM solver: svmjs by Andrej Karpathy (MIT licence, unmodified). Interface adapted from his svmjs demo for the Hands-on AI &amp; STEM Teaching Studio (touch support, buttons, presets; MIT licence). Results checked against scikit-learn's SVC.</p>
+<script src="svm.js"></script>
+<script src="models.js"></script>
+<script src="frame.js"></script>
+<script>
+var CLASSES = [
+  { name: "Red (−1)", color: "#d8574a", light: [248, 201, 196] },
+  { name: "Blue (+1)", color: "#3a7fc1", light: [196, 219, 242] }
+];
+StudioFrame({
+  classes: CLASSES,
+  presets: ["blobs", "outlier", "overlap", "xor", "circles", "moons", "empty"],
+  controls: [
+    { id: "kernel", label: "Kernel", type: "select", value: "linear", options: [["linear", "Linear"], ["rbf", "RBF (Gaussian)"]] },
+    { id: "C", label: "C", type: "log", min: -2, max: 2, step: 0.1, value: 1, fmt: function (v) { return v < 1 ? v.toFixed(2) : v.toFixed(1); } },
+    { id: "sigma", label: "RBF σ", type: "log", min: -0.7, max: 0.7, step: 0.05, value: 1, fmt: function (v) { return v.toFixed(2); } }
+  ],
+  onParams: function (p, c) { c.sigma.row.classList.toggle("off", p.kernel !== "rbf"); c.sigma.input.disabled = p.kernel !== "rbf"; },
+  makeModel: function () { return new StudioModels.SVM(svmjs); },
+  overlay: function (ctx, model, st, h) {
+    if (!model.ready) return;
+    var v = h.gridValues(function (p) { return model.margin(p); });
+    h.drawContour(v, 0, "#111", 2.2);
+    h.drawContour(v, 1, "#3a7fc1", 1.5, [6, 5]);
+    h.drawContour(v, -1, "#d8574a", 1.5, [6, 5]);
+    model.supportVectors().forEach(function (i) {
+      var p = h.toPx(st.X[i]); ctx.beginPath(); ctx.arc(p[0], p[1], 9.5, 0, 2 * Math.PI); ctx.lineWidth = 2; ctx.strokeStyle = "#111"; ctx.stroke();
+    });
+  },
+  stats: function (model, st) {
+    if (!model.ready) return "Add at least one point of each class.";
+    var ok = 0; st.X.forEach(function (x, i) { if ((model.margin(x) > 0 ? 1 : 0) === st.y[i]) ok++; });
+    var s = "Support vectors: <b>" + model.supportVectors().length + "</b> of " + st.X.length + " points" +
+      "<br>Training accuracy: <b>" + (100 * ok / st.X.length).toFixed(1) + "%</b>";
+    if (model.kernel === "linear") {
+      var w = model.svm.getWeights(), n = Math.hypot(w.w[0], w.w[1]);
+      s += "<br>w = (" + w.w[0].toFixed(2) + ", " + w.w[1].toFixed(2) + "), b = " + w.b.toFixed(2) + " · margin width 2/‖w‖ = <b>" + (2 / n).toFixed(2) + "</b>";
+    }
+    return s;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+/* Studio "click to add points" demos. Self-written for the Hands-on AI & STEM Teaching Studio. Licence: MIT. */
+* { box-sizing: border-box; }
+body { margin: 0; padding: 12px; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #1f2933; background: #fff; }
+h1 { font-size: 17px; margin: 0 0 4px; }
+.lead { margin: 0 0 12px; color: #52606d; max-width: 980px; }
+.s2d { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+.s2d-left { flex: 1 1 340px; min-width: 0; max-width: 500px; }
+.s2d-canvas { width: 100%; max-width: 500px; aspect-ratio: 1 / 1; height: auto; display: block; border: 1px solid #9aa5b1; border-radius: 4px; touch-action: none; cursor: crosshair; }
+.s2d-hint { font-size: 12px; color: #616e7c; margin-top: 4px; }
+.s2d-side { flex: 1 1 260px; min-width: 240px; max-width: 460px; }
+.s2d-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 10px; }
+.s2d-label { font-weight: 600; min-width: 88px; }
+.s2d-ctrl input[type=range] { flex: 1 1 140px; min-width: 120px; }
+.s2d-val { min-width: 48px; font-variant-numeric: tabular-nums; }
+select, button { font: inherit; padding: 5px 9px; border: 1px solid #9aa5b1; border-radius: 4px; background: #f5f7fa; color: inherit; min-height: 34px; }
+button { cursor: pointer; }
+button:hover { background: #e4e7eb; }
+.s2d-cls.on { background: #1f2933; color: #fff; border-color: #1f2933; }
+.s2d-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 1px solid #222; vertical-align: -1px; }
+.s2d-ctrl.off { opacity: 0.4; }
+.s2d-stats { background: #f5f7fa; border-radius: 4px; padding: 8px 10px; font-size: 13px; }
+.s2d-stats b { font-variant-numeric: tabular-nums; }
+.s2d-panel { background: #fbfbfb; border: 1px solid #e4e7eb; border-radius: 4px; padding: 8px 10px; font: 12px/1.4 ui-monospace, Consolas, monospace; white-space: pre; overflow-x: auto; max-height: 260px; margin: 10px 0 0; }
+.credit { font-size: 11px; color: #7b8794; margin-top: 14px; max-width: 980px; }
+@media (max-width: 600px) { body { padding: 8px; } .s2d-side { min-width: 0; } .s2d-label { min-width: 70px; } }

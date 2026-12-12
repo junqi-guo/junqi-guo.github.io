@@ -1,0 +1,4 @@
+This folder is a self-hosted build of TensorFlow Playground.
+Source: https://github.com/tensorflow/playground
+Licence: Apache-2.0 (full text in the LICENSE file in this folder).
+Changes: Google Analytics removed; otherwise unmodified.

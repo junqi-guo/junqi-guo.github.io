@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Thresholds, confusion matrix and ROC — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<style>
+.roc { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+.roc-col { flex: 1 1 320px; min-width: 0; max-width: 560px; }
+.roc-strip, .roc-curve { width: 100%; height: auto; display: block; border: 1px solid #9aa5b1; border-radius: 4px; touch-action: none; }
+.roc-strip { cursor: ew-resize; }
+table.cm { border-collapse: collapse; margin: 6px 0 10px; font-variant-numeric: tabular-nums; }
+table.cm th, table.cm td { border: 1px solid #cbd2d9; padding: 6px 10px; text-align: center; }
+table.cm th { background: #f5f7fa; font-weight: 600; font-size: 13px; }
+td.tp { background: #d9ead3; } td.tn { background: #e3eef8; } td.fp, td.fn { background: #f8d7d3; }
+.metrics { display: grid; grid-template-columns: auto auto; gap: 2px 14px; font-size: 13px; margin-bottom: 10px; }
+.metrics b { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<h1>Thresholds, the confusion matrix and the ROC curve</h1>
+<p class="lead">Each dot is one test example with the score a classifier gave it. Drag the threshold (or use the slider): everything to its right is predicted <b>positive</b>. Watch the confusion matrix, the metrics and the point on the ROC curve move together.</p>
+<div id="app" class="roc">
+  <div class="roc-col">
+    <canvas id="strip" class="roc-strip" width="560" height="286" aria-label="Scores of positive and negative examples with a draggable threshold"></canvas>
+    <div class="s2d-row" style="margin-top:8px">
+      <label class="s2d-label" for="thr">Threshold</label>
+      <input id="thr" type="range" min="0" max="1" step="0.01" value="0.5" style="flex:1 1 200px">
+      <output id="thrv" class="s2d-val">0.50</output>
+    </div>
+    <div class="s2d-row">
+      <label class="s2d-label" for="model">Classifier</label>
+      <select id="model">
+        <option value="good">Good model</option>
+        <option value="weak">Weak model</option>
+        <option value="random">Random guessing</option>
+        <option value="perfect">Perfect model</option>
+        <option value="rare">Good model, rare positives (1 in 10)</option>
+      </select>
+    </div>
+    <div class="s2d-row">
+      <button type="button" id="best">Threshold with best accuracy</button>
+      <button type="button" id="newdata">New sample</button>
+    </div>
+  </div>
+  <div class="roc-col">
+    <table class="cm" aria-label="Confusion matrix">
+      <tr><th></th><th>Predicted positive</th><th>Predicted negative</th></tr>
+      <tr><th>Actually positive</th><td class="tp" id="tp"></td><td class="fn" id="fn"></td></tr>
+      <tr><th>Actually negative</th><td class="fp" id="fp"></td><td class="tn" id="tn"></td></tr>
+    </table>
+    <div class="metrics" id="metrics"></div>
+    <canvas id="curve" class="roc-curve" width="420" height="420" aria-label="ROC curve" style="max-width:420px"></canvas>
+  </div>
+</div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). The ROC curve and AUC match scikit-learn's roc_curve and roc_auc_score.</p>
+<script src="models.js"></script>
+<script src="roc.js"></script>
+</body>
+</html>

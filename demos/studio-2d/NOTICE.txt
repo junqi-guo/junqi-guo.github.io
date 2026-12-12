@@ -1,0 +1,10 @@
+Interactive demos written for the Hands-on AI & STEM Teaching Studio (MIT licence, see LICENSE):
+  knn.html, svm.html, tree.html, roc.html, frame.js, models.js, roc.js, studio2d.css.
+The interface of svm.html and tree.html is adapted from Andrej Karpathy's svmjs and forestjs demos
+(https://github.com/karpathy/svmjs, https://github.com/karpathy/forestjs, MIT licence).
+
+svm.js is copied unmodified from https://github.com/karpathy/svmjs (commit b75b71289dd81fc909a5b3fb8b1caf20fbe45121),
+MIT licence, Copyright (c) Andrej Karpathy; see LICENSE-svmjs.
+
+The models were checked against scikit-learn: KNN and single decision trees give identical
+predictions; the SVM's decision values agree closely with sklearn.svm.SVC.

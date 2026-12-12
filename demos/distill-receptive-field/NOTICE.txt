@@ -1,0 +1,4 @@
+This folder is a self-hosted build of Figure 1 of "Computing Receptive Fields of Convolutional Neural Networks" by André Araujo, Wade Norris and Jack Sim (Distill, 2019, doi:10.23915/distill.00021).
+Source: https://github.com/distillpub/post--computing-receptive-fields (commit 6392d90)
+Licence: CC BY 4.0. The repository has no LICENSE file; Distill states that diagrams and text of its articles are licensed under CC BY 4.0 (https://distill.pub/faq/ and the reuse note at the end of the article). Full licence text: https://creativecommons.org/licenses/by/4.0/legalcode (full text in the LICENSE file in this folder).
+Changes: Only Figure 1 is kept, on its own page; the Distill page template, MathJax and the pointer icon from distill.pub are not used; slider values can be preset from the address (#k1=..&p1=..&s1=..); the desktop layout is always used and scaled down to fit narrow screens.

@@ -1,0 +1,4 @@
+This folder is a self-hosted build of CNN Explainer (Polo Club of Data Science).
+Source: https://github.com/poloclub/cnn-explainer
+Licence: MIT (full text in the LICENSE file in this folder).
+Changes: Promotion overlay and the polyfill.io script removed; asset paths moved under /demos/cnn-explainer.
