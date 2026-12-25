@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>k-nearest neighbours, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.kn-main { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.kn-plotbox { flex: 1 1 440px; min-width: 0; max-width: 560px; }
+.kn-plotbox svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; user-select: none; -webkit-user-select: none; }
+#kn-side { margin-top: 8px; }
+.kn-exp { flex: 1 1 340px; min-width: 0; max-width: 560px; }
+.kn-small { display: block; width: 100%; max-width: 400px; height: auto; margin-top: 8px; }
+.kn-lab { paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.kn-near { display: block; width: 100%; max-width: 380px; height: auto; margin-top: 8px; }
+.kn-draw { display: block; width: 224px; height: 224px; background: #000; border-radius: 6px; touch-action: none; cursor: crosshair; }
+.kn-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; }
+.kn-btns button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.kn-out { font-size: 13px; line-height: 1.6; margin-top: 6px; }
+.s2d-row label { font-size: 13px; }
+.st-tbl tr.hl td { background: #fff1d6; }
+</style>
+</head>
+<body>
+<h1>k-nearest neighbours, step by step</h1>
+<p class="lead">An unknown fruit, ten known ones and a ruler. Press <b>Next step</b> to measure distances, let the nearest neighbours <b>vote</b>, choose <b>k</b>, see why units matter, and find out what goes wrong in many dimensions. Every number is filled in, and you can drag the ★. Below, place your own points and let 4,000 stored digits read your handwriting.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). Neighbours, votes, leave-one-out results, regression curves and digit answers match NumPy and scikit-learn (demo-builds/check_knn.py). Digits: MNIST by Yann LeCun, Corinna Cortes and Christopher J.C. Burges (CC BY-SA 3.0), here 5,000 images reduced to 14 × 14 pixels. Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="stepper.js"></script>
+<script src="models.js"></script>
+<script src="frame.js"></script>
+<script src="softmax-digits.js"></script>
+<script src="knn.js"></script>
+<script>KnnDemo();</script>
+</body>
+</html>

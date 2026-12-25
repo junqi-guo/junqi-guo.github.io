@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Optimizers, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.op-main { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.op-plotbox { flex: 1 1 420px; min-width: 0; max-width: 520px; }
+.op-plotbox svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; user-select: none; -webkit-user-select: none; }
+.op-plotbox svg.op-loss { margin-top: 8px; }
+.op-frame { display: none; margin-top: 12px; }
+.op-plotbox.op-frameonly { display: none; }
+.op-frame iframe { width: 100%; height: 460px; border: 1px solid #e4e7eb; border-radius: 6px; background: #fff; }
+@media (max-width: 640px) { .op-frame iframe { height: 620px; } }
+.op-exp { flex: 1 1 340px; min-width: 0; max-width: 560px; }
+.op-lab { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.op-btns { margin-top: 8px; font-size: 13px; color: #52606d; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.op-btns button { padding: 2px 8px; font-size: 12.5px; }
+.op-btns button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.op-code { font-size: 12px; background: #f5f7fa; border: 1px solid #e4e7eb; border-radius: 6px; padding: 8px; overflow-x: auto; }
+.op-note { font-size: 13px; margin-top: 8px; }
+.op-lrs .s2d-label { min-width: 150px; }
+</style>
+</head>
+<body>
+<h1>Optimizers, step by step</h1>
+<p class="lead">Gradient descent, momentum, RMSProp and Adam on surfaces with two parameters. Press <b>Next step</b>: see why plain gradient descent crawls in a narrow valley and what limits its speed, work out momentum, RMSProp and Adam by hand (including why Adam needs a bias correction), explore momentum in Gabriel Goh's Distill figure, then race all four on three surfaces where a different optimizer wins each time.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). Every path matches NumPy and PyTorch's torch.optim SGD, RMSprop and Adam (demo-builds/check_optim.py). Valley test function from Dive into Deep Learning §12.6 (CC BY-SA 4.0). Step 7 embeds the opening figure of "Why Momentum Really Works" by Gabriel Goh (Distill, 2017, CC BY 4.0), self-hosted. Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="stepper.js"></script>
+<script src="optim.js"></script>
+<script>OptimDemo();</script>
+</body>
+</html>

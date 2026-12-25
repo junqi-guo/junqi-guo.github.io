@@ -1,0 +1,6 @@
+This folder is a self-hosted build of "Visualizing memorization in RNNs" by Andreas Madsen (Distill, 2019, doi:10.23915/distill.00016).
+Source: https://github.com/distillpub/post--memorization-in-rnns (commit 2d3ca6c)
+Licence: Article text and figures: CC BY 4.0 (Distill, https://creativecommons.org/licenses/by/4.0/legalcode); code: MIT (LICENSE.md, NearForm Ltd). Bundled: Distill template v2 built from https://github.com/distillpub/template (commit bf862cc), Apache 2.0 (LICENSE-distill-template); KaTeX 0.9.0, MIT (katex/LICENSE) (full text in the LICENSE file in this folder).
+Changes: The repository's prebuilt public/ folder is served as it is, including the trained GRU autocomplete model (save/). The Distill template and KaTeX are served from this folder instead of distill.pub and cdnjs; a noindex tag and a one-line notice naming the source were added. Very old browsers without web components are not supported (the template's polyfills are not included).
+
+Hosting: the files of "Distill autocomplete GRU checkpoint" are served from the Studio's model site at /lab01-assets-1/distill-memorization/save/ (repository junqi-guo/lab01-assets-1), unchanged and under the licences above.

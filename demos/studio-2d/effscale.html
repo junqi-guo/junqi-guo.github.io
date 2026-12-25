@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Compound scaling calculator (EfficientNet) — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<style>
+.es-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 22px;margin:10px 0}
+.es-ctl label{display:block;font-size:14px}
+.es-ctl input[type=range]{width:100%}
+.es-presets button{margin:0 6px 6px 0}
+.es-box{border:1px solid #e5e7eb;border-radius:8px;padding:10px 14px;margin:12px 0}
+.es-box h2{font-size:17px;margin:2px 0 6px}
+table.es{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
+table.es th,table.es td{border-bottom:1px solid #e5e7eb;padding:5px 8px;text-align:left}
+table.es th{background:#f3f4f6}
+table.es td.n,table.es th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.es tr.on td{background:#eff6ff;font-weight:600}
+.es-sum{background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;padding:10px 14px;margin:10px 0;font-size:15px}
+.es-formula{font-family:ui-monospace,Consolas,monospace;font-size:13px;white-space:pre-wrap;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;padding:10px;margin:8px 0;overflow-x:auto}
+#chart{width:100%;max-width:620px;height:auto;aspect-ratio:620/300;border:1px solid #cbd2d9;border-radius:4px;display:block;background:#fff}
+.es-scroll{overflow-x:auto}
+@media (max-width:700px){table.es .wide{display:none}}
+</style>
+</head>
+<body>
+<h1>Compound scaling calculator: depth, width and resolution</h1>
+<p class="lead">To make a network more accurate you can make it <b>deeper</b> (more layers), <b>wider</b> (more channels per layer) or feed it
+<b>bigger pictures</b> (higher resolution). EfficientNet (Tan and Le, 2019) scales all three together with fixed ratios. Move the sliders and
+see how the size and the amount of computation of EfficientNet-B0 change; the numbers are computed layer by layer for the real network.</p>
+
+<div class="es-box">
+<h2>1 · Scale one thing, or all three</h2>
+<div class="es-ctl">
+  <label>Depth multiplier d (layers × d): <b id="v-d"></b><input type="range" id="d" min="1" max="4" step="0.01" value="1"></label>
+  <label>Width multiplier w (channels × w): <b id="v-w"></b><input type="range" id="w" min="1" max="3" step="0.01" value="1"></label>
+  <label>Resolution (picture size): <b id="v-r"></b><input type="range" id="r" min="224" max="672" step="4" value="224"></label>
+</div>
+<div class="es-presets">Settings of the published models:
+  <span id="presets"></span>
+</div>
+<div class="es-sum" id="sum"></div>
+</div>
+
+<div class="es-box">
+<h2>2 · Compound scaling with one number φ</h2>
+<label style="font-size:14px">Compound coefficient φ: <b id="v-phi"></b><input type="range" id="phi" min="0" max="7" step="0.25" value="0" style="width:100%;max-width:420px"></label>
+<p class="s2d-hint">φ sets all three at once: d = 1.2<sup>φ</sup>, w = 1.1<sup>φ</sup>, resolution = 224 × 1.15<sup>φ</sup>. The paper found 1.2, 1.1 and
+1.15 by a small grid search on B0, under the rule 1.2 × 1.1² × 1.15² ≈ 2, so each step of φ should roughly double the computation.</p>
+<div class="es-sum" id="phisum"></div>
+</div>
+
+<div class="es-box">
+<h2>3 · Where the parameters and the computation go</h2>
+<div class="es-scroll"><table class="es">
+  <thead><tr><th>Part</th><th class="n">Picture size</th><th class="n">Channels</th><th class="n">Blocks</th><th class="n">Parameters</th><th class="n wide">Multiply-adds</th></tr></thead>
+  <tbody id="stages"></tbody>
+</table></div>
+</div>
+
+<div class="es-box">
+<h2>4 · The published EfficientNets</h2>
+<p class="s2d-hint" style="margin:0 0 4px">ImageNet top-1 accuracy (paper, Table 2) against multiply-adds per picture; the dashed line is your setting.</p>
+<canvas id="chart" width="620" height="300" aria-label="ImageNet top-1 accuracy against multiply-adds for EfficientNet-B0 to B7"></canvas>
+<div class="es-scroll"><table class="es">
+  <thead><tr><th>Model</th><th class="n wide">d</th><th class="n wide">w</th><th class="n">Size</th><th class="n">Parameters</th><th class="n">Multiply-adds</th><th class="n wide">Paper: params / FLOPs</th><th class="n">Top-1</th></tr></thead>
+  <tbody id="models"></tbody>
+</table></div>
+<p class="s2d-hint">B = billion. Parameters and multiply-adds: computed. The paper's "FLOPs" are multiply-adds, as here. Computed counts: our layer-by-layer count of EfficientNet-B0 (Table 1 of the paper,
+channel numbers rounded to multiples of 8 and block counts rounded up, as in torchvision); they agree with PyTorch (torchvision's
+EfficientNet built with the same d and w) for every setting we checked. Batch-norm, activations and the squeeze-and-excitation gating
+are not counted as multiply-adds.</p>
+</div>
+
+<div class="es-formula" id="formula"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). Network structure, scaling coefficients,
+model settings and accuracies from Tan and Le (2019), "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks", §3.3, §4,
+Tables 1 and 2; per-model (w, d, resolution) from the official TensorFlow implementation (tensorflow/tpu, efficientnet_builder.py).</p>
+<script src="effscale.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var E = window.EffScale;
+  // official settings (efficientnet_builder.py) and Table 2 of the paper
+  var MODELS = [
+    ["B0", 1.0, 1.0, 224, "5.3M", "0.39B", 77.1], ["B1", 1.0, 1.1, 240, "7.8M", "0.70B", 79.1],
+    ["B2", 1.1, 1.2, 260, "9.2M", "1.0B", 80.1], ["B3", 1.2, 1.4, 300, "12M", "1.8B", 81.6],
+    ["B4", 1.4, 1.8, 380, "19M", "4.2B", 82.9], ["B5", 1.6, 2.2, 456, "30M", "9.9B", 83.6],
+    ["B6", 1.8, 2.6, 528, "43M", "19B", 84.0], ["B7", 2.0, 3.1, 600, "66M", "37B", 84.3]];
+  var base = E.count(1, 1, 224);
+  function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
+  function big(n) { return n >= 1e9 ? (n / 1e9).toFixed(2) + " billion" : (n / 1e6).toFixed(1) + " million"; }
+  function x(v) { return v.toFixed(v < 10 ? 2 : 1) + "×"; }
+  MODELS.forEach(function (m) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = m[0];
+    b.onclick = function () { set(m[2], m[1], m[3]); }; $("presets").appendChild(b);
+  });
+  function set(d, w, r) { $("d").value = d; $("w").value = w; $("r").value = r; update(); }
+
+  function chart(cur) {
+    var cv = $("chart"), c = cv.getContext("2d"), W = cv.width, H = cv.height, L = 52, R = 14, T = 14, B = 40;
+    c.clearRect(0, 0, W, H); c.font = "12px system-ui, sans-serif";
+    var lx = function (v) { return L + (Math.log10(v) - Math.log10(0.2e9)) / (Math.log10(200e9) - Math.log10(0.2e9)) * (W - L - R); };
+    var ly = function (a) { return T + (86 - a) / (86 - 75) * (H - T - B); };
+    c.strokeStyle = "#e4e7eb"; c.fillStyle = "#52606d";
+    [0.2e9, 1e9, 5e9, 20e9, 100e9].forEach(function (v) { var X = lx(v); c.beginPath(); c.moveTo(X, T); c.lineTo(X, H - B); c.stroke(); c.fillText(v / 1e9 + "B", X - 10, H - B + 15); });
+    [76, 78, 80, 82, 84, 86].forEach(function (a) { var Y = ly(a); c.beginPath(); c.moveTo(L, Y); c.lineTo(W - R, Y); c.stroke(); c.fillText(a + "%", 12, Y + 4); });
+    c.fillText("multiply-adds per picture (log scale)", L + 140, H - 6);
+    c.strokeStyle = "#1d4ed8"; c.fillStyle = "#1d4ed8"; c.lineWidth = 2; c.beginPath();
+    MODELS.forEach(function (m, i) { var o = E.count(m[2], m[1], m[3]), X = lx(o.macs), Y = ly(m[6]); if (i) c.lineTo(X, Y); else c.moveTo(X, Y); });
+    c.stroke();
+    MODELS.forEach(function (m) { var o = E.count(m[2], m[1], m[3]), X = lx(o.macs), Y = ly(m[6]); c.beginPath(); c.arc(X, Y, 3.5, 0, 7); c.fill(); c.fillText(m[0], X + 5, Y - 6); });
+    var X = lx(Math.min(Math.max(cur, 0.2e9), 200e9));
+    c.strokeStyle = "#ea580c"; c.lineWidth = 2; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(X, T); c.lineTo(X, H - B); c.stroke(); c.setLineDash([]);
+    c.fillStyle = "#ea580c"; c.fillText("your setting", Math.min(X + 4, W - 80), T + 12);
+  }
+
+  function update() {
+    var d = +$("d").value, w = +$("w").value, r = +$("r").value, o = E.count(d, w, r), rr = r / 224;
+    $("v-d").textContent = d.toFixed(2); $("v-w").textContent = w.toFixed(2); $("v-r").textContent = r + " × " + r + " (×" + rr.toFixed(2) + ")";
+    var rule = d * w * w * rr * rr;
+    $("sum").innerHTML = "Parameters: <b>" + fmt(o.params) + "</b> (" + x(o.params / base.params) + " B0) &nbsp;·&nbsp; multiply-adds per picture: <b>" +
+      big(o.macs) + "</b> (" + x(o.macs / base.macs) + " B0) &nbsp;·&nbsp; " + o.blocks + " blocks.<br>" +
+      "Rule of thumb d · w² · r² = " + d.toFixed(2) + " · " + w.toFixed(2) + "² · " + rr.toFixed(2) + "² = <b>" + x(rule) + "</b> the computation of B0" +
+      " (actual: " + x(o.macs / base.macs) + "; the difference comes from rounding channels and layers, and from the first and last layers, which do not get deeper)." +
+      "<br>The resolution changes the computation but <b>not</b> the number of parameters: the same filters slide over more positions.";
+    MODELS.forEach(function (m, i) { var tr = $("models").children[i]; if (tr) tr.className = (Math.abs(m[1] - w) < 1e-9 && Math.abs(m[2] - d) < 1e-9 && m[3] === r) ? "on" : ""; });
+    $("stages").innerHTML = o.stages.map(function (s) {
+      return "<tr><td>" + s.name + "</td><td class=\"n\">" + s.res + " × " + s.res + "</td><td class=\"n\">" + s.ch + "</td><td class=\"n\">" + s.layers +
+        "</td><td class=\"n\">" + (s.params != null ? fmt(s.params) : "") + "</td><td class=\"n wide\">" + (s.macs != null ? fmt(s.macs) : "") + "</td></tr>";
+    }).join("");
+    chart(o.macs);
+    $("formula").textContent =
+      "Depth:      blocks per stage  = ceil(B0 blocks × d)        e.g. stage 6: ceil(4 × " + d.toFixed(2) + ") = " + Math.ceil(4 * d) + "\n" +
+      "Width:      channels          = round8(B0 channels × w)   e.g. stem: round8(32 × " + w.toFixed(2) + ") = " + E.divisible(32 * w) + "\n" +
+      "Resolution: picture size r    (B0: 224)                   multiply-adds of a layer = weights × output height × output width\n" +
+      "Compound:   d = α^φ, w = β^φ, r = 224·γ^φ with α = 1.2, β = 1.1, γ = 1.15 and α·β²·γ² = " + (1.2 * 1.1 * 1.1 * 1.15 * 1.15).toFixed(3) + " ≈ 2";
+  }
+  function phiUpdate(apply) {
+    var p = +$("phi").value, d = Math.pow(1.2, p), w = Math.pow(1.1, p), r = Math.round(224 * Math.pow(1.15, p) / 4) * 4;
+    $("v-phi").textContent = p.toFixed(2);
+    var o = E.count(d, w, r);
+    $("phisum").innerHTML = "d = 1.2<sup>" + p + "</sup> = <b>" + d.toFixed(2) + "</b>, w = 1.1<sup>" + p + "</sup> = <b>" + w.toFixed(2) + "</b>, resolution = <b>" + r +
+      "</b> → " + big(o.macs) + " multiply-adds = <b>" + x(o.macs / base.macs) + "</b> B0; 2<sup>φ</sup> = " + x(Math.pow(2, p)) + ". Parameters: " + fmt(o.params) + ".";
+    if (apply === false) return;
+    $("d").value = Math.min(4, d); $("w").value = Math.min(3, w); $("r").value = Math.min(672, r);
+    update();
+  }
+  $("models").innerHTML = MODELS.map(function (m) {
+    var o = E.count(m[2], m[1], m[3]);
+    return "<tr><td>" + m[0] + "</td><td class=\"n wide\">" + m[2] + "</td><td class=\"n wide\">" + m[1] + "</td><td class=\"n\">" + m[3] + "</td><td class=\"n\">" +
+      fmt(o.params) + "</td><td class=\"n\">" + (o.macs / 1e9).toFixed(2) + " B</td><td class=\"n wide\">" + m[4] + " / " + m[5] + "</td><td class=\"n\">" + m[6].toFixed(1) + "%</td></tr>";
+  }).join("");
+  ["d", "w", "r"].forEach(function (id) { $(id).oninput = update; });
+  $("phi").oninput = function () { phiUpdate(true); };
+  var h = {}; location.hash.slice(1).split("&").forEach(function (kv) { var q = kv.split("="); if (q[0]) h[q[0]] = q[1]; });
+  if (h.model) { var m = MODELS.filter(function (z) { return z[0] === h.model.toUpperCase(); })[0]; if (m) set(m[2], m[1], m[3]); else update(); }
+  else if (h.phi) { $("phi").value = h.phi; phiUpdate(true); }
+  else { if (h.d) $("d").value = h.d; if (h.w) $("w").value = h.w; if (h.r) $("r").value = h.r; update(); }
+  if (!h.phi) phiUpdate(false);
+})();
+</script>
+</body>
+</html>

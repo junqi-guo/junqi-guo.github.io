@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Neural-network training lab — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<style>.nl-wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}.nl-ctl{flex:0 1 300px;min-width:0}.nl-view{flex:1 1 520px;min-width:0}
+.nl-group{border:1px solid #e4e7eb;border-radius:4px;margin:0 0 8px;padding:4px 8px 0}.nl-group legend{font-weight:600;font-size:13px;padding:0 4px}
+.nl-group .s2d-row{margin-bottom:6px}.nl-group .s2d-label{min-width:104px;font-weight:500}.nl-group select{max-width:100%;flex:1 1 120px;min-width:0}
+.nl-btns button{flex:1 1 auto}.nl-run{background:#e8f0fe;border-color:#2563eb;font-weight:600}
+.nl-row{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0}.nl-box{flex:0 1 300px;min-width:0}.nl-grow{flex:1 1 300px}.nl-full{width:100%}
+.nl-title{font-weight:600;font-size:13px;margin:6px 0 3px}.nl-cv{width:100%;height:auto;display:block;border:1px solid #e4e7eb;border-radius:4px}.nl-sq{max-width:300px;aspect-ratio:1/1}
+.nl-status{font-variant-numeric:tabular-nums}.nl-bn{max-height:none;white-space:pre-wrap}</style>
+</head>
+<body>
+<h1>Neural-network training lab</h1>
+<p class="lead">A real multilayer perceptron, trained in your browser with mini-batch gradient descent: 2 inputs, the hidden layers you choose, and one output that separates blue from orange. Change one setting at a time and press <b>Train</b>: watch the loss curves, the decision boundary, and inside the network — how spread out each layer's outputs are and how large its gradients are.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). Forward and backward passes are written out by hand; with the same starting weights, mini-batches and noise, every step's loss, learning rate and the final weights match the same network trained in PyTorch (torch.optim.SGD with its learning-rate schedulers, BatchNorm1d, LayerNorm).</p>
+<script src="netlab.js"></script>
+<script>NetLabDemo();</script>
+</body>
+</html>

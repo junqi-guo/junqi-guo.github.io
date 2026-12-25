@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Doodle recognition: a CNN guesses what you draw</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:12px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2933;background:#fff}
+h1{font-size:17px;margin:0 0 4px}
+h2{font-size:15px;margin:16px 0 6px}
+.lead{margin:0 0 10px;color:#52606d;max-width:980px}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:6px;min-width:0}
+#pad{width:min(340px,92vw);height:auto;aspect-ratio:1/1;border:2px solid #9aa5b1;border-radius:6px;touch-action:none;cursor:crosshair;background:#fff;display:block}
+#seen{width:112px;height:112px;image-rendering:pixelated;border:1px solid #9aa5b1;background:#000}
+button{font:inherit;padding:5px 10px;border:1px solid #9aa5b1;border-radius:4px;background:#f5f7fa;color:inherit;min-height:34px;cursor:pointer}
+button:hover{background:#e4e7eb}
+button.primary{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+#prompt{font-size:16px;font-weight:600;min-height:1.5em}
+.bars{min-width:280px;max-width:420px}
+.bar{display:grid;grid-template-columns:130px 1fr 52px;gap:6px;align-items:center;font-size:13px;margin:3px 0}
+.bar .tr{height:12px;background:#e4e7eb;border-radius:6px;overflow:hidden}
+.bar .tr span{display:block;height:100%;background:#93c5fd}
+.bar.top .tr span{background:#1d4ed8}.bar.top{font-weight:600}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+#status,#tstatus{background:#f5f7fa;border-radius:4px;padding:6px 10px;font-size:13px;max-width:980px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:2px 10px;max-width:980px;font-size:13px;max-height:220px;overflow-y:auto;border:1px solid #e4e7eb;border-radius:4px;padding:6px}
+.hint{font-size:12px;color:#616e7c;max-width:420px}
+#chart{width:100%;max-width:460px;height:auto;aspect-ratio:460/200;border:1px solid #cbd2d9;border-radius:4px;display:block}
+select{font:inherit;padding:3px;max-width:100%}
+label:has(#arch){display:inline-block;max-width:100%}
+.why{background:#fff8e6;border:1px solid #f0d58c;border-radius:4px;padding:8px 12px;font-size:13px;margin-top:14px;max-width:980px}
+.credit{font-size:11px;color:#7b8794;margin-top:14px;max-width:980px}
+.tabs{display:flex;gap:6px;margin:4px 0}
+.tabs button.on{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+</style>
+</head>
+<body>
+<h1>Doodle recognition: a CNN guesses what you draw</h1>
+<p class="lead">Draw something on the pad — a cat, a house, the sun, a bicycle… A convolutional network trained on a million doodles that
+people drew in about 20 seconds each guesses what it is while you draw. It knows 100 things (list below). Then train your own small
+network on a few things you choose, right here in the browser.</p>
+<div class="row">
+  <div class="col">
+    <div id="prompt"></div>
+    <canvas id="pad" width="340" height="340" aria-label="drawing pad"></canvas>
+    <div class="btns">
+      <button type="button" id="clear">Clear</button>
+      <button type="button" id="undo">Undo stroke</button>
+      <button type="button" id="suggest">Suggest something to draw</button>
+    </div>
+  </div>
+  <div class="col">
+    <div class="tabs" id="tabs">
+      <button type="button" data-m="studio" class="on">Studio model (100 things)</button>
+      <button type="button" data-m="mine" id="tab-mine" disabled>Your model</button>
+    </div>
+    <div class="bars" id="bars"></div>
+    <div class="row" style="gap:10px;align-items:center">
+      <canvas id="seen" width="28" height="28"></canvas>
+      <p class="hint" style="max-width:280px">What the network sees: your drawing moved to the centre, scaled so that its longest side is
+      26 pixels, and redrawn as 28 × 28 grey pixels with lines 2 pixels wide — the same way as the training doodles.</p>
+    </div>
+  </div>
+</div>
+<div id="status">Loading the model…</div>
+
+<h2>Train your own doodle network</h2>
+<p class="hint" style="max-width:980px">Pick 3 to 10 things. The page downloads 1,000 doodles of each (about 0.8 MB per thing), keeps 200 of
+each aside as a test set and trains a small CNN on the other 800 — on your device. Then switch to "Your model" above and draw.</p>
+<div class="grid" id="pick"></div>
+<div class="btns" style="margin:8px 0;align-items:center">
+  <label>Network: <select id="arch">
+    <option value="tiny">tiny: conv 8 → pool → conv 16 → pool → dense</option>
+    <option value="small" selected>small: conv 16 → conv 16 → pool → conv 32 → pool → dense 64</option>
+    <option value="dense">no convolution: dense 64 → dense</option></select></label>
+  <label>Epochs: <select id="epochs"><option>3</option><option selected>5</option><option>10</option></select></label>
+  <button type="button" class="primary" id="train">Train</button>
+  <button type="button" id="stop">Stop</button>
+</div>
+<div id="tstatus">Pick some things, then press Train.</div>
+<canvas id="chart" width="460" height="200"></canvas>
+<p class="hint">Blue: test accuracy (200 doodles per thing the network never trained on), measured after every epoch. Try the network
+without convolution, or fewer doodles: which things get mixed up?</p>
+
+<div class="why"><b>How the studio model was trained.</b> <span id="trained">…</span> The 100 things: <span id="classes"></span>.</div>
+<p class="credit">Doodles: the Quick, Draw! dataset (Google, CC BY 4.0, https://github.com/googlecreativelab/quickdraw-dataset), 28 × 28
+bitmaps of 100 of its 345 categories; the studio model was trained on 10,000 per category, the "train your own" part uses 1,000 others
+per category. Idea of a live doodle guesser from doodleNet by Yining Shi; this page, its code and the network were written and trained by
+the Hands-on AI &amp; STEM Teaching Studio (MIT), without code from doodleNet. Library: TensorFlow.js 3.21 (Apache-2.0).</p>
+<script src="lib/tf.min.js"></script>
+<script src="doodle.js"></script>
+</body>
+</html>

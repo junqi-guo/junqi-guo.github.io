@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sketch-RNN: you start a drawing, the model finishes it</title>
+<style>html,body{margin:0;padding:0;overflow:hidden;touch-action:none}
+#studio-help{position:absolute;top:44px;left:10px;right:10px;font:13px/1.4 system-ui,sans-serif;color:#555;pointer-events:none}</style>
+<script>var STUDIO_CLASSES = ["cat", "bird", "bicycle", "flower", "pig", "rabbit", "owl", "butterfly", "crab", "spider", "the_mona_lisa", "elephant", "flamingo", "kangaroo", "lion", "penguin", "truck", "sheep", "yoga", "garden", "dog", "face", "firetruck", "frog", "hand", "map", "palm_tree", "castle"];</script>
+<script src="/lab01-assets-1/sketch-rnn/models/init_cat.js"></script>
+<script src="lib/p5.min.js"></script><script src="lib/p5.dom.min.js"></script>
+<script src="lib/numjs.js"></script><script src="lib/sketch_rnn.js"></script><script src="predict.js"></script>
+</head><body>
+<div id="studio-help">Draw the start of the chosen object (a few strokes) and lift the pen: the model keeps drawing from where you stopped.
+Pick another object in the menu at the bottom; the slider sets the temperature (left: tidy and typical, right: wild). (Help line added by the Studio.)</div>
+<div id="sketch"></div>
+</body></html>

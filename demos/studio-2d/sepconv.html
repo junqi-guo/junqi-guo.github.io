@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Depthwise-separable convolution calculator — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<style>
+.sc-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 22px;margin:10px 0}
+.sc-ctl label{display:block;font-size:14px}
+.sc-ctl input[type=range]{width:100%}
+.sc-ctl select{font-size:14px}
+.sc-presets button{margin:0 6px 6px 0}
+table.sc{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+table.sc th,table.sc td{border-bottom:1px solid #e5e7eb;padding:6px 8px;text-align:left;vertical-align:middle}
+table.sc th{background:#f3f4f6}
+table.sc td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sc-bar{height:12px;background:#1d4ed8;border-radius:3px;min-width:2px}
+.sc-bar.b2{background:#16a34a}.sc-bar.b3{background:#ea580c}
+.sc-sum{background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;padding:10px 14px;margin:10px 0;font-size:15px}
+.sc-formula{font-family:ui-monospace,Consolas,monospace;font-size:13px;white-space:pre-wrap;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;padding:10px;margin:8px 0;overflow-x:auto}
+@media (max-width:600px){table.sc td.barcell{display:none}table.sc th.barcell{display:none}}
+</style>
+</head>
+<body>
+<h1>Depthwise-separable convolution calculator</h1>
+<p class="lead">An ordinary convolution mixes space and channels in one step: every output channel has a k × k filter for <i>each</i> input
+channel. MobileNet splits this into two cheaper steps: a <b>depthwise</b> convolution (one k × k filter per input channel, no mixing
+between channels) and a <b>pointwise</b> 1 × 1 convolution that mixes the channels. Change the layer below and compare the number of
+weights and of multiplications.</p>
+<div class="sc-presets">Examples:
+  <button type="button" data-p="512,512,3,14,1">MobileNet v1 layer (14 × 14, 512 → 512)</button>
+  <button type="button" data-p="256,256,3,56,1">VGG-style layer (56 × 56, 256 → 256)</button>
+  <button type="button" data-p="32,64,3,14,1">CNN arena MobileNet layer (14 × 14, 32 → 64)</button>
+  <button type="button" data-p="24,24,3,56,6">MobileNet v2 block (56 × 56, 24 → 24, expansion 6)</button>
+</div>
+<div class="sc-ctl">
+  <label>Input channels C<sub>in</sub>: <b id="v-cin"></b><input type="range" id="cin" min="1" max="1024" value="512"></label>
+  <label>Output channels C<sub>out</sub>: <b id="v-cout"></b><input type="range" id="cout" min="1" max="1024" value="512"></label>
+  <label>Kernel size k: <select id="k"><option>1</option><option selected>3</option><option>5</option><option>7</option></select></label>
+  <label>Feature map size H = W (output, stride 1): <b id="v-hw"></b><input type="range" id="hw" min="1" max="224" value="14"></label>
+  <label>MobileNet v2 expansion factor t: <b id="v-t"></b><input type="range" id="t" min="1" max="8" value="1">
+    <span class="s2d-hint">t &gt; 1 adds the v2 "inverted residual" block: 1 × 1 expand to t·C<sub>in</sub> channels, depthwise, 1 × 1 project.</span></label>
+</div>
+<table class="sc">
+  <thead><tr><th>Layer</th><th class="n">Weights</th><th class="n">Multiply-adds</th><th class="barcell">Multiply-adds (bar)</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<div class="sc-sum" id="sum"></div>
+<div class="sc-formula" id="formula"></div>
+<p class="s2d-hint">Weights count the filter values only (no biases: in MobileNet each convolution is followed by batch normalisation,
+which takes the place of the bias). Multiply-adds are counted for one picture: weights per output position × H × W. The counts agree
+with PyTorch's <code>nn.Conv2d</code> (with <code>groups = C<sub>in</sub></code> for the depthwise step) for every setting here.</p>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). Formulas from the MobileNet paper
+(Howard et al., 2017, §3.1) and the MobileNet v2 paper (Sandler et al., 2018, §3.3), written out by us.</p>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (n) { return n.toLocaleString("en-US"); };
+  function counts(cin, cout, k, hw, t) {
+    var std = k * k * cin * cout, dw = k * k * cin, pw = cin * cout, m = hw * hw;
+    var r = { std: std, stdM: std * m, dw: dw, pw: pw, sep: dw + pw, sepM: (dw + pw) * m };
+    if (t > 1) {
+      var e = t * cin;
+      r.ex = cin * e; r.dw2 = k * k * e; r.pr = e * cout; r.v2 = r.ex + r.dw2 + r.pr; r.v2M = r.v2 * m; r.e = e;
+    }
+    return r;
+  }
+  window.SepConvCounts = counts;           // used by the page's check against PyTorch
+  function update() {
+    var cin = +$("cin").value, cout = +$("cout").value, k = +$("k").value, hw = +$("hw").value, t = +$("t").value;
+    $("v-cin").textContent = cin; $("v-cout").textContent = cout; $("v-hw").textContent = hw; $("v-t").textContent = t;
+    var c = counts(cin, cout, k, hw, t), max = Math.max(c.stdM, c.sepM, c.v2M || 0);
+    var rows = [["Ordinary " + k + " × " + k + " convolution", c.std, c.stdM, ""],
+                ["Depthwise " + k + " × " + k + " + pointwise 1 × 1 (MobileNet v1)", c.sep, c.sepM, " b2"]];
+    if (t > 1) rows.push(["Expand 1 × 1 → depthwise " + k + " × " + k + " → project 1 × 1 (MobileNet v2, t = " + t + ")", c.v2, c.v2M, " b3"]);
+    $("rows").innerHTML = rows.map(function (r) {
+      return "<tr><td>" + r[0] + "</td><td class=\"n\">" + fmt(r[1]) + "</td><td class=\"n\">" + fmt(r[2]) +
+        "</td><td class=\"barcell\"><div class=\"sc-bar" + r[3] + "\" style=\"width:" + (100 * r[2] / max).toFixed(1) + "%\"></div></td></tr>";
+    }).join("");
+    var ratio = c.sep / c.std;
+    $("sum").innerHTML = "The separable version needs <b>" + (100 * ratio).toFixed(1) + "%</b> of the weights and multiplications of the ordinary " +
+      "convolution (" + (1 / ratio).toFixed(1) + " times fewer)." + (k === 1 ? " With k = 1 there is nothing to save: a 1 × 1 convolution is already pointwise." : "") +
+      (t > 1 ? " The v2 block needs " + fmt(c.v2) + " weights (" + (100 * c.v2 / c.std).toFixed(0) + "% of the ordinary " + cin + " → " + cout +
+        " convolution), but its depthwise step works on " + c.e + " channels: an ordinary " + k + " × " + k + " convolution on " + c.e +
+        " channels would need " + fmt(k * k * c.e * c.e) + " weights." : "");
+    $("formula").textContent =
+      "ordinary:   k·k·Cin·Cout          = " + k + "·" + k + "·" + cin + "·" + cout + " = " + fmt(c.std) + " weights\n" +
+      "separable:  k·k·Cin + Cin·Cout    = " + fmt(c.dw) + " + " + fmt(c.pw) + " = " + fmt(c.sep) + " weights\n" +
+      "ratio:      1/Cout + 1/(k·k)      = 1/" + cout + " + 1/" + (k * k) + " = " + ratio.toFixed(4) + "\n" +
+      (t > 1 ? "v2 block:   Cin·tCin + k·k·tCin + tCin·Cout = " + fmt(c.ex) + " + " + fmt(c.dw2) + " + " + fmt(c.pr) + " = " + fmt(c.v2) + " weights\n" : "") +
+      "multiply-adds = weights × H × W   (H × W = " + hw + " × " + hw + " = " + fmt(hw * hw) + ")";
+  }
+  ["cin", "cout", "k", "hw", "t"].forEach(function (id) { $(id).addEventListener("input", update); });
+  Array.prototype.forEach.call(document.querySelectorAll(".sc-presets button"), function (b) {
+    b.addEventListener("click", function () {
+      var p = b.getAttribute("data-p").split(",");
+      $("cin").value = p[0]; $("cout").value = p[1]; $("k").value = p[2]; $("hw").value = p[3]; $("t").value = p[4];
+      update();
+    });
+  });
+  update();
+})();
+</script>
+</body>
+</html>

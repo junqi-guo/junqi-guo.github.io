@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your phone knows what you're doing: activity recognition</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:12px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2933;background:#fff}
+h1{font-size:17px;margin:0 0 4px}
+h2{font-size:15px;margin:18px 0 6px;border-top:1px solid #e4e7eb;padding-top:12px}
+h3{font-size:14px;margin:10px 0 4px}
+p{margin:4px 0;max-width:980px}
+.lead{color:#52606d}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:6px;min-width:0}
+button{font:inherit;padding:5px 10px;border:1px solid #9aa5b1;border-radius:4px;background:#f5f7fa;color:inherit;min-height:36px;cursor:pointer}
+button:hover{background:#e4e7eb}
+button:disabled{opacity:.5;cursor:default}
+button.primary{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+select,input[type=text]{font:inherit;padding:4px;max-width:100%}
+canvas{display:block;max-width:100%;height:auto;border:1px solid #cbd2d9;border-radius:4px;background:#fff}
+.bars{width:min(360px,100%)}
+.bar{display:grid;grid-template-columns:96px 1fr 48px;gap:6px;align-items:center;font-size:13px;margin:3px 0}
+.bar .tr{height:12px;background:#e4e7eb;border-radius:6px;overflow:hidden}
+.bar .tr span{display:block;height:100%;background:#93c5fd}
+.bar.top .tr span{background:#1d4ed8}.bar.top{font-weight:600}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.status{background:#f5f7fa;border-radius:4px;padding:6px 10px;font-size:13px;max-width:980px}
+.big{font-size:34px;font-weight:700;min-height:1.3em;color:#1d4ed8}
+.step{border:1px solid #e4e7eb;border-radius:6px;padding:8px 12px;max-width:980px;margin:6px 0}
+.step.done{border-color:#86efac;background:#f0fdf4}
+.hint{font-size:12px;color:#616e7c;max-width:980px}
+.why{background:#fff8e6;border:1px solid #f0d58c;border-radius:4px;padding:8px 12px;font-size:13px;margin-top:10px;max-width:980px}
+.legend{font-size:12px;color:#52606d;display:flex;gap:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.credit{font-size:11px;color:#7b8794;margin-top:16px;max-width:980px}
+table.rec{border-collapse:collapse;font-size:13px}
+table.rec td,table.rec th{border:1px solid #e4e7eb;padding:3px 8px;text-align:left}
+details.own{border:1px dashed #cbd2d9;border-radius:6px;padding:6px 12px;max-width:980px;margin:6px 0;font-size:14px}
+details.own summary{cursor:pointer;font-weight:600}
+details.own input[type=file]{max-width:100%}
+</style>
+</head>
+<body>
+<h1>Your phone knows what you're doing</h1>
+<p class="lead">A phone on your waist feels every step: its accelerometer measures how it is pushed, and its gyroscope how it turns,
+50 times a second. A small convolutional network reads 2.56 seconds of these six signals and says what you are doing:
+walking, going upstairs or downstairs, sitting, standing or lying down. First watch it on recordings of people it has never seen,
+then try it on yourself with your own phone, and record your own data for the project.</p>
+<p class="status" id="model">Loading the network…</p>
+
+<h2>1 · Replay: people the network has never seen</h2>
+<p>These recordings come from the UCI HAR test set: two of the 9 test people, whose data was kept out of training.
+Each prediction uses the last 2.56 s; a new one comes every 1.28 s, as in the dataset.</p>
+<div class="btns">
+  <label>Person <select id="person"></select></label>
+  <label>Speed <select id="speed"><option value="1">1×</option><option value="4" selected>4×</option><option value="16">16×</option></select></label>
+  <button type="button" class="primary" id="play">Play</button>
+  <button type="button" id="restart">Restart</button>
+</div>
+<div class="btns" style="margin-top:6px">
+  <label for="turn">Turn the phone in its pouch: <b id="turnv">0°</b></label>
+  <input type="range" id="turn" min="0" max="355" step="5" value="0" style="width:min(260px,60vw)">
+</div>
+<p class="hint">The slider turns the recorded signals about the "up" axis, as if the phone had faced another way. The network was trained with
+such turns, because nobody puts a phone in a pouch exactly like the volunteers did.</p>
+<div class="row" style="margin-top:8px">
+  <div class="col">
+    <canvas id="rsig" width="560" height="220" aria-label="replayed sensor signals"></canvas>
+    <div class="legend"><span><i style="background:#d64545"></i>x (up)</span><span><i style="background:#2f9e44"></i>y</span><span><i style="background:#1d4ed8"></i>z</span><span>top: acceleration (g) · bottom: rotation rate (rad/s) · last 10 s</span></div>
+  </div>
+  <div class="col">
+    <div class="big" id="rbig"></div>
+    <div class="bars" id="rbars"></div>
+    <div class="status" id="rscore">Press Play.</div>
+  </div>
+</div>
+<canvas id="rtime" width="900" height="70" style="margin-top:8px" aria-label="true and predicted activity over the whole recording"></canvas>
+<div class="legend" id="rlegend"></div>
+
+<h2>2 · Live: try it on yourself</h2>
+<p>Open this page <b>on a phone</b>. The page needs the phone's motion sensors, which browsers only allow on secure (https) pages; in class, use
+the studio's local server address that your teacher gives you. Nothing leaves your phone: the network runs in the page.</p>
+<div class="btns"><button type="button" class="primary" id="start">Start the motion sensors</button><span id="rate" class="hint"></span></div>
+<details class="own"><summary>Use your own model (project milestone 5)</summary>
+  <p class="hint">The milestone-5 notebook exports a network as <code>har-model.json</code> and <code>har-weights.bin</code>. Choose both files
+  together; the page checks them and then uses your network for live recognition and recording. The files stay on this device.</p>
+  <div class="btns"><input type="file" id="ownmodel" multiple accept=".json,.bin,application/json,application/octet-stream">
+  <button type="button" id="ownreset" style="display:none">Back to the studio's model</button></div>
+  <p class="status" id="ownr"></p>
+</details>
+<div class="step" id="step1">
+  <h3>Step 1 · Check the sensor signs (once per phone)</h3>
+  <p>Put the phone flat on a table, screen up, and press Check. Phones should report +1 g on their z axis when lying like this; a few report −1 g,
+  and the page then flips the signs.</p>
+  <div class="btns"><button type="button" id="check" disabled>Check</button><span id="checkr"></span></div>
+</div>
+<div class="step" id="step2">
+  <h3>Step 2 · Put the phone at your waist and stand still</h3>
+  <p>Put the phone in a waist pouch or a tight front trouser pocket, upright (its long side up and down), as the volunteers did. Press Calibrate,
+  put the phone in place within 5 seconds and stand still until it speaks. The page measures which way is "up" for your phone.</p>
+  <div class="btns"><button type="button" id="calib" disabled>Calibrate</button><label><input type="checkbox" id="speak" checked> Say the activity aloud when it changes</label><span id="calibr"></span></div>
+</div>
+<div class="row">
+  <div class="col">
+    <div class="big" id="lbig"></div>
+    <div class="bars" id="lbars"></div>
+  </div>
+  <div class="col">
+    <canvas id="lsig" width="560" height="220" aria-label="live sensor signals"></canvas>
+  </div>
+</div>
+<canvas id="lhist" width="900" height="40" style="margin-top:8px" aria-label="your activity over the last two minutes"></canvas>
+<p class="hint">Sitting and standing are the hardest pair: the phone is still in both, and only the tilt of your waist differs. The network also confuses them
+on the test people (see the numbers at the top). Keep the screen on: most phones stop the sensors when the screen locks.</p>
+
+<h2>3 · Record your own data (project milestone 4)</h2>
+<p>Record each activity for a minute or two after calibrating (step 2). The page saves 50 readings a second in the same units and axes as UCI HAR
+(acceleration in g with x pointing up, rotation rate in rad/s) and the activity you chose. Download the file and load it in the milestone-4 notebook.
+Your recordings stay on your phone until you download them.</p>
+<div class="btns">
+  <label>Activity <select id="act"></select></label>
+  <input type="text" id="actnew" placeholder="name of a new activity" style="display:none;width:180px">
+  <label>Length <select id="dur"><option value="30">30 s</option><option value="60" selected>60 s</option><option value="120">120 s</option></select></label>
+  <button type="button" id="rec" disabled>Record (starts after 5 s)</button>
+</div>
+<p class="status" id="recs">Calibrate first (step 2).</p>
+<table class="rec" id="rectab" style="display:none"><thead><tr><th>#</th><th>Activity</th><th>Seconds</th><th>The network said</th></tr></thead><tbody></tbody></table>
+<div class="btns" style="margin-top:6px"><button type="button" id="dl" disabled>Download all recordings (CSV)</button><button type="button" id="clearrec" disabled>Delete recordings</button></div>
+
+<div class="why"><b>Why does it work on a new person at all?</b> The network never saw a hand-made feature. Its first convolution layer slides
+32 short patterns (0.18 s long) along the six signals and learns which shapes belong to which activity: the bounce of a step, the extra
+push of a step up, the stillness of sitting. Pooling makes it care about whether a shape occurs, not exactly when. The project notebooks compare it
+with the 561 features that experts designed for this dataset.</div>
+
+<p class="credit" id="credit">Page and network: Hands-on AI & STEM Teaching Studio (MIT licence). Data: Human Activity Recognition Using Smartphones,
+J. Reyes-Ortiz, D. Anguita, A. Ghio, L. Oneto and X. Parra, UCI Machine Learning Repository (2013), doi:10.24432/C54S4K, CC BY 4.0.
+The replay uses two test people's recordings from that dataset.</p>
+<script src="har-core.js"></script>
+<script src="har.js"></script>
+</body>
+</html>

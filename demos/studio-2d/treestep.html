@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Decision trees, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.sv-main { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.sv-plotbox { flex: 1 1 440px; min-width: 0; max-width: 560px; }
+.sv-plotbox svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; user-select: none; -webkit-user-select: none; }
+.sv-exp { flex: 1 1 340px; min-width: 0; max-width: 560px; }
+.sv-small { display: block; width: 100%; max-width: 420px; height: auto; margin-top: 8px; }
+.sv-lab { paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.sv-draw { display: block; width: 224px; height: 224px; background: #000; border-radius: 6px; touch-action: none; cursor: crosshair; }
+.sv-tpl { display: block; width: 100%; max-width: 420px; height: auto; margin-top: 8px; }
+.sv-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; }
+.sv-btns button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.sv-out { font-size: 13px; line-height: 1.6; margin-top: 6px; }
+.sv-verdict { font-size: 20px; font-weight: 700; margin: 6px 0 2px; }
+.sv-code { font-size: 12px; background: #f5f7fa; border: 1px solid #e4e7eb; border-radius: 6px; padding: 8px; overflow-x: auto; }
+.st-tbl tr.hl td { background: #ede9fe; }
+#sv-play { display: block; width: 100%; max-width: 560px; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.s2d-row label { font-size: 13px; }
+.s2d-row button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.sv-wide { max-width: 560px; }
+.tr-r { color: #c0392b; font-weight: 700; } .tr-b { color: #1d4ed8; font-weight: 700; }
+button.tr-row { padding: 1px 6px; font-size: 12px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<h1>Decision trees, step by step</h1>
+<p class="lead">A decision tree answers with a few yes/no questions that a person can read. But who chooses the questions? Press <b>Next step</b>: measure how mixed a group is, find one split by hand, grow a tree, prune it, and let it read handwritten digits. Below, grow your own tree or try to beat the algorithm.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). The four letters of step 4 and the curve of step 14 are from Dive into Deep Learning (CC BY-SA 4.0). Digits: MNIST by Yann LeCun, Corinna Cortes and Christopher J.C. Burges (CC BY-SA 3.0), 5,000 images reduced to 14 × 14 pixels. Results are checked against scikit-learn (demo-builds/check_treestep.py). Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="stepper.js"></script>
+<script src="softmax-digits.js"></script>
+<script src="treestep.js"></script>
+<script>TreeStepDemo();</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pooling and global average pooling, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.pl-main { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.pl-plotbox { flex: 1 1 420px; min-width: 0; max-width: 540px; }
+.pl-plotbox svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; }
+.pl-plotbox svg.pl-bot { margin-top: 8px; }
+.pl-exp { flex: 1 1 340px; min-width: 0; max-width: 560px; }
+.pl-lab { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.pl-btns { margin-top: 8px; font-size: 13px; color: #52606d; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.pl-btns button { padding: 2px 9px; font-size: 12.5px; min-height: 30px; }
+.pl-btns button.on, .s2d-row button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.pl-code { font-size: 12px; background: #f5f7fa; border: 1px solid #e4e7eb; border-radius: 6px; padding: 8px; overflow-x: auto; }
+.pl-try { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; margin: 6px 0 10px; }
+.pl-try canvas { display: block; width: 160px; height: auto; border: 1px solid #9aa5b1; border-radius: 4px; image-rendering: pixelated; }
+#pl-in { touch-action: none; cursor: crosshair; }
+.pl-try canvas#pl-in, .pl-try canvas#pl-out { width: 224px; }
+.pl-cap { font-size: 12px; font-weight: 600; color: #52606d; margin-bottom: 4px; }
+.pl-gap { margin-left: 10px; }
+.s2d-row button { padding: 3px 9px; font-size: 12.5px; min-width: 34px; }
+@media (max-width: 600px) { .pl-try > div { flex: 1 1 100%; } .pl-try canvas#pl-in, .pl-try canvas#pl-out { width: 100%; max-width: 300px; } }
+</style>
+</head>
+<body>
+<h1>Pooling and global average pooling, step by step</h1>
+<p class="lead">How does a CNN shrink its feature maps, and how does it end in a few numbers? Press <b>Next step</b>: max and average pooling by hand on a 6 × 6 feature map, window, stride and padding, what a shift of one or two pixels does, how the gradient flows back through pooling, and global average pooling, ending with a classifier that is trained here and tested on shifted pictures.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). All pictures are made in the page. Every pooled value, gradient, feature map and training step is repeated with NumPy and checked against <code>torch.nn.functional.max_pool2d</code>, <code>avg_pool2d</code>, autograd and a PyTorch training loop (demo-builds/check_poolstep.py). Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="stepper.js"></script>
+<script src="poolstep.js"></script>
+<script>PoolStepDemo();</script>
+</body>
+</html>

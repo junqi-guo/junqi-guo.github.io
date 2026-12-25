@@ -1,0 +1,13 @@
+This folder holds the studio's style-transfer page (E6.12).
+
+models/ (unchanged): the four TensorFlow.js networks of arbitrary-image-stylization-tfjs by Reiichiro Nakano
+(https://github.com/reiinakano/arbitrary-image-stylization-tfjs, commit 5c93b21), Apache License 2.0 (LICENSE),
+converted from the Magenta arbitrary image stylization model (Ghiasi et al. 2017); the MobileNet v2 style network and the
+separable-convolution transformer are Nakano's smaller versions. The model files are served from the model site.
+index.html and style.js: written new for the Hands-on AI & STEM Teaching Studio (MIT); they run the networks the way the original
+demo does (pixels / 255, style vector mixing). lib/tf.min.js: TensorFlow.js 3.21.0 (Apache-2.0, Google), unchanged.
+styles/: swirls, stained-glass, circles and stripes drawn by the studio (demo-builds/make_style_images.py, CC BY-SA 4.0);
+hubble.jpg (NASA, public domain), ihc.jpg (CMMI, no known copyright restrictions) and retina.jpg (Mikael Haggstrom, CC0) from the
+scikit-image sample data, cropped and resized. examples/: scikit-image sample photos (CC0 / public domain), resized.
+
+Hosting: the files of "Arbitrary style transfer networks (two style networks, two transformers)" are served from the Studio's model site at /lab01-assets-2/style-transfer/models/ (repository junqi-guo/lab01-assets-2), unchanged and under the licences above.

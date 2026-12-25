@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Backpropagation in a small neural network, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.bp-bar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 8px}
+.bp-bar .grow{flex:1 1 auto}
+.bp-next{background:#1f2933;color:#fff;border-color:#1f2933;font-weight:600}.bp-next:hover{background:#334e68}
+button:disabled{opacity:.4;cursor:default}
+.bp-phases{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px;font-size:12px}
+.bp-ph{padding:3px 8px;border-radius:12px;background:#f0f2f5;color:#52606d;border:1px solid transparent;cursor:pointer;min-height:26px}
+.bp-ph.f.on{background:#dbe7ff;color:#1d4ed8;border-color:#1d4ed8;font-weight:600}
+.bp-ph.e.on{background:#fff1d6;color:#9a5b00;border-color:#d97706;font-weight:600}
+.bp-ph.b.on{background:#fde2df;color:#b42318;border-color:#c0392b;font-weight:600}
+.bp-ph.u.on{background:#dcf5e3;color:#16723a;border-color:#16a34a;font-weight:600}
+.bp-main{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.bp-net{flex:1 1 560px;min-width:0;border:1px solid #e4e7eb;border-radius:6px;background:#fcfcfd}
+.bp-net svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.bp-exp{flex:1 1 330px;min-width:0;max-width:520px}
+.bp-card{border:1px solid #e4e7eb;border-radius:6px;padding:10px 12px;background:#fff}
+.bp-step{font-size:12px;color:#7b8794;margin-bottom:2px}
+.bp-title{font-size:16px;font-weight:700;margin:0 0 6px}
+.bp-text{margin:0 0 8px}
+.bp-tex{overflow-x:auto;overflow-y:hidden;margin:4px 0;padding:2px 0}
+.bp-tex .katex-display{margin:.35em 0}.bp-tex .katex{font-size:1.06em}
+.bp-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#7b8794;margin-top:6px}
+.bp-chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0}
+.bp-chip{border-radius:5px;padding:3px 7px;font:12px/1.3 ui-monospace,Consolas,monospace;border:1px solid}
+.bp-chip small{display:block;font:10px/1.2 system-ui,sans-serif;opacity:.8}
+.bp-c1{background:#fff1d6;border-color:#d97706}.bp-c2{background:#f3e8ff;border-color:#9333ea}.bp-c3{background:#dbe7ff;border-color:#2563eb}.bp-cr{background:#fde2df;border-color:#c0392b;font-weight:700}
+.bp-tbl{border-collapse:collapse;font:12px ui-monospace,Consolas,monospace;margin:6px 0}
+.bp-tbl td,.bp-tbl th{padding:2px 8px;border-bottom:1px solid #eef0f2;text-align:right}.bp-tbl th{font-family:system-ui,sans-serif;font-weight:600;color:#52606d}
+.bp-tbl td:first-child,.bp-tbl th:first-child{text-align:left}
+.bp-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:#52606d;padding:4px 10px 8px}
+.bp-legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:4px;border-radius:2px}
+.bp-sec{margin-top:14px;border:1px solid #e4e7eb;border-radius:6px;padding:10px 12px}
+.bp-sec h2{font-size:15px;margin:0 0 6px}
+.bp-sec p{margin:4px 0 8px;color:#52606d}
+.bp-cols{display:flex;flex-wrap:wrap;gap:14px}.bp-cols>div{flex:1 1 300px;min-width:0}
+.bp-curve{display:block;width:100%;height:170px;border:1px solid #e4e7eb;border-radius:4px}
+.bp-hint{font-size:12px;color:#7b8794}
+.bp-num{width:74px;font:inherit;padding:4px 6px;border:1px solid #9aa5b1;border-radius:4px}
+.bp-sel{font-weight:700;color:#b42318}
+g.bp-wl{cursor:pointer}
+@media (max-width:600px){.bp-title{font-size:15px}.bp-exp{max-width:none}}
+</style>
+</head>
+<body>
+<h1>Backpropagation in a small neural network, step by step</h1>
+<p class="lead">A network with 2 inputs, 2 hidden neurons and 2 output neurons (sigmoid activations, squared error). Press <b>Next step</b>: first the <b style="color:#1d4ed8">forward pass</b> computes every neuron, then the <b style="color:#b42318">backward pass</b> sends the error back and finds, for every weight, how much the error would change if that weight grew a little. Finally every weight takes a small step downhill. Every number is shown and every formula is filled in.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). The starting numbers are those of Matt Mazur's well-known worked example, “A Step by Step Backpropagation Example” (2015), recomputed here (reference only, no text or code taken); the split “net | out” neurons follow the idea of Google's Machine Learning Crash Course backpropagation explainer. Every value, gradient and update matches PyTorch's autograd and torch.optim.SGD. Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="backprop.js"></script>
+<script>BackpropDemo();</script>
+</body>
+</html>

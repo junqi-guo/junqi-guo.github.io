@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>K-Means and DBSCAN — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+</head>
+<body>
+<h1>Clustering: K-Means and DBSCAN</h1>
+<p class="lead">Paint points on the plane, then let an algorithm group them. <b>K-Means</b> moves k centres (★) step by step: each step either assigns every point to its nearest centre or moves each centre to the mean of its points. <b>DBSCAN</b> grows clusters from dense regions: a point with at least minPts points within radius ε is a <i>core</i> point; points near a core point join its cluster; the rest are noise.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). With the same starting centres, K-Means gives the same clusters as scikit-learn's KMeans; DBSCAN gives the same labels as scikit-learn's DBSCAN. One difference: when a K-Means centre loses all its points, scikit-learn moves it to a far-away point, while this demo leaves it in place so you can see the problem.</p>
+<script src="cluster.js"></script>
+<script>ClusterDemo();</script>
+</body>
+</html>

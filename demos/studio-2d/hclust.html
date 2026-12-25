@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hierarchical clustering and the dendrogram — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<style>.hc-dendro{margin-top:10px}</style>
+</head>
+<body>
+<h1>Hierarchical clustering: merge, merge, merge — then cut</h1>
+<p class="lead">Start with every point as its own cluster and repeatedly merge the two closest clusters. <b>Linkage</b> decides what "closest" means for groups of points. The <b>dendrogram</b> below records every merge at the height where it happened; cutting it at one height gives one clustering.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). Merge heights and the clusters at every cut match SciPy's <code>scipy.cluster.hierarchy.linkage</code> and <code>fcluster</code> for all four linkages.</p>
+<script src="hclust.js"></script>
+<script>HClustDemo();</script>
+</body>
+</html>

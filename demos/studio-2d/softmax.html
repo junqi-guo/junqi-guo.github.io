@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Softmax regression, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.sm-main { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.sm-plotbox { flex: 1 1 440px; min-width: 0; max-width: 560px; }
+.sm-plotbox svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; touch-action: none; user-select: none; -webkit-user-select: none; }
+.sm-exp { flex: 1 1 340px; min-width: 0; max-width: 560px; }
+.sm-small { display: block; width: 100%; max-width: 380px; height: auto; margin-top: 8px; }
+.sm-lab { paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.s2d-row label { font-size: 13px; }
+#sm-data, #sm-cls { max-width: 100%; }
+#sm-side { margin-top: 8px; }
+.sm-plotbox #sm-plot { touch-action: auto; }
+.sm-tap { touch-action: none; cursor: crosshair; border: 1px solid #e4e7eb; border-radius: 6px; }
+.sm-cv { display: block; width: 100%; max-width: 380px; height: auto; margin-top: 8px; }
+.sm-draw { display: block; width: 224px; height: 224px; background: #000; border-radius: 6px; touch-action: none; cursor: crosshair; }
+.sm-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; }
+.sm-btns button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.sm-out { font-size: 13px; line-height: 1.6; margin-top: 6px; }
+</style>
+</head>
+<body>
+<h1>Softmax regression, step by step</h1>
+<p class="lead">From two classes to many. Press <b>Next step</b> to follow one point through the <b>softmax</b>, the <b>cross-entropy</b> and its gradient <b>ŷ − y</b>, train on three classes, and meet ten handwritten digits. Every number is filled in. Below, drag the scores, train on your own points, and train a digit reader that you can test with your own handwriting.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). The softmax, cross-entropy, Jacobian, gradients, gradient-descent paths and the fitted weights match NumPy, SciPy and scikit-learn's multinomial LogisticRegression (demo-builds/check_softmax.py). Digits: MNIST by Yann LeCun, Corinna Cortes and Christopher J.C. Burges (CC BY-SA 3.0), here 5,000 images reduced to 14 × 14 pixels. Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="stepper.js"></script>
+<script src="softmax-digits.js"></script>
+<script src="softmax.js"></script>
+<script>SoftmaxDemo();</script>
+</body>
+</html>

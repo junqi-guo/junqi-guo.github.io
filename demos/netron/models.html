@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Look inside the CNN arena's networks (Netron)</title>
+<style>
+body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#1f2937}
+h1{font-size:1.4rem;margin:.2em 0 .4em} table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border-bottom:1px solid #e5e7eb;padding:6px 8px;text-align:left;vertical-align:top} th{background:#f3f4f6}
+td.n{text-align:right;white-space:nowrap} a.open{display:inline-block;background:#1d4ed8;color:#fff;padding:3px 10px;border-radius:4px;text-decoration:none}
+code{overflow-wrap:anywhere} .box{background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;padding:10px 14px;margin:12px 0} .credit{font-size:.85rem;color:#6b7280}
+@media (max-width:600px){td.note,th.note{display:none}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<h1>Look inside the CNN arena's networks</h1>
+<p>Each button opens one of the ten small networks of the <a href="../studio-2d/cnnarena.html" target="_blank">CNN arena</a> in
+<b>Netron</b>, a viewer that draws a network as a graph of its layers. Click a box (for example a convolution) to see its settings and
+the shapes of its weights. All eight were trained by the studio on the 60,000 Fashion-MNIST training pictures (seed 0, Adam lr 1e-3, batch 64, 5 epochs) and exported
+from PyTorch as ONNX files.</p>
+<table>
+<tr><th>Network</th><th class="n">Parameters</th><th class="n">Test accuracy</th><th class="note">What to look for</th><th></th></tr>
+<tr><td>LeNet</td><td class="n">61,706</td><td class="n">82.8%</td><td class="note">Sigmoid activations and average pooling, as in 1998; dense layers at the end.</td><td><a class="open" href="index.html?url=/lab01-assets-1/netron/onnx/lenet.onnx" target="_blank">Open</a></td></tr>
+<tr><td>AlexNet (mini)</td><td class="n">347,274</td><td class="n">91.1%</td><td class="note">ReLU, overlapping 3 × 3 max pooling, dropout between the dense layers.</td><td><a class="open" href="index.html?url=/lab01-assets-1/netron/onnx/alexnet.onnx" target="_blank">Open</a></td></tr>
+<tr><td>VGG (mini)</td><td class="n">383,050</td><td class="n">90.3%</td><td class="note">Only 3 × 3 convolutions, grouped in blocks that each end with pooling.</td><td><a class="open" href="index.html?url=/lab01-assets-1/netron/onnx/vgg.onnx" target="_blank">Open</a></td></tr>
+<tr><td>NiN</td><td class="n">112,646</td><td class="n">65.9%</td><td class="note">No dense layers: 1 × 1 convolutions inside each block, global average pooling (ReduceMean) at the end. The ReLU just before it can kill a class (E6.4).</td><td><a class="open" href="index.html?url=/lab01-assets-1/netron/onnx/nin.onnx" target="_blank">Open</a></td></tr>
+<tr><td>GoogLeNet (mini)</td><td class="n">69,950</td><td class="n">87.2%</td><td class="note">Inception blocks: four paths side by side, joined by a Concat node.</td><td><a class="open" href="index.html?url=/lab01-assets-1/netron/onnx/googlenet.onnx" target="_blank">Open</a></td></tr>
+<tr><td>ResNet (mini)</td><td class="n">308,362</td><td class="n">90.7%</td><td class="note">Residual blocks: an Add node joins each block's output with its input.</td><td><a class="open" href="index.html?url=/lab01-assets-1/netron/onnx/resnet.onnx" target="_blank">Open</a></td></tr>
+<tr><td>DenseNet (mini)</td><td class="n">81,466</td><td class="n">88.0%</td><td class="note">Dense blocks: Concat nodes grow the number of channels; transition layers shrink it.</td><td><a class="open" href="index.html?url=/lab01-assets-1/netron/onnx/densenet.onnx" target="_blank">Open</a></td></tr>
+<tr><td>MobileNet (mini)</td><td class="n">36,874</td><td class="n">88.6%</td><td class="note">Depthwise convolutions (group = channels) followed by 1 × 1 pointwise convolutions.</td><td><a class="open" href="index.html?url=/lab01-assets-1/netron/onnx/mobilenet.onnx" target="_blank">Open</a></td></tr>
+<tr><td>EfficientNet (mini)</td><td class="n">72,472</td><td class="n">90.9%</td><td class="note">MBConv blocks: 1 × 1 expand, depthwise conv, a squeeze-and-excitation branch (ReduceMean → Conv → Sigmoid → Mul), 1 × 1 project; SiLU appears as Sigmoid + Mul.</td><td><a class="open" href="index.html?url=/lab01-assets-1/netron/onnx/efficientnet.onnx" target="_blank">Open</a></td></tr>
+<tr><td>ConvNeXt (mini)</td><td class="n">264,330</td><td class="n">89.5%</td><td class="note">ConvNeXt blocks: depthwise 7 × 7 conv, LayerNormalization, two MatMul (the 1 × 1 layers) with Gelu between, Add for the shortcut.</td><td><a class="open" href="index.html?url=/lab01-assets-1/netron/onnx/convnext.onnx" target="_blank">Open</a></td></tr>
+</table>
+<div class="box"><b>Your own model.</b> In a notebook, save your PyTorch network with
+<code>torch.onnx.export(model, torch.zeros(1, 1, 28, 28), "my_model.onnx")</code>, download the file, then open
+<a href="index.html" target="_blank">Netron</a> and choose <i>Open Model…</i>. The file is read by your browser and is not uploaded.</div>
+<p class="credit">Viewer: Netron by Lutz Roeder (MIT), self-hosted copy, unchanged except that its cookie notice and the location
+lookup that decides whether to show it are switched off, so the page sends nothing to other sites. Networks and page: Hands-on AI &amp; STEM
+Teaching Studio (MIT); test accuracy measured on the 10,000 Fashion-MNIST test pictures (Zalando Research, MIT).</p>
+</body>
+</html>

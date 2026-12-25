@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Principal component analysis — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<style>.pca-strip{aspect-ratio:auto;height:auto;margin-top:8px;touch-action:auto;cursor:default}
+.pca-bar{height:10px;background:#dbe2ea;border-radius:3px;margin:4px 0 8px;max-width:260px}.pca-bar span{display:block;height:100%;background:#c0392b;border-radius:3px}
+.mono{font:12px/1.4 ui-monospace,Consolas,monospace}</style>
+</head>
+<body>
+<h1>Principal Component Analysis</h1>
+<p class="lead">PCA finds the direction along which the points spread out most (<b style="color:#c0392b">PC1</b>) and the direction at right angles to it (<b style="color:#1f6fb2">PC2</b>). Arrow lengths are two standard deviations along each direction. Keeping only PC1 describes every point by one number, its position along the dashed line; the strip below the plane shows those numbers.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). Directions and variances match scikit-learn's PCA (components_ up to sign, explained_variance_).</p>
+<script src="pca.js"></script>
+<script>PCADemo();</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+This folder holds 3D network pages built on TensorSpace (https://github.com/tensorspace-team/tensorspace,
+commit eec8a46), Apache License 2.0 (LICENSE), Copyright the TensorSpace authors.
+
+Used unchanged: lib/tensorspace.min.js (dist build); lib/tf.min.js (TensorFlow.js 1.0.0, Apache-2.0, Google);
+lib/three.min.js (three.js r102, MIT, the three.js authors), lib/tween.min.js (tween.js, MIT, the tween.js authors),
+lib/TrackballControls.js (from the three.js examples, MIT, Eberhard Graether and Mark Lundin); the converted Keras models
+in resnet50/model, inceptionv3/model, mobilenetv1/model and the ImageNet class lists (imagenet_result.js) from the TensorSpace examples.
+
+alexnet/model (E6.3): TensorSpace's TensorFlow AlexNet graph, unchanged; TensorSpace does not state where the weights come from (the
+layers, 227 x 227 input and Caffe mean values match the BVLC Caffe AlexNet, released for unrestricted use). vgg16/model (E6.4): TensorSpace's
+TensorFlow.js conversion of Keras Applications VGG16, unchanged (weights ported by Keras from those released by the Visual Geometry Group,
+Oxford, CC BY 4.0).
+
+compare.html and compare.js (studio, MIT): the same photo through ResNet-50, Inception v3 and MobileNet (E6.1), using the
+models above with only their last output (the class scores) kept.
+gradcam.html, gradcam.js and gradcam-core.js (studio, MIT, written new; method of Selvaraju et al. 2017): Grad-CAM heat maps (E6.12)
+for MobileNet v1 and ResNet-50, using the same models. examples/catcoffee.jpg is chelsea and coffee side by side; examples/astronaut.jpg
+is scikit-image's astronaut (NASA, public domain), resized.
+Changed: each index.html is new (written for the Hands-on AI & STEM Teaching Studio, MIT); the layer layout inside it is
+copied from the corresponding TensorSpace example with only the "stats" option switched off. tsp-page.js and tsp-page.css
+(studio, MIT) replace the examples' fixed sample inputs by an input panel: photos (examples or the visitor's own, centre
+square crop, then the scaling each Keras model was trained with: ResNet50 "caffe", MobileNet and InceptionV3 "tf" — checked
+against the models in Node; TensorSpace's MobileNet example fed its model "caffe"-scaled input, which we corrected) or a digit
+draw-pad with the studio's MNIST pre-processing (TensorSpace's LeNet pad sampled every 8th pixel without cropping or centring).
+The examples' own sample inputs (a dog photo, a coffee pot and a drawing) were not used because their origin is not stated.
+lenet/model: TensorSpace's LeNet topology file (mnist.json, unchanged) with weights trained by the studio
+(demo-builds/make_lenet3d_model.py, MNIST, test accuracy 98.78%), MIT. mnist-test200*.u8: the first 200 MNIST
+test digits and labels (Yann LeCun and Corinna Cortes, CC BY-SA 3.0), raw bytes.
+training-lenet/: TensorSpace's trainingLeNet example (Apache-2.0): index.html with a status line added (epoch and batch accuracy instead of
+console.log), the stats panel switched off, local script paths, noindex tag; mnist_data.js unchanged; data/ unchanged: mnist_images.png and
+mnist_labels_uint8 are the MNIST sprite of the TensorFlow.js examples (MNIST: Yann LeCun and Corinna Cortes, CC BY-SA 3.0), 5.json one digit.
+lib/jquery.min.js: jQuery (MIT, OpenJS Foundation), unchanged, used by the training page.
+examples/: chelsea.jpg (Stéfan van der Walt, CC0), coffee.jpg (Rachel Michetti, CC0), rocket.jpg (SpaceX, public domain),
+from the scikit-image 0.26.0 sample data, resized to at most 512 px.
+
+Hosting: the files of "Studio LeNet for the TensorSpace 3D page + 200 MNIST test digits" are served from the Studio's model site at /lab01-assets-1/tensorspace/lenet/model/ (repository junqi-guo/lab01-assets-1), unchanged and under the licences above.
+
+Hosting: the files of "ResNet-50 (Keras ImageNet weights, TensorSpace conversion)" are served from the Studio's model site at /lab01-assets-1/tensorspace/resnet50/model/ (repository junqi-guo/lab01-assets-1), unchanged and under the licences above.
+
+Hosting: the files of "Inception v3 (Keras ImageNet weights, TensorSpace conversion)" are served from the Studio's model site at /lab01-assets-1/tensorspace/inceptionv3/model/ (repository junqi-guo/lab01-assets-1), unchanged and under the licences above.
+
+Hosting: the files of "MobileNet v1 1.0 224 (Keras ImageNet weights, TensorSpace conversion)" are served from the Studio's model site at /lab01-assets-1/tensorspace/mobilenetv1/model/ (repository junqi-guo/lab01-assets-1), unchanged and under the licences above.
+
+Hosting: the files of "MNIST sprite (65,000 digits) for TensorSpace's Training LeNet page" are served from the Studio's model site at /lab01-assets-1/tensorspace/training-lenet/data/ (repository junqi-guo/lab01-assets-1), unchanged and under the licences above.
+
+Hosting: the files of "AlexNet (TensorFlow graph, ImageNet) for TensorSpace's 3D view" are served from the Studio's model site at /lab01-assets-1/tensorspace/alexnet/model/ (repository junqi-guo/lab01-assets-1), unchanged and under the licences above.
+
+Hosting: the files of "VGG16 (Keras, ImageNet) for TensorSpace's 3D view" are served from the Studio's model site at /lab01-assets-2/tensorspace/vgg16/model/ (repository junqi-guo/lab01-assets-2), unchanged and under the licences above.

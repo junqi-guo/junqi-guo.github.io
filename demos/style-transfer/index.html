@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Style transfer: paint a photo in the style of another picture</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:12px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2933;background:#fff}
+h1{font-size:17px;margin:0 0 4px}
+h2{font-size:15px;margin:14px 0 6px}
+.lead{margin:0 0 10px;color:#52606d;max-width:980px}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:6px;min-width:0}
+.thumbs{display:flex;flex-wrap:wrap;gap:6px;max-width:420px}
+.thumbs button{padding:0;border:2px solid #cbd2d9;border-radius:4px;background:none;cursor:pointer;width:64px;height:64px;overflow:hidden}
+.thumbs button.on{border-color:#ea580c}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.pic{max-width:min(100%,384px);height:auto;border:1px solid #9aa5b1;border-radius:4px;display:block;background:#f5f7fa}
+#out{max-width:min(100%,512px)}
+label{font-size:13px}
+input[type=range]{width:220px;vertical-align:middle}
+select{font:inherit;padding:3px}
+button{font:inherit;padding:5px 9px;border:1px solid #9aa5b1;border-radius:4px;background:#f5f7fa;color:inherit;min-height:34px;cursor:pointer}
+#status{background:#f5f7fa;border-radius:4px;padding:6px 10px;font-size:13px;margin:10px 0;max-width:980px}
+#vec{width:100%;max-width:520px;height:auto;aspect-ratio:520/150;border:1px solid #cbd2d9;border-radius:4px;display:block}
+.hint{font-size:12px;color:#616e7c;max-width:420px}
+.why{background:#fff8e6;border:1px solid #f0d58c;border-radius:4px;padding:8px 12px;font-size:13px;margin-top:14px;max-width:980px}
+.credit{font-size:11px;color:#7b8794;margin-top:14px;max-width:980px}
+</style>
+</head>
+<body>
+<h1>Style transfer: paint a photo in the style of another picture</h1>
+<p class="lead">Two networks work together (Ghiasi et al., 2017). The <b>style network</b> looks at the style picture and squeezes its
+colours, textures and brush strokes into just <b>100 numbers</b>, the style vector. The <b>transformer network</b> takes your photo plus
+those 100 numbers and repaints the photo. Because the style is only an input, one pair of networks works for any style picture, even one
+it has never seen. Everything runs on your device.</p>
+<div class="row">
+  <div class="col">
+    <h2>1 · Photo (content)</h2>
+    <div class="thumbs" id="contents"></div>
+    <label>Your own photo: <input type="file" id="cfile" accept="image/*"></label>
+    <label>Size (longest side): <select id="csize"><option>256</option><option selected>384</option><option>512</option></select></label>
+    <canvas id="cpic" class="pic"></canvas>
+  </div>
+  <div class="col">
+    <h2>2 · Style picture</h2>
+    <div class="thumbs" id="styles"></div>
+    <label>Your own style picture: <input type="file" id="sfile" accept="image/*"></label>
+    <label>Style picture size: <b id="v-ssize"></b> px <input type="range" id="ssize" min="128" max="384" step="32" value="256"></label>
+    <p class="hint">A smaller style picture gives bigger brush strokes and patterns in the result, a bigger one finer ones.</p>
+    <canvas id="spic" class="pic"></canvas>
+  </div>
+</div>
+<div id="status">Loading the networks…</div>
+<div class="row">
+  <div class="col">
+    <h2>3 · Result</h2>
+    <canvas id="out" class="pic"></canvas>
+    <label>Style strength: <b id="v-strength"></b> <input type="range" id="strength" min="0" max="1" step="0.05" value="1"></label>
+    <label>Mix in a second style: <select id="style2"><option value="">none</option></select>
+      <b id="v-mix"></b> <input type="range" id="mix" min="0" max="1" step="0.05" value="0.5"></label>
+  </div>
+  <div class="col">
+    <h2>4 · The 100 numbers</h2>
+    <canvas id="vec" width="520" height="150"></canvas>
+    <p class="hint">Orange: the style vector of the style picture (or the mix). Grey: the style vector of the photo itself. "Style
+    strength" slides between the two: at 0 the photo is repainted in its own style and stays nearly unchanged.</p>
+    <h2>5 · Networks</h2>
+    <label>Style network: <select id="snet">
+      <option value="mobile">MobileNet v2, distilled (9.6 MB)</option>
+      <option value="inception">Inception v3, as in the paper (36 MB)</option></select></label>
+    <label>Transformer network: <select id="tnet">
+      <option value="separable">depthwise-separable convolutions (2.4 MB)</option>
+      <option value="original">ordinary convolutions, as in the paper (7.9 MB)</option></select></label>
+    <p class="hint">The small versions were made by the author of the browser port: the MobileNet v2 style network learned to copy the
+    Inception v3 one ("distillation"), and the transformer's convolutions were replaced by depthwise-separable ones (as in MobileNet).
+    Compare speed and look.</p>
+  </div>
+</div>
+<div class="why"><b>Why the networks are not trained here.</b> They were trained once, in advance: about 3 million training steps on
+8 GPUs (Magenta's README for this model), on ImageNet photos as content and 79,433 paintings plus 5,640 texture pictures as styles
+(the paper; neither source states the GPU type or the time taken). That cannot be repeated in a browser. In the notebook you train a
+style transfer yourself the original way (Gatys et al., 2016): start from the photo and change its pixels step by step until a fixed
+VGG network sees the content of the photo and the textures of the style picture.</div>
+<p class="credit">Networks and their TensorFlow.js conversion: Reiichiro Nakano, arbitrary-image-stylization-tfjs (Apache-2.0), from
+the Magenta arbitrary image stylization model (Ghiasi, Lee, Kudlur, Dumoulin and Shlens, 2017, "Exploring the structure of a real-time,
+arbitrary neural artistic stylization network"). This page and its code: Hands-on AI &amp; STEM Teaching Studio (MIT), written new;
+it uses the same way of running the two networks and mixing style vectors as the original demo. Style pictures: "swirls", "stained
+glass", "circles" and "stripes" drawn by the Studio with code (CC BY-SA 4.0); Hubble deep field (NASA, public domain),
+immunohistochemistry stain (Center for Microscopy and Molecular Imaging, no known copyright restrictions) and fundus photograph
+(Mikael Häggström, CC0) from the scikit-image sample data. Photos: Chelsea the cat (Stéfan van der Walt, CC0), coffee (Rachel Michetti,
+CC0), Falcon 9 launch (SpaceX, public domain), astronaut Eileen Collins (NASA, public domain). Library: TensorFlow.js 3.21 (Apache-2.0).</p>
+<script src="lib/tf.min.js"></script>
+<script src="style.js"></script>
+</body>
+</html>

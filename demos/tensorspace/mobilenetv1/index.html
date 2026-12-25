@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MobileNet v1 in 3D: depthwise and pointwise convolutions</title>
+<link rel="stylesheet" href="../tsp-page.css">
+</head>
+<body>
+<h1>MobileNet v1 in 3D: depthwise and pointwise convolutions</h1>
+<p class="lead">MobileNet (Howard et al., 2017) replaces each ordinary convolution by a depthwise convolution (one 3 × 3 filter per channel) followed by a pointwise 1 × 1 convolution. Pick a photo or use your own and follow the alternating layers in the 3D view.</p>
+<div id="container" class="tsp-3d"></div>
+<p class="tsp-help">3D view: drag to rotate, scroll or pinch to zoom, right-drag or two fingers to move; click (tap) a layer to open or close it. The first load takes a while (the network's weights are 17 MB).</p>
+<div id="tsp-status">Loading the network…</div>
+<div id="panel"></div>
+<div class="tsp-why"><b>Why you cannot train this network here.</b> MobileNet was trained on the 1.28 million photos of ImageNet, in TensorFlow with asynchronous RMSprop like Inception v3 (Howard et al., 2017, §3.2); the paper does not give the hardware or the training time. Training on all of ImageNet is far beyond a browser, so this page loads the published weights (Keras Applications, converted by the TensorSpace team). Train a small MobileNet yourself in the <a href="../../studio-2d/cnnarena.html#arch=mobilenet" target="_blank">CNN arena</a> and in the experiment's notebook.</div>
+<p class="credit">3D network: TensorSpace (tensorspace-team, Apache-2.0; layer layout from its MobileNet v1 example, unchanged). Input panel, top-class list and page: written for the Hands-on AI &amp; STEM Teaching Studio (MIT). Weights: Keras Applications ImageNet weights, converted to TensorFlow.js by the TensorSpace team (copied from the TensorSpace repository, unchanged). ImageNet class names: TensorSpace's imagenet_result.js. Example photos: Chelsea the cat (Stéfan van der Walt, CC0), coffee (Rachel Michetti, CC0) and a Falcon 9 launch (SpaceX, public domain), from the scikit-image sample data, resized. The page applies the input scaling each model was trained with (pixels scaled to −1…1). Libraries: TensorFlow.js 1.0.0 (Apache-2.0), three.js r102, tween.js, TrackballControls (MIT). Nothing you draw or upload leaves your device.</p>
+<script src="../lib/three.min.js"></script>
+<script src="../lib/tween.min.js"></script>
+<script src="../lib/TrackballControls.js"></script>
+<script src="../lib/tf.min.js"></script>
+<script src="../lib/tensorspace.min.js"></script>
+<script src="imagenet_result.js"></script>
+<script>
+/* layer layout copied from TensorSpace's example (Apache-2.0); only "stats" switched off */
+let modelContainer = document.getElementById( "container" );
+
+	let model = new TSP.models.Sequential( modelContainer, {
+
+		stats: false
+
+	}  );
+
+	model.add( new TSP.layers.RGBInput() );
+
+	model.add( new TSP.layers.Conv2d({
+        initStatus: "open"
+    }) );
+
+	model.add( new TSP.layers.DepthwiseConv2d() );
+
+	model.add( new TSP.layers.Conv2d() );
+
+	model.add( new TSP.layers.DepthwiseConv2d() );
+
+	model.add( new TSP.layers.Conv2d() );
+
+	model.add( new TSP.layers.DepthwiseConv2d() );
+
+	model.add( new TSP.layers.Conv2d() );
+
+	model.add( new TSP.layers.DepthwiseConv2d() );
+
+	model.add( new TSP.layers.Conv2d() );
+
+	model.add( new TSP.layers.DepthwiseConv2d({
+        initStatus: "open"
+    }) );
+
+	model.add( new TSP.layers.Conv2d() );
+
+	model.add( new TSP.layers.DepthwiseConv2d() );
+
+	model.add( new TSP.layers.Conv2d() );
+
+	model.add( new TSP.layers.DepthwiseConv2d() );
+
+	model.add( new TSP.layers.Conv2d() );
+
+	model.add( new TSP.layers.DepthwiseConv2d() );
+
+	model.add( new TSP.layers.Conv2d() );
+
+	model.add( new TSP.layers.DepthwiseConv2d() );
+
+	model.add( new TSP.layers.Conv2d() );
+
+	model.add( new TSP.layers.DepthwiseConv2d() );
+
+	model.add( new TSP.layers.Conv2d() );
+
+	model.add( new TSP.layers.DepthwiseConv2d() );
+
+	model.add( new TSP.layers.Conv2d() );
+
+	model.add( new TSP.layers.DepthwiseConv2d() );
+
+	model.add( new TSP.layers.Conv2d() );
+
+	model.add( new TSP.layers.DepthwiseConv2d() );
+
+	model.add( new TSP.layers.Conv2d() );
+
+	model.add( new TSP.layers.GlobalPooling2d() );
+
+	model.add( new TSP.layers.Output1d( {
+
+		paging: true,
+		segmentLength: 200,
+		outputs: result
+
+    } ) );
+model.load({ type: "keras", url: "/lab01-assets-1/tensorspace/mobilenetv1/model/model.json" });
+window.tspModel = model;
+window.TSP_PAGE = {"name": "MobileNet v1", "size": 224, "prep": "tf", "softmax": true, "kind": "photo", "examples": [{"src": "../examples/chelsea.jpg", "label": "a cat"}, {"src": "../examples/coffee.jpg", "label": "a cup of coffee"}, {"src": "../examples/rocket.jpg", "label": "a rocket launch"}], "classes": result};
+</script>
+<script src="../tsp-page.js"></script>
+</body>
+</html>

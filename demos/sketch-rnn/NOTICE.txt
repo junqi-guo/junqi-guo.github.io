@@ -1,0 +1,6 @@
+This folder is a self-hosted build of the sketch-rnn 'predict' demo from Magenta Demos (David Ha, Google Brain).
+Source: https://github.com/magenta/magenta-demos/tree/main/sketch-rnn-js (commit 1146656)
+Licence: Apache License 2.0 (LICENSE). Bundled libraries: p5.js and p5.dom (LGPL-2.1, unmodified, loaded as separate files), numjs (MIT). p5.js 0.5.3 licence text: lib/LICENSE-p5-LGPL-2.1.txt (source: https://github.com/processing/p5.js). Models: the small sketch-rnn generative models published by the Magenta team (storage.googleapis.com/quickdraw-models/sketchRNN/models/), trained on the Quick, Draw! dataset (CC BY 4.0) (full text in the LICENSE file in this folder).
+Changes: Only the predict demo is used; it loads the small models for 28 classes from ./models/ instead of the large models on Google storage; the first model (cat) is wrapped in models/init_cat.js; URL presets (#model=..&temp=..) and a one-line help text added; noindex tag added. The drawing and prediction code is unchanged.
+
+Hosting: the files of "Sketch-RNN models (28 Quick, Draw! classes)" are served from the Studio's model site at /lab01-assets-1/sketch-rnn/models/ (repository junqi-guo/lab01-assets-1), unchanged and under the licences above.

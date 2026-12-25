@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Residual connections, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.rs-main { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.rs-plotbox { flex: 1 1 420px; min-width: 0; max-width: 520px; }
+.rs-plotbox svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; }
+.rs-plotbox svg.rs-bot { margin-top: 8px; }
+.rs-exp { flex: 1 1 340px; min-width: 0; max-width: 560px; }
+.rs-lab { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.rs-btns { margin-top: 8px; font-size: 13px; color: #52606d; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.rs-btns button { padding: 2px 8px; font-size: 12.5px; }
+.rs-btns button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.rs-code { font-size: 12px; background: #f5f7fa; border: 1px solid #e4e7eb; border-radius: 6px; padding: 8px; overflow-x: auto; }
+.rs-busy { margin-left: 8px; color: #7b8794; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Residual connections, step by step</h1>
+<p class="lead">Why does adding the input back, <i>h + f(h)</i>, let deep networks train? Press <b>Next step</b>: compute one residual block forwards and backwards by hand; see what twenty layers do to a gradient with and without the identity, and how the residual product splits into 2¹⁹ paths; measure how the signal grows when every block adds to it; and train 20-layer networks with and without shortcuts in your browser.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). The hand examples are repeated in NumPy, and the layers, gradients and training runs are checked against PyTorch (demo-builds/check_resid.py). Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="stepper.js"></script>
+<script src="resid.js"></script>
+<script>ResidDemo();</script>
+</body>
+</html>

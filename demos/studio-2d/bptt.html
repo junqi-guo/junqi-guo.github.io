@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Backpropagation through time: vanishing and exploding gradients — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+</head>
+<body>
+<h1>Backpropagation through time: how much gradient reaches the start?</h1>
+<p class="lead">The network reads a sequence of symbols. The <b>first</b> symbol is A or B; after it come random filler symbols. At the <b>last</b> step the network must say whether the sequence started with A or B. The loss is computed only at the end, so the error signal has to travel back through every step to the first one. The left chart shows how big that signal still is at each step, |∂L/∂h<sub>t</sub>|, on a log scale. Change the length, the cell or the recurrent weights, then <b>train</b> and watch whether the network learns.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). Hidden size 16, batches of 16 sequences. The RNN and LSTM cells, backpropagation through time, gradient clipping, SGD and Adam match PyTorch (torch.nn.RNN / LSTM, clip_grad_norm_, torch.optim) to rounding error. The LSTM starts with forget-gate bias 1, as recommended by Jozefowicz, Zaremba and Sutskever (2015).</p>
+<script src="rnnlib.js"></script>
+<script src="bptt.js"></script>
+<script>BPTTDemo();</script>
+</body>
+</html>

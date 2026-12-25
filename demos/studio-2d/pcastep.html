@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Principal component analysis, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.pc-main { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.pc-plotbox { flex: 1 1 420px; min-width: 0; max-width: 520px; }
+.pc-plotbox svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; }
+.pc-plotbox svg.pc-bot { margin-top: 8px; }
+.pc-exp { flex: 1 1 340px; min-width: 0; max-width: 560px; }
+.pc-lab { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.pc-btns { margin-top: 8px; font-size: 13px; color: #52606d; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.pc-btns button { padding: 2px 8px; font-size: 12.5px; }
+.pc-btns button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.pc-code { font-size: 12px; background: #f5f7fa; border: 1px solid #e4e7eb; border-radius: 6px; padding: 8px; overflow-x: auto; }
+.pc-busy { margin-left: 8px; color: #7b8794; font-size: 13px; }
+.st-tbl tr.pc-hi td { background: #ede9fe; }
+.pc-r { color: #c0392b; font-weight: 700; } .pc-b { color: #1d4ed8; font-weight: 700; }
+button.pc-row { padding: 1px 6px; font-size: 12px; }
+#pc-play { display: block; width: 100%; max-width: 520px; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; touch-action: manipulation; cursor: crosshair; }
+.s2d-row button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+</style>
+</head>
+<body>
+<h1>Principal component analysis, step by step</h1>
+<p class="lead">Why are the principal components the eigenvectors of the covariance matrix? Press <b>Next step</b>: measure the spread of five points along any direction; derive the best direction with a Lagrange multiplier and solve the 2 × 2 eigenproblem by hand; project, reconstruct and see that the lost part is the discarded variance; then compress 64-pixel handwritten digits.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). Every number is repeated in NumPy and checked against scikit-learn's PCA (demo-builds/check_pcastep.py). Digits: scikit-learn's copy of the UCI Optical Recognition of Handwritten Digits data (CC BY 4.0); pca-digits.json stores their mean, variances, components and three images. Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="stepper.js"></script>
+<script src="pcastep.js"></script>
+<script>PcaStepDemo();</script>
+</body>
+</html>

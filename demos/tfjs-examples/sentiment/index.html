@@ -1,0 +1,114 @@
+<!--
+Copyright 2018 Google LLC. All Rights Reserved.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+==============================================================================
+-->
+
+<!doctype html>
+
+<head>
+<meta name="robots" content="noindex">
+<style>/* narrow-screen fixes (added by the Studio) */ body{overflow-x:hidden} .tfjs-example-container{max-width:100%;box-sizing:border-box;padding-left:8px;padding-right:8px} canvas,svg,textarea,select,input{max-width:100%} .studio-scroll{overflow-x:auto}</style>
+<title>TensorFlow.js Layers: Sentiment Analysis Demo</title>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../shared/tfjs-examples.css" />
+
+  <style>
+    #review-text {
+      font-size: 120%;
+      width: 60%;
+      height: 200px;
+    }
+
+    select {
+      display: block;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="tfjs-example-container centered-container">
+    <section class='title-area'>
+      <h1>TensorFlow.js Layers: Sentiment Analysis Demo</h1>
+    </section>
+
+    <section>
+      <p class='section-head'>Description</p>
+
+      <p>
+        This example demonstrated loading a pre-trained model and using it in the browser. This model is trained to
+        predict the sentiment of a short movie review (as a score between 0 and 1). The training is done server side
+        using Python and then converted into a TensorFlow.js model.
+      </p>
+      <p>
+        The model is trained using IMDB reviews that have been truncated to a maximum of 200 words, only the
+        20000 most used words in the reviews are used. You can experiment with the model on this page or experiment
+        with training your model by looking at the <a href="https://github.com/tensorflow/tfjs-examples/tree/master/sentiment/python">training
+          code</a> in the repository.
+      </p>
+      <p>This is not intended to be a production level sentiment analysis model.</p>
+    </section>
+
+
+
+    <section>
+      <p class='section-head'>Load Model</p>
+
+      <div class="create-model" hidden><button id="load-pretrained-remote"></button><button id="load-pretrained-local"></button></div>
+<p>Two models load automatically: a <b>1D CNN</b> and an <b>LSTM</b>, both trained by the TensorFlow.js team on 25,000 IMDB movie reviews (labelled positive or negative). Type or paste your own review below and compare their scores. (Changed by the Studio.)</p>
+
+      <div>
+        <div>
+          <span>Model type: </span>
+          <span id="modelType"></span>
+        </div>
+        <div>
+          <span>Vocabulary size: </span>
+          <span id="vocabularySize"></span>
+        </div>
+        <div>
+          <span>Max length: </span>
+          <span id="maxLen"></span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class='section-head'>Input Sample</p>
+
+      <select id="test-example-select" class="form-control">
+        <option value="positive">Positive example</option>
+        <option value="negative">Negative example</option>
+      </select>
+      <textarea id="review-text"></textarea>
+      <div id="studio-scores" aria-live="polite"></div>
+      <style>#review-text{width:100%;min-height:7em;box-sizing:border-box} .studio-row{display:flex;align-items:center;gap:8px;margin:6px 0} .studio-name{width:5.5em} .studio-bar{flex:0 1 220px;height:12px;background:#e3e3e3;border-radius:6px;overflow:hidden} .studio-bar span{display:block;height:100%;background:#2e7d6b} .studio-small{font-size:13px;color:#555}</style>
+    </section>
+
+    <section>
+      <p class='section-head'>Status</p>
+      <span id="status">Standing by.</span>
+    </section>
+
+  </div>
+
+
+
+
+  <script src="../shared/tf.min.js"></script>
+<script src="bundle.js"></script>
+</body>

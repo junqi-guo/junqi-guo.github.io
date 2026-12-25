@@ -1,0 +1,40 @@
+/* Shared styles for the studio's step-by-step explainer demos. Self-written for the Hands-on AI & STEM Teaching Studio. Licence: MIT. */
+.st-bar { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 0 0 10px; }
+.st-bar button:disabled { opacity: .4; cursor: default; }
+.st-next { background: #1f2933; color: #fff; border-color: #1f2933; font-weight: 600; }
+.st-next:hover { background: #334e68; }
+.st-count { font-size: 12px; color: #7b8794; font-variant-numeric: tabular-nums; }
+.st-phases { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 4px; font-size: 12px; }
+.st-ph { padding: 3px 9px; border-radius: 13px; background: #f0f2f5; color: #52606d; border: 1px solid transparent; min-height: 26px; }
+.st-ph.on { font-weight: 600; }
+.st-ph0.on { background: #eef2f7; color: #1f2933; border-color: #52606d; }
+.st-ph1.on { background: #fff1d6; color: #9a5b00; border-color: #d97706; }
+.st-ph2.on { background: #dbe7ff; color: #1d4ed8; border-color: #1d4ed8; }
+.st-ph3.on { background: #dcf5e3; color: #16723a; border-color: #16a34a; }
+.st-ph4.on { background: #f3e8ff; color: #6b21a8; border-color: #9333ea; }
+.st-card { border: 1px solid #e4e7eb; border-radius: 6px; padding: 10px 12px; background: #fff; }
+.st-stepno { font-size: 12px; color: #7b8794; margin-bottom: 2px; }
+.st-title { font-size: 16px; font-weight: 700; margin: 0 0 6px; }
+.st-text { margin: 0 0 8px; }
+.st-after { margin-top: 8px; }
+.st-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #7b8794; margin-top: 6px; }
+.st-tex { overflow-x: auto; overflow-y: hidden; margin: 4px 0; padding: 2px 0; }
+.st-tex .katex-display { margin: .35em 0; }
+.st-tex .katex { font-size: 1.06em; }
+.st-tbl { border-collapse: collapse; font: 12.5px ui-monospace, Consolas, monospace; margin: 6px 0; }
+.st-tbl td, .st-tbl th { padding: 2px 8px; border-bottom: 1px solid #eef0f2; text-align: right; white-space: nowrap; }
+.st-tbl th { font-family: system-ui, sans-serif; font-weight: 600; color: #52606d; }
+.st-tbl tr.sum td { border-top: 1.5px solid #9aa5b1; font-weight: 700; }
+.st-tbl .hl { background: #fff1d6; }
+.st-wrap { overflow-x: auto; }
+.st-pos { color: #1d4ed8; } .st-neg { color: #b42318; }
+.st-sec { margin-top: 14px; border: 1px solid #e4e7eb; border-radius: 6px; padding: 10px 12px; }
+.st-sec h2 { font-size: 15px; margin: 0 0 6px; }
+.st-sec p { margin: 4px 0 8px; color: #52606d; }
+.st-cols { display: flex; flex-wrap: wrap; gap: 14px; }
+.st-cols > div { flex: 1 1 300px; min-width: 0; }
+.st-hint { font-size: 12px; color: #7b8794; }
+.st-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: #52606d; padding: 4px 2px; }
+.st-legend i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 4px; border-radius: 2px; }
+.st-legend i.sq { width: 11px; height: 11px; border-radius: 2px; }
+@media (max-width: 600px) { .st-title { font-size: 15px; } .st-tbl { font-size: 11.5px; } }

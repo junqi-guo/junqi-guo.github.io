@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Linear regression and the normal equation, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.lf-main { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.lf-plotbox { flex: 1 1 520px; min-width: 0; max-width: 640px; }
+.lf-plotbox svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; touch-action: none; user-select: none; -webkit-user-select: none; }
+.lf-exp { flex: 1 1 340px; min-width: 0; max-width: 560px; } @media (min-width: 1000px) { .lf-exp { max-width: none; } }
+.lf-h { cursor: grab; }
+.lf-pt { cursor: move; }
+.lf-bowl { display: block; width: 100%; max-width: 360px; height: auto; border: 1px solid #cbd2d9; border-radius: 4px; touch-action: none; cursor: crosshair; }
+.lf-bars { display: block; width: 100%; max-width: 380px; height: auto; margin-top: 8px; }
+.s2d-row label { font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Linear regression and the normal equation, step by step</h1>
+<p class="lead">Five students, their hours of revision and their test scores. Press <b>Next step</b>: guess a line, measure how wrong it is with <b>squared residuals</b>, then derive, one equation at a time, the line that makes the error as small as possible (<b>least squares</b>), and check how good it is. The last part finds the same line with matrices (the <b>normal equation</b>) and shows it as a projection. Every number is filled in. Change the data or the guess, and every step is recomputed.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). The "squares of the residuals" picture is a common way of teaching least squares (reference: the visual essays of MLU-Explain and Seeing Theory; no code or text taken). The fitted line, MSE and R² match NumPy and scikit-learn's LinearRegression (demo-builds/check_linfit.py). Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="stepper.js"></script>
+<script src="linfit.js"></script>
+<script>LinfitDemo();</script>
+</body>
+</html>

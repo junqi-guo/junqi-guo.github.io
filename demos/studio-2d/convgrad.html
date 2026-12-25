@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Backpropagation through a convolution, cell by cell — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<style>.cg-ctl{display:flex;flex-wrap:wrap;gap:0 18px}.cg-ctl .s2d-row{margin-bottom:8px}
+.cg-grids{display:flex;flex-wrap:wrap;gap:14px 22px;margin:12px 0 4px}.cg-box{flex:0 1 auto;min-width:0}
+.cg-title{font-weight:600;font-size:13px;margin:0 0 4px}.cg-svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.ad-b{background:#fdecea;border-color:#c0392b}button:disabled{opacity:.45;cursor:default}.s2d-panel{max-height:none;white-space:pre-wrap}</style>
+</head>
+<body>
+<h1>Backpropagation through a convolution, cell by cell</h1>
+<p class="lead">The forward pass slides the kernel <b>K</b> over the input <b>X</b>; each output cell <b>Y[i, j]</b> is a sum of products over one window. In the backward pass every output cell sends its gradient <b style="color:#c0392b">∂L/∂Y[i, j]</b> back along the same products: the window of ∂L/∂X receives ∂L/∂Y[i, j] × K, and ∂L/∂K receives ∂L/∂Y[i, j] × the window of X. Step through the output cells and watch both gradients add up.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). Its outputs and both gradients match PyTorch's conv2d and autograd for every input size, kernel, stride and padding offered here.</p>
+<script src="convgrad.js"></script>
+<script>ConvGradDemo();</script>
+</body>
+</html>

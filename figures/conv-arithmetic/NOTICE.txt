@@ -1,0 +1,4 @@
+Animations copied unmodified from https://github.com/vdumoulin/conv_arithmetic (commit af6f818b0bb396c26da79899554682a8a499101d),
+MIT licence (see LICENSE). Attribution as requested by the authors:
+Vincent Dumoulin, Francesco Visin - A guide to convolution arithmetic for deep learning,
+https://arxiv.org/abs/1603.07285

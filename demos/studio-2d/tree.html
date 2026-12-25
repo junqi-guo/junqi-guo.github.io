@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Decision Trees and Random Forests — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+</head>
+<body>
+<h1>Decision Trees and Random Forests</h1>
+<p class="lead">Tap to add points. A <b>single tree</b> cuts the plane with straight, axis-parallel splits — its rules are listed beside (or below) the plane. A <b>random forest</b> trains many trees on bootstrap samples, each split looking at one randomly chosen feature, and averages their votes; the shading shows how sure the forest is.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence); interface idea from Andrej Karpathy's forestjs demo. Single trees match scikit-learn's DecisionTreeClassifier (CART, Gini impurity).</p>
+<script src="models.js"></script>
+<script src="frame.js"></script>
+<script>
+var CLASSES = [
+  { name: "Red", color: "#d8574a", light: [248, 201, 196] },
+  { name: "Blue", color: "#3a7fc1", light: [196, 219, 242] },
+  { name: "Amber", color: "#e5a228", light: [249, 228, 180] }
+];
+StudioFrame({
+  classes: CLASSES,
+  presets: ["blobs3", "moons", "xor", "circles", "overlap", "outlier", "empty"],
+  controls: [
+    { id: "mode", label: "Model", type: "select", value: "tree", options: [["tree", "Single decision tree"], ["forest", "Random forest"]] },
+    { id: "depth", label: "Max depth", type: "range", min: 1, max: 12, step: 1, value: 3, fmt: function (v) { return v.toFixed(0); } },
+    { id: "trees", label: "Trees", type: "range", min: 1, max: 100, step: 1, value: 30, fmt: function (v) { return v.toFixed(0); } },
+    { id: "seed", label: "Random seed", type: "range", min: 1, max: 20, step: 1, value: 1, fmt: function (v) { return v.toFixed(0); } }
+  ],
+  onParams: function (p, c) {
+    var f = p.mode === "forest";
+    ["trees", "seed"].forEach(function (k) { c[k].row.classList.toggle("off", !f); c[k].input.disabled = !f; });
+  },
+  soft: function (p) { return p.mode === "forest"; },
+  makeModel: function (p) {
+    if (p.mode === "forest") {
+      var f = new StudioModels.Forest(), train = f.train;
+      f.train = function (X, y, K, q) { train.call(f, X, y, K, { trees: Math.round(q.trees), maxDepth: Math.round(q.depth), seed: Math.round(q.seed) * 97 }); };
+      return f;
+    }
+    var t = new StudioModels.Tree(), tt = t.train;
+    t.train = function (X, y, K, q) { tt.call(t, X, y, K, { maxDepth: Math.round(q.depth) }); };
+    return t;
+  },
+  overlay: function (ctx, model, st, h) {
+    if (st.params.mode !== "tree" || !model.root) return;
+    // draw each split as a line segment inside its own region
+    (function walk(nd, box) {
+      if (!nd || !nd.left) return;
+      var a, b;
+      if (nd.feature === 0) { a = h.toPx([nd.threshold, box[3]]); b = h.toPx([nd.threshold, box[2]]); }
+      else { a = h.toPx([box[0], nd.threshold]); b = h.toPx([box[1], nd.threshold]); }
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+      ctx.lineWidth = Math.max(1, 3.2 - nd.depth * 0.5); ctx.strokeStyle = "rgba(17,17,17,0.8)"; ctx.stroke();
+      var l = box.slice(), r = box.slice();
+      if (nd.feature === 0) { l[1] = nd.threshold; r[0] = nd.threshold; } else { l[3] = nd.threshold; r[2] = nd.threshold; }
+      walk(nd.left, l); walk(nd.right, r);
+    })(model.root, [-5, 5, -5, 5]);   // [xmin, xmax, ymin, ymax]
+  },
+  stats: function (model, st) {
+    if (!st.X.length) return "Add some points to start.";
+    var ok = 0; st.X.forEach(function (x, i) { if (StudioModels.argmax(model.predict(x)) === st.y[i]) ok++; });
+    var s = "Points: " + st.X.length + " · training accuracy: <b>" + (100 * ok / st.X.length).toFixed(1) + "%</b>";
+    if (st.params.mode === "tree") s += "<br>Leaves (regions): <b>" + model.countLeaves() + "</b>";
+    else s += "<br>" + model.trees.length + " trees, each grown on a bootstrap sample of " + st.X.length + " points";
+    return s;
+  },
+  panel: function (model, st) {
+    if (st.params.mode !== "tree") return "A forest has too many rules to list.\nSwitch to \"Single decision tree\" to read them.";
+    if (!model.root) return "";
+    return model.rules(["x₁", "x₂"], CLASSES.map(function (c) { return c.name; }), 40).join("\n");
+  }
+});
+</script>
+</body>
+</html>

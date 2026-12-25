@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The perceptron, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.pc-main { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.pc-plotbox { flex: 1 1 440px; min-width: 0; max-width: 560px; }
+.pc-plotbox svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; touch-action: none; user-select: none; -webkit-user-select: none; }
+.pc-exp { flex: 1 1 340px; min-width: 0; max-width: 560px; }
+.pc-small { display: block; width: 100%; max-width: 380px; height: auto; margin-top: 8px; }
+.pc-vec { display: block; width: 100%; max-width: 270px; height: auto; margin: 6px auto 0; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; }
+.pc-lab { paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.s2d-row label { font-size: 13px; }
+#pc-data, #pc-cls { max-width: 100%; }
+</style>
+</head>
+<body>
+<h1>The perceptron, step by step</h1>
+<p class="lead">The first learning machine. Press <b>Next step</b>: see how a weighted sum and a sign draw a line, how the perceptron rule turns that line after every mistake, why it must stop when a line can separate the points (the convergence theorem, with its proof and numbers), and why it never stops on XOR. Every number is filled in; change the points and every step is recomputed.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). The training runs match a NumPy re-implementation and scikit-learn's Perceptron, and the margin matches SciPy (demo-builds/check_perceptron.py). Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="stepper.js"></script>
+<script src="perceptron.js"></script>
+<script>PerceptronDemo();</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+This folder is a self-hosted build of the opening figure of "Why Momentum Really Works" by Gabriel Goh (Distill, 2017, doi:10.23915/distill.00006).
+Source: https://github.com/distillpub/post--momentum (commit 691048b)
+Licence: CC BY 4.0 for the article, figures and code in that repository; bundled libraries keep their own licences (d3 v4: BSD-3-Clause; numeric.js: MIT; contour_plot.js by Ben Frederickson: BSD-3-Clause) (full text in the LICENSE file in this folder).
+Changes: Only this one figure is kept, on its own page; the Distill page template is not used; slider start values can be set from the address (#alpha=..&beta=..); the slider labels show the real start values; the figure is scaled down to fit narrow screens.

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The multilayer perceptron and its forward pass, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.mf-main { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.mf-plotbox { flex: 1 1 440px; min-width: 0; max-width: 560px; }
+.mf-plotbox svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; user-select: none; -webkit-user-select: none; }
+.mf-exp { flex: 1 1 340px; min-width: 0; max-width: 560px; }
+.mf-small { display: block; width: 100%; max-width: 380px; height: auto; margin-top: 8px; }
+.mf-lab { paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.mf-warp { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; color: #52606d; }
+.mf-warp input { flex: 1 1 auto; min-width: 80px; }
+.mf-warp span { min-width: 64px; }
+.mf-btns { margin-top: 8px; font-size: 13px; color: #52606d; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.mf-btns button { padding: 2px 8px; font-size: 12.5px; }
+.mf-btns button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+#mf-data { max-width: 100%; }
+</style>
+</head>
+<body>
+<h1>The multilayer perceptron and its forward pass, step by step</h1>
+<p class="lead">One perceptron draws one line, so it cannot compute XOR. Press <b>Next step</b>: add a hidden layer of two neurons, follow the forward pass through every weight, watch the hidden layer warp the plane until one straight line separates XOR, write the whole batch as matrix products, see why the activation is essential, approximate a curve with ReLU neurons, and let gradient descent find a hidden layer by itself. Every number is filled in.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). The XOR weights are the example in Goodfellow, Bengio and Courville, <i>Deep Learning</i> (2016), §6.1. The forward passes, gradients, training runs and least-squares fits match NumPy (demo-builds/check_mlpfwd.py). Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="stepper.js"></script>
+<script src="mlpfwd.js"></script>
+<script>MlpDemo();</script>
+</body>
+</html>

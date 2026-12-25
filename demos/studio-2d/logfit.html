@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Logistic regression, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.lg-main { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.lg-plotbox { flex: 1 1 520px; min-width: 0; max-width: 640px; }
+.lg-plotbox svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; touch-action: none; user-select: none; -webkit-user-select: none; }
+.lg-exp { flex: 1 1 340px; min-width: 0; max-width: 560px; }
+.lg-small { display: block; width: 100%; max-width: 380px; height: auto; margin-top: 8px; }
+.lg-map { display: block; width: 100%; max-width: 360px; height: auto; border: 1px solid #cbd2d9; border-radius: 4px; touch-action: none; cursor: crosshair; }
+.lg-lab { paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.s2d-row label { font-size: 13px; }
+#lg-data { max-width: 100%; }
+#lg-side { margin-top: 8px; }
+#lg-mini { touch-action: none; cursor: crosshair; }
+.lg-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; }
+.lg-btns button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.lg-out { font-size: 13px; line-height: 1.6; margin-top: 6px; }
+</style>
+</head>
+<body>
+<h1>Logistic regression, step by step</h1>
+<p class="lead">Six students, their hours of revision, and whether they passed. Press <b>Next step</b> to follow the idea in twenty steps: turn a score into a probability, measure a curve by how likely it makes what really happened, derive the gradient one link at a time, train, and see what can go wrong. Below, train with your own settings and your own students.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). Probabilities, cross-entropy, gradients, gradient-descent paths and the fitted weights match NumPy and scikit-learn's LogisticRegression (demo-builds/check_logfit.py). Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="stepper.js"></script>
+<script src="logfit.js"></script>
+<script>LogfitDemo();</script>
+</body>
+</html>

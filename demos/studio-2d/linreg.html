@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Linear regression: gradient descent, normal equation and feature scaling — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<style>.lr-wrap{gap:14px}.lr-col{flex:1 1 300px;min-width:0;max-width:420px}.lr-col .s2d-canvas{max-width:420px}
+.lr-title{font-weight:600;font-size:13px;margin:0 0 4px}.lr-side{max-width:860px;flex-basis:100%}
+.lr-solve{background:#fbe9e7;border-color:#c0392b}</style>
+</head>
+<body>
+<h1>Linear regression: gradient descent, the normal equation and feature scaling</h1>
+<p class="lead">The model is <i>y = w·x + b</i> and the loss is the mean squared error <i>J(w, b)</i>. Left: the data and the fitted line. Right: every possible pair (<i>w</i>, <i>b</i>), with contour lines of equal loss. Gradient descent walks downhill on the right one step at a time; the <b style="color:#c0392b">normal equation</b> jumps straight to the minimum ★. Tick <b>Standardise x</b> to see how feature scaling reshapes the contours.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). The normal-equation solution matches NumPy's least squares and scikit-learn's LinearRegression; every gradient-descent step matches the same update computed in NumPy.</p>
+<script src="linreg.js"></script>
+<script>LinRegDemo();</script>
+</body>
+</html>

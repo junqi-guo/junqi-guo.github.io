@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Naive Bayes, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.nb-main { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.nb-plotbox { flex: 1 1 440px; min-width: 0; max-width: 560px; }
+.nb-plotbox svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; user-select: none; -webkit-user-select: none; }
+.nb-exp { flex: 1 1 340px; min-width: 0; max-width: 560px; }
+.nb-small { display: block; width: 100%; max-width: 420px; height: auto; margin-top: 8px; }
+.nb-lab { paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.nb-draw { display: block; width: 224px; height: 224px; background: #000; border-radius: 6px; touch-action: none; cursor: crosshair; }
+.nb-tpl { display: block; width: 100%; max-width: 420px; height: auto; margin-top: 8px; }
+.nb-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; }
+.nb-btns button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.nb-out { font-size: 13px; line-height: 1.6; margin-top: 6px; }
+.nb-verdict { font-size: 20px; font-weight: 700; margin: 6px 0 2px; }
+.nb-code { font-size: 12px; background: #f5f7fa; border: 1px solid #e4e7eb; border-radius: 6px; padding: 8px; overflow-x: auto; }
+#nb-msg { width: 100%; box-sizing: border-box; font: inherit; padding: 6px; }
+.s2d-row label { font-size: 13px; }
+.st-tbl tr.hl td { background: #ede9fe; }
+.nb-list { font-size: 12.5px; line-height: 1.5; margin: 6px 0 0; padding-left: 18px; max-height: 150px; overflow-y: auto; }
+</style>
+</head>
+<body>
+<h1>Naive Bayes, step by step</h1>
+<p class="lead">How can a program learn to recognise spam just by <b>counting words</b>? Press <b>Next step</b>: judge the message “Free lunch now” by hand, follow real text messages word by word, watch where the method becomes too sure of itself, compare it with logistic regression, and count pixels until the program reads digits. Every number is filled in. Below, you can train your own spam filter and let the counted model read your handwriting.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). The text model is trained on the SMS Spam Collection v.1 by Tiago A. Almeida and José María Gómez Hidalgo (UCI Machine Learning Repository, CC BY 4.0); only word counts and scores are shipped, no messages. The counts of the two-word filter in step 6 are from Dive into Deep Learning (CC BY-SA 4.0). Digits: MNIST by Yann LeCun, Corinna Cortes and Christopher J.C. Burges (CC BY-SA 3.0), 5,000 images reduced to 14 × 14 pixels. All results match scikit-learn (demo-builds/check_nbstep.py). Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="stepper.js"></script>
+<script src="nb.js"></script>
+<script src="nb-scores.js"></script>
+<script src="softmax-digits.js"></script>
+<script src="nbstep.js"></script>
+<script>NbStepDemo();</script>
+</body>
+</html>

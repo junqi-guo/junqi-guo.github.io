@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bidirectional RNN: fill in the missing letter — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<style>
+h2{font-size:15px;margin:0 0 8px}.bi-sec{border-top:1px solid #e4e7eb;padding-top:10px;margin-top:14px;max-width:980px}
+.bi-main{background:#1f2933;color:#fff;border-color:#1f2933}.bi-main:hover{background:#323f4b}
+.bi-in{flex:1 1 260px;min-width:0;max-width:640px;font:15px ui-monospace,Consolas,monospace;padding:5px 8px;border:1px solid #9aa5b1;border-radius:4px;min-height:34px}
+.bi-ex{font:12px ui-monospace,Consolas,monospace;min-height:30px;padding:3px 7px}
+.bi-key{display:inline-block;width:12px;height:10px;vertical-align:-1px}
+.bi-blank{margin:10px 0}.bi-ctx{font:15px ui-monospace,Consolas,monospace;margin-bottom:4px;word-break:break-word}.bi-ctx b{color:#c0392b}
+.bi-tbl{border-collapse:collapse;font-size:13px}.bi-tbl th{font-weight:400;text-align:left;padding:2px 10px 2px 0}.bi-tbl td{padding:2px 10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s2d-stats .s2d-hint{font-size:11px}
+.bi-loads{display:flex;flex-wrap:wrap;gap:6px}
+.bi-res{border-collapse:collapse;font-size:13px;margin:4px 0;display:block;overflow-x:auto;max-width:100%}
+.bi-res th,.bi-res td{border-bottom:1px solid #e4e7eb;padding:4px 8px;text-align:left;font-variant-numeric:tabular-nums}
+.bi-res th{font-weight:600;font-size:12px}
+.bi-why{max-width:820px}.bi-why li{margin:4px 0}
+@media (max-width:600px){.bi-tbl th{font-size:12px}}
+</style>
+</head>
+<body>
+<h1>Fill in the missing letter: one direction or two?</h1>
+<p class="lead">Four small GRU networks learn the same job: a letter in a text is hidden (<b>_</b>) and they must guess it. One reads the text left to right, one right to left, and one is <b>bidirectional</b>: it runs both and combines them at every position. A fourth reads left to right but is made wider so that it has as many weights as the bidirectional one: if it still loses, the advantage comes from seeing both sides, not from size. Press <b>Start training</b> and watch them learn (after two minutes the bidirectional one is already clearly ahead), then test them on your own sentences. To see what much longer training gives, load networks that were trained in PyTorch on 10 or 40 times as much text and compare.</p>
+<div id="app"></div>
+<div class="bi-sec bi-why">
+<h2>Why even a fully trained network stays far below 90%</h2>
+<ol>
+<li><b>Many blanks have more than one right answer.</b> "_ere" can be <i>were</i>, <i>here</i> or <i>mere</i>; "s_t" can be <i>sat</i>, <i>set</i> or <i>sit</i>. The letters around the blank do not decide it, so the best any model can do is bet on the most likely letter, and it is wrong every time the book used a less common one. A person filling in the same blanks would make many of these mistakes too.</li>
+<li><b>The clues are damaged as well.</b> Every letter is hidden with probability 15%, so a 32-letter window has about five blanks and a blank often has another blank right next to it. Try the three "he put his …" examples with the networks trained "about 40× more": for "h_nd" the bidirectional network gives the a 94%; for "h__d" it is only 74% sure of the a and 62% of the n; for "___d" it gets all three letters wrong.</li>
+<li><b>The context is short.</b> The networks only see one 32-letter window. A blank near the start or end of the window has letters on one side only, so there even the bidirectional network is working with one eye closed, and words cut at the window edge give no useful clue.</li>
+<li><b>The book is small.</b> The networks learn from about 156,000 letters of one novel, which use about 4,300 different words. In the held-out part, 8.5% of the words never appear in the training part at all, and many others appear only once or twice: no amount of training teaches a network words it has never seen. That is also why accuracy rises only a little between "10× more" and "40× more" in the table: the networks have already learned most of what this text can teach them. Bigger networks do not change this much: in a test run with four times as many hidden units (256 instead of 64), trained just as long, the bidirectional network went from about 66% to 68% and the left → right one from about 46% to 49%.</li>
+<li><b>A one-directional network has a hard ceiling.</b> The left → right network never sees the letters after the blank, however long it trains. Compare its last row with the bidirectional one: that gap is what the second direction buys.</li>
+</ol>
+<p>Large language models that fill in blanks well (for example BERT, which is trained exactly on hiding words and predicting them) read whole sentences and paragraphs on both sides, work with whole words and pieces of words, and learn from billions of words instead of one short book.</p>
+</div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). GRU cells with 64 hidden units (96 for the wide one), Adam (learning rate 0.005), gradient norm clipped at 1. The bidirectional network matches torch.nn.GRU(bidirectional=True) followed by a linear layer: losses and gradients agree with PyTorch to rounding error. The loadable networks were trained by the Studio in PyTorch with the same task, text, shapes and optimiser (batches of 64 windows instead of 16; script make_birnn_models.py, the same code as the E7.4 notebook); settings and results are in models/birnn/birnn.json. Text: <i>The Time Machine</i> by H. G. Wells (public domain), the copy and preparation used by Dive into Deep Learning; the last 10% is held out for testing.</p>
+<script src="rnnlib.js"></script>
+<script src="charrnn.js"></script>
+<script src="birnn.js"></script>
+<script>BiRNNDemo();</script>
+</body>
+</html>

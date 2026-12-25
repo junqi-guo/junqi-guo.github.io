@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Weight initialisation, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.in-main { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.in-plotbox { flex: 1 1 420px; min-width: 0; max-width: 520px; }
+.in-plotbox svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; }
+.in-plotbox svg.in-bot { margin-top: 8px; }
+.in-exp { flex: 1 1 340px; min-width: 0; max-width: 560px; }
+.in-lab { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.in-btns { margin-top: 8px; font-size: 13px; color: #52606d; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.in-btns button { padding: 2px 8px; font-size: 12.5px; }
+.in-btns button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.in-code { font-size: 12px; background: #f5f7fa; border: 1px solid #e4e7eb; border-radius: 6px; padding: 8px; overflow-x: auto; }
+.in-busy { margin-left: 8px; color: #7b8794; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Weight initialisation, step by step</h1>
+<p class="lead">How large should the random starting weights be? Press <b>Next step</b>: compute one unit with random weights by hand and derive the variance of its output; send 500 inputs through ten layers and watch the signal shrink, explode or stay stable; see why ReLU halves the variance and how He initialisation fixes it; follow the gradients backwards and find Xavier's compromise; see why equal starting weights can never become different; and train a 10-layer network from five different starts.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). Every computation is repeated in NumPy with the same random numbers, and the gradients and training runs are checked against PyTorch (demo-builds/check_init.py). Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="stepper.js"></script>
+<script src="init.js"></script>
+<script>InitDemo();</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Boosting step by step: AdaBoost and gradient boosting — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+</head>
+<body>
+<h1>Boosting, one small tree at a time</h1>
+<p class="lead"><b>AdaBoost</b> adds one-split trees (stumps). After each stump, the points it got wrong gain weight, so the next stump concentrates on them; the final prediction is a weighted vote. <b>Gradient boosting</b> starts from the average and adds small regression trees, each fitted to what is still unexplained — the residuals — and scaled down by the learning rate.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). Interface idea (each new tree shown next to the residuals it fits) after Alex Rogozhnikov's "Gradient Boosting explained" (reference, no code taken). AdaBoost's stumps, errors and votes match scikit-learn's AdaBoostClassifier (SAMME); gradient boosting matches scikit-learn's GradientBoostingRegressor (squared error).</p>
+<script src="boost.js"></script>
+<script>BoostDemo();</script>
+</body>
+</html>

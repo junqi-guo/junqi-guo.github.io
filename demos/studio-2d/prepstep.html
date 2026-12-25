@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Data preparation and pipelines, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.sv-main { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.sv-plotbox { flex: 1 1 440px; min-width: 0; max-width: 560px; }
+.sv-plotbox svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; user-select: none; -webkit-user-select: none; }
+.sv-exp { flex: 1 1 340px; min-width: 0; max-width: 560px; }
+.sv-small { display: block; width: 100%; max-width: 420px; height: auto; margin-top: 8px; }
+.sv-lab { paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.sv-draw { display: block; width: 224px; height: 224px; background: #000; border-radius: 6px; touch-action: none; cursor: crosshair; }
+.sv-tpl { display: block; width: 100%; max-width: 420px; height: auto; margin-top: 8px; }
+.sv-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; }
+.sv-btns button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.sv-out { font-size: 13px; line-height: 1.6; margin-top: 6px; }
+.sv-verdict { font-size: 20px; font-weight: 700; margin: 6px 0 2px; }
+.sv-code { font-size: 12px; background: #f5f7fa; border: 1px solid #e4e7eb; border-radius: 6px; padding: 8px; overflow-x: auto; }
+.st-tbl tr.hl td { background: #ede9fe; }
+.s2d-row label { font-size: 13px; }
+.s2d-row button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.sv-wide { max-width: 560px; }
+.tr-r { color: #c0392b; font-weight: 700; } .tr-b { color: #1d4ed8; font-weight: 700; }
+button.tr-row { padding: 1px 6px; font-size: 12px; white-space: nowrap; }
+.sv-num { width: 110px; }
+.sv-hint { color: #7b8794; font-size: 12px; }
+.sv-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 4px 10px; font-size: 13px; margin: 8px 0; }
+</style>
+</head>
+<body>
+<h1>Data preparation and pipelines, step by step</h1>
+<p class="lead">Real tables have holes, words and traps. Press <b>Next step</b>: read a table of 205 cars, fill its gaps, turn words into numbers, find columns that cheat, and tie everything into one pipeline. Below, prepare the table yourself and price your own car, or decide what a bank may know before it calls.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). Data: <i>Automobile</i> by Jeffrey C. Schlimmer (1987), <a href="https://doi.org/10.24432/C5B01C">doi 10.24432/C5B01C</a>, and <i>Bank Marketing</i> by S. Moro, P. Rita and P. Cortez (2014), <a href="https://doi.org/10.24432/C5K306">doi 10.24432/C5K306</a> (4,119 rows, words replaced by codes), both UCI Machine Learning Repository, CC BY 4.0. The relative error of step 14 and the way of filling and encoding are after Zhang, Lipton, Li and Smola, <i>Dive into Deep Learning</i>, sections 2.2 and 5.7 (reference, no code taken). Results are checked against scikit-learn (demo-builds/check_prepstep.py). Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="stepper.js"></script>
+<script src="prep-data.js"></script>
+<script src="prepstep.js"></script>
+<script>PrepStepDemo();</script>
+</body>
+</html>

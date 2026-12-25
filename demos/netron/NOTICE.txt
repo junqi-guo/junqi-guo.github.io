@@ -1,0 +1,6 @@
+This folder is a self-hosted build of Netron.
+Source: https://github.com/lutzroeder/netron (commit 6fb3caa)
+Licence: MIT (full text in the LICENSE file in this folder).
+Changes: Files selected as in Netron's own web build (html, css, js, json, ico, png; app.js, node.js and desktop.mjs left out). browser.js: the consent() call is removed, so the page never asks ipinfo.io for the visitor's country and shows no cookie notice; telemetry stays off because the version meta is 0.0.0. index.html: noindex tag added. New (Hands-on AI & STEM Teaching Studio, MIT): models.html and onnx/*.onnx (served from the model site), the CNN arena's ten networks trained by the studio on Fashion-MNIST (demo-builds/export_cnnarena_onnx.py; Fashion-MNIST by Zalando Research, MIT).
+
+Hosting: the files of "The CNN arena's ten networks, trained, as ONNX files for Netron" are served from the Studio's model site at /lab01-assets-1/netron/onnx/ (repository junqi-guo/lab01-assets-1), unchanged and under the licences above.

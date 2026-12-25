@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Batch normalisation and layer normalisation, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.bn-main { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.bn-plotbox { flex: 1 1 420px; min-width: 0; max-width: 520px; }
+.bn-plotbox svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; }
+.bn-plotbox svg.bn-bot { margin-top: 8px; }
+.bn-exp { flex: 1 1 340px; min-width: 0; max-width: 560px; }
+.bn-lab { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.bn-btns { margin-top: 8px; font-size: 13px; color: #52606d; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.bn-btns button { padding: 2px 8px; font-size: 12.5px; }
+.bn-btns button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.bn-code { font-size: 12px; background: #f5f7fa; border: 1px solid #e4e7eb; border-radius: 6px; padding: 8px; overflow-x: auto; }
+.bn-busy { margin-left: 8px; color: #7b8794; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>BatchNorm and LayerNorm, step by step</h1>
+<p class="lead">What does a normalisation layer compute, and why does it help? Press <b>Next step</b>: normalise one feature of a batch by hand; normalise a batch per column (BatchNorm) and per row (LayerNorm); see why the scale of the weights stops mattering; work out the backward pass through the mean and the variance; follow the running statistics used in evaluation mode; and train an 8-layer ReLU network without normalisation, with BatchNorm and with LayerNorm in your browser.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). The hand examples are repeated in NumPy, and the layers, gradients and training runs are checked against PyTorch (demo-builds/check_bn.py). Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="stepper.js"></script>
+<script src="bn.js"></script>
+<script>BnDemo();</script>
+</body>
+</html>

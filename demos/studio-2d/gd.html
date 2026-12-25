@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gradient descent and feature scaling, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.gd-main { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.gd-plotbox { flex: 1 1 520px; min-width: 0; max-width: 640px; }
+.gd-plotbox svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+.gd-exp { flex: 1 1 340px; min-width: 0; max-width: 560px; } @media (min-width: 1000px) { .gd-exp { max-width: none; } }
+.gd-small { display: block; width: 100%; max-width: 520px; height: auto; margin-bottom: 8px; }
+.gd-lab { paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.s2d-row label { font-size: 13px; }
+#gd-mode { max-width: 100%; }
+</style>
+</head>
+<body>
+<h1>Gradient descent and feature scaling, step by step</h1>
+<p class="lead">The five students of the linear-regression demo again. This time we find the best line the way most models are trained: start with a guess and walk downhill on the loss, a little at a time. Press <b>Next step</b> to see each move with the numbers filled in: first with one parameter, then with two in a long, narrow valley. Then we <b>scale the input</b>, which turns the valley into a round bowl, and finally look at a loss that is not a bowl at all.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). The gradient-descent paths, gradients, Hessian eigenvalues, scalers and step counts match NumPy and scikit-learn (demo-builds/check_gd.py). Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="stepper.js"></script>
+<script src="gd.js"></script>
+<script>GdDemo();</script>
+</body>
+</html>

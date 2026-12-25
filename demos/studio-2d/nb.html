@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Naive Bayes spam filter — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<style>
+.nb-wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.nb-in{flex:1 1 300px;min-width:0;max-width:480px}.nb-out{flex:1 1 320px;min-width:0;max-width:560px}
+#msg{width:100%;min-height:110px;font:15px/1.45 system-ui,sans-serif;padding:8px;border:1px solid #9aa5b1;border-radius:4px;resize:vertical}
+#examples{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.nb-verdict{font-size:22px;font-weight:700;margin-bottom:2px}.nb-verdict.spam{color:#c0392b}.nb-verdict.ham{color:#1f6fb2}
+.nb-pbar{height:12px;background:#dbe2ea;border-radius:3px;margin:4px 0 12px}.nb-pbar span{display:block;height:100%;background:#c0392b;border-radius:3px}
+.nb-table{border-collapse:collapse;width:100%;font-size:13px}.nb-table th,.nb-table td{padding:3px 5px;border-bottom:1px solid #e4e7eb;text-align:left;vertical-align:middle}
+.nb-table th{font-weight:600;font-size:12px;color:#52606d}.nb-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nb-table td:nth-child(3){width:34%}.nb-table tr.prior td{color:#52606d}.nb-table tr.total td{font-weight:700;border-bottom:none}
+.nb-bar{position:relative;height:11px;background:#f5f7fa}.nb-bar span{position:absolute;top:0;height:100%}
+.nb-bar::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1px solid #9aa5b1}
+.pos{background:#d8574a}.neg{background:#3a7fc1}
+.nb-legend{font-size:12px;color:#52606d;margin-top:6px}.nb-legend span{display:inline-block;width:12px;height:10px;vertical-align:-1px}
+.nb-unknown{font-size:12px;color:#616e7c;margin-top:8px;word-break:break-word}
+.nb-teach{margin:10px 0;padding:8px;border:1px solid #e4e7eb;border-radius:4px}.nb-teachrow{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+</style>
+</head>
+<body>
+<h1>Naive Bayes spam filter</h1>
+<p class="lead">Type any text message. The filter adds up evidence word by word: it starts from how common spam is, then every word pushes the score towards <span style="color:#c0392b">spam</span> or towards <span style="color:#1f6fb2">normal</span> by the log of how much more often it appears in one kind of message than the other. The total is turned into a probability. It was trained on about 4,500 real text messages from 2012 and labels <span id="acc">…</span> unseen test messages correctly.</p>
+<div class="nb-wrap">
+  <div class="nb-in">
+    <label for="msg" class="s2d-label">Your message</label>
+    <textarea id="msg" spellcheck="false" placeholder="e.g. Are we still on for lunch tomorrow?"></textarea>
+    <div id="examples" aria-label="Example messages"></div>
+    <div class="nb-teach"><div class="s2d-label">Teach the filter (retrain it now)</div><div id="teach" class="nb-teachrow"></div><div id="teach-msg" class="s2d-hint" aria-live="polite">Training a Naive Bayes filter is just counting words. Label the message above and the filter adds its words to the spam or normal counts and recomputes every probability straight away.</div></div>
+    <div class="s2d-hint">Numbers with five or more digits (phone numbers, codes) all count as one word, "longnumber". Words of one letter are ignored.</div>
+  </div>
+  <div class="nb-out" id="result" aria-live="polite"></div>
+</div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). Model: multinomial Naive Bayes trained with scikit-learn on the SMS Spam Collection v.1 by Tiago A. Almeida and José María Gómez Hidalgo (UCI Machine Learning Repository, doi:10.24432/C5CC84, CC BY 4.0); only word statistics are stored here, no messages. The probabilities match scikit-learn's MultinomialNB.predict_proba, also after you teach it messages (it is then the model refitted on the collection plus your messages). The example messages were written for this page.</p>
+<script src="nb.js"></script>
+<script>
+NBDemo([
+  ["Prize", "Congratulations! You have been selected to win a £1000 cash prize. Text WIN to 80000 now to claim. T&Cs apply."],
+  ["Competition", "FREE entry to our weekly competition! Reply YES to win a new mobile phone. 150p per message."],
+  ["Lunch", "Hey, are we still meeting for lunch tomorrow? Let me know what time works for you."],
+  ["Running late", "Sorry I'll be late, the bus is stuck in traffic. See you at 7."],
+  ["Mixed", "Guess what, I won the office quiz! Free pizza for everyone tomorrow, call me later."]
+]);
+</script>
+</body>
+</html>

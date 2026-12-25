@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>L1 and L2 regularisation, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.rp-main { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.rp-plotbox { flex: 1 1 420px; min-width: 0; max-width: 520px; }
+.rp-plotbox svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; }
+.rp-plotbox svg.rp-side { margin-top: 8px; touch-action: auto; }
+.rp-plotbox.rp-sideonly #rp-plot, .rp-plotbox.rp-sideonly #rp-legend { display: none; }
+.rp-plotbox.rp-sideonly svg.rp-side { margin-top: 0; }
+.rp-exp { flex: 1 1 340px; min-width: 0; max-width: 560px; }
+.rp-lab { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.rp-btns { margin-top: 8px; font-size: 13px; color: #52606d; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.rp-btns button { padding: 2px 8px; font-size: 12.5px; }
+.rp-btns button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.rp-out { font-size: 13px; line-height: 1.6; margin-top: 6px; }
+.rp-row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 6px 0; font-size: 13px; }
+.rp-row input[type=range] { flex: 1 1 140px; max-width: 320px; min-width: 0; }
+.rp-pair { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; margin-top: 8px; }
+.rp-pair > div { flex: 1 1 290px; min-width: 0; max-width: 520px; }
+.rp-pair svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; user-select: none; -webkit-user-select: none; }
+#lab-plot { touch-action: none; cursor: crosshair; }
+</style>
+</head>
+<body>
+<h1>L1 and L2 regularisation, step by step</h1>
+<p class="lead">Put a price on large weights and watch what happens to the solution. Press <b>Next step</b> to follow the idea in twenty steps: ridge and lasso on six fields with two weights, training with weight decay and with proximal steps, the paths of ten real features, and the choice of the strength α. Below, train with your own settings.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). Ridge and lasso solutions and paths match NumPy and scikit-learn (demo-builds/check_regpath.py). The two thermometers and the problem with 200 features follow Dive into Deep Learning, “Weight Decay” (CC BY-SA 4.0). Diabetes data: Efron, Hastie, Johnstone &amp; Tibshirani (2004), as distributed with scikit-learn (BSD-3-Clause); only its standardised Gram matrix is embedded. Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="stepper.js"></script>
+<script src="regpath.js"></script>
+<script>RegPathDemo();</script>
+</body>
+</html>

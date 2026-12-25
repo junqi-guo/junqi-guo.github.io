@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Polynomial regression, overfitting and bias–variance, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.bv-main { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.bv-pics { flex: 1 1 440px; min-width: 0; max-width: 540px; }
+.bv-exp { flex: 1 1 340px; min-width: 0; max-width: 640px; }
+.bv-pics svg, .bv-pair svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fff; user-select: none; -webkit-user-select: none; margin-bottom: 8px; }
+.bv-key { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12.5px; color: #52606d; margin-bottom: 6px; }
+.bv-key i { display: inline-block; width: 16px; height: 3px; vertical-align: 4px; margin-right: 4px; }
+.bv-ctl { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 13px; color: #52606d; margin-bottom: 8px; }
+.bv-ctl:empty { display: none; }
+.bv-ctl button { padding: 3px 9px; font-size: 13px; }
+.bv-ctl button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.bv-t { border-collapse: collapse; font-size: 12.5px; margin: 6px 0; }
+.bv-t th, .bv-t td { padding: 2px 7px; text-align: right; border-bottom: 1px solid #eef0f2; }
+.bv-t th { color: #52606d; }
+.bv-t tr.on td { background: #fef3c7; font-weight: 700; }
+@media (max-width: 420px) { .bv-t { font-size: 11.5px; } .bv-t th, .bv-t td { padding: 2px 4px; } }
+.bv-lab { margin-top: 14px; }
+.bv-lab h2 { font-size: 16px; margin: 0 0 4px; }
+.bv-lab p { font-size: 13.5px; margin: 0 0 8px; }
+.bv-labrow { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-bottom: 6px; font-size: 13px; }
+.bv-labrow input[type=range] { flex: 1 1 140px; max-width: 320px; min-width: 0; }
+.bv-pair { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+.bv-pair svg { flex: 1 1 290px; min-width: 0; max-width: 540px; }
+#l-plot { touch-action: pan-y; cursor: ns-resize; }
+.bv-out { font-size: 13px; line-height: 1.6; }
+.bv-bar { display: flex; height: 14px; margin: 6px 0; max-width: 540px; background: #f5f7fa; }
+.bv-bar span { display: block; height: 100%; }
+</style>
+</head>
+<body>
+<h1>Polynomial regression, overfitting and bias–variance, step by step</h1>
+<p class="lead">Bend a straight-line model with extra features, watch the training error fall to zero, and find out why that is bad news. Press <b>Next step</b> to follow the idea in twenty steps: six points fitted by hand, twenty points with every degree, sixty repeated experiments that split the error into bias and variance, and what helps against each. Every curve is trained in your browser.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). Coefficients of the true curve from Dive into Deep Learning (CC BY-SA 4.0). Fits, errors, bias and variance match NumPy (demo-builds/check_biasvar.py). Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="stepper.js"></script>
+<script src="lsq.js"></script>
+<script src="biasvar.js"></script>
+<script>BiasVarDemo();</script>
+</body>
+</html>

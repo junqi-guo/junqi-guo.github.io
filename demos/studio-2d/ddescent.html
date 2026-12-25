@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Double descent with random features — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<style>.dd-wrap{gap:12px;align-items:flex-start}.dd-c{flex:1 1 280px;max-width:520px;height:auto}button:disabled{opacity:.45}</style>
+</head>
+<body>
+<h1>Double descent: train models of every size</h1>
+<p class="lead">Each model maps the input to <i>p</i> random ReLU features and <b>trains</b> only the output weights by least squares on <i>n</i> noisy training points. Drag <b>Features p</b> and the model is retrained at once. Left: the test error against model size (blue curve: three fresh models per size, median). Right: a slice through what your model learned. Watch what happens as <i>p</i> passes <i>n</i>.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). Same target, noise, features and minimum-norm least squares as the E4.12 notebook (it uses 2,000 test points, this page 500); each fit matches numpy.linalg.lstsq.</p>
+<script src="lsq.js"></script>
+<script src="ddescent.js"></script>
+<script>DDescentDemo();</script>
+</body>
+</html>

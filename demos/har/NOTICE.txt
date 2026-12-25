@@ -1,0 +1,7 @@
+Phone activity recognition page (Hands-on AI & STEM Teaching Studio, MIT): index.html, har.js, har-core.js and the network in model/
+(a 1D CNN trained by the studio with demo-builds/make_har_model.py: 25,126 parameters, test accuracy 93.9% on the
+9 test people of UCI HAR, 63 s on NVIDIA RTX 2000 Ada Generation Laptop GPU). Data: Human Activity Recognition Using Smartphones, J. Reyes-Ortiz, D. Anguita,
+A. Ghio, L. Oneto and X. Parra, UCI Machine Learning Repository (2013), doi:10.24432/C54S4K, Creative Commons Attribution 4.0.
+model/har-replay.bin: the recordings of two test people (int16), rebuilt from that dataset's overlapping windows. Model files are served from the model site.
+
+Hosting: the files of "Phone activity recognition: the studio's 1D CNN and two UCI HAR test people's recordings" are served from the Studio's model site at /lab01-assets-2/har/model/ (repository junqi-guo/lab01-assets-2), unchanged and under the licences above.

@@ -1,0 +1,8 @@
+Doodle recognition page (Hands-on AI & STEM Teaching Studio, MIT): index.html, doodle.js and the network in model/
+(trained by the studio with demo-builds/make_doodle_model.py: 459,716 parameters, test accuracy 84.2% on
+100 classes, 386 s on NVIDIA RTX 2000 Ada Generation Laptop GPU). The idea of a live doodle guesser comes from doodleNet by Yining Shi;
+no code was taken from it. model/browser-data/*.u8: 1,000 28 x 28 bitmaps per class (raw bytes) from the Quick, Draw! dataset
+(Google, https://github.com/googlecreativelab/quickdraw-dataset), Creative Commons Attribution 4.0; the network was trained on other
+drawings of the same dataset. lib/tf.min.js: TensorFlow.js 3.21.0 (Apache-2.0, Google), unchanged. Model files are served from the model site.
+
+Hosting: the files of "Doodle recognition: the studio's CNN (100 classes) and 1,000 Quick, Draw! bitmaps per class" are served from the Studio's model site at /lab01-assets-2/doodle/model/ (repository junqi-guo/lab01-assets-2), unchanged and under the licences above.

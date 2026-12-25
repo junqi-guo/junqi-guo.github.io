@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Character-level RNN: train it, let it write, look inside — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<style>
+h2{font-size:15px;margin:0 0 8px}select{max-width:100%;min-width:0}.cr-sec{border-top:1px solid #e4e7eb;padding-top:10px;margin-top:14px;max-width:980px}
+.cr-own{width:100%;max-width:640px;font:13px/1.4 ui-monospace,Consolas,monospace;margin:0 0 10px}
+.cr-in{flex:1 1 260px;min-width:0;max-width:640px;font:inherit;padding:5px 8px;border:1px solid #9aa5b1;border-radius:4px;min-height:34px}
+.cr-main{background:#1f2933;color:#fff;border-color:#1f2933}.cr-main:hover{background:#323f4b}
+.cr-live,.cr-gen{font:13px/1.5 ui-monospace,Consolas,monospace;background:#fbfbfb;border:1px solid #e4e7eb;border-radius:4px;padding:8px 10px;margin-top:8px;max-width:640px;white-space:pre-wrap;word-break:break-word;min-height:2.5em}
+.cr-heat{overflow-x:auto;max-width:100%;margin:6px 0}
+.cr-tbl{border-collapse:collapse;font:11px ui-monospace,Consolas,monospace}
+.cr-tbl th{font-weight:400;color:#52606d;padding:0 2px;min-width:12px;text-align:center}
+.cr-tbl td{width:12px;height:14px;padding:0}.cr-tbl tr{cursor:pointer}.cr-tbl tr.on th:first-child{background:#1f2933;color:#fff}
+.cr-tbl tr:focus{outline:2px solid #1f6fb2}
+.cr-line{font:15px/1.9 ui-monospace,Consolas,monospace;word-break:break-all;max-width:980px}.cr-line span{cursor:pointer;padding:1px 0}
+</style>
+</head>
+<body>
+<h1>A character-level RNN, trained in your browser</h1>
+<p class="lead">The network reads a text one character at a time and learns to predict the next character. Press <b>Start training</b> and watch the loss fall: after about a minute it spells common words, after several minutes it writes phrases in the style of the text. Then let it write from your own start, and look inside at what single hidden units have learned to track (spaces, word endings, vowels…). Everything runs on your device; nothing is sent anywhere.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). Interface idea after Andrej Karpathy's RecurrentJS character demo and the LSTMVis hidden-state views of Strobelt et al. (2018) (reference only, no code taken). The cells, backpropagation through time and Adam match PyTorch (see NOTICE.txt). Training: random windows of 32 characters, batches of 16, Adam (learning rate 0.005), gradient norm clipped at 1; the last 10% of the text is held out. Texts: <i>The Time Machine</i> by H. G. Wells (public domain; the copy used by Dive into Deep Learning, prepared the same way: letters only, lower case) and an excerpt of Jules Verne (public domain; the copy used by the TensorFlow.js text-generation example).</p>
+<script src="rnnlib.js"></script>
+<script src="charrnn.js"></script>
+<script>CharRNNDemo();</script>
+</body>
+</html>

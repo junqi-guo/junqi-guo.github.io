@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Same photo, three networks</title>
+<link rel="stylesheet" href="tsp-page.css">
+<style>
+.cmp-top-row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;margin:10px 0}
+#cmp-photo{width:224px;height:224px;object-fit:cover;border-radius:6px;background:#e5e7eb}
+.cmp-thumb{border:2px solid #d1d5db;border-radius:6px;padding:0;margin:0 6px 6px 0;background:none;cursor:pointer}
+.cmp-thumb img{width:72px;height:72px;object-fit:cover;display:block;border-radius:4px}
+.cmp-thumb:hover{border-color:#1d4ed8}
+#cmp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.cmp-card{border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;background:#fff}
+.cmp-head{font-size:1.05rem;margin-bottom:2px}
+.cmp-params,.cmp-state{font-size:.85rem;color:#4b5563}
+.cmp-top{margin:8px 0}
+.cmp-bar{display:grid;grid-template-columns:1fr 70px 46px;gap:6px;align-items:center;font-size:.85rem;margin:3px 0}
+.cmp-bar .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmp-bar .track{height:10px;background:#e5e7eb;border-radius:5px;overflow:hidden}
+.cmp-bar .fill{display:block;height:100%;background:#93c5fd}
+.cmp-bar.top .fill{background:#1d4ed8}.cmp-bar.top .lab{font-weight:600}
+.cmp-bar .v{text-align:right}
+.cmp-link{font-size:.85rem}
+.timeline{list-style:none;padding:0;margin:8px 0;border-left:3px solid #93c5fd}
+.timeline li{padding:4px 0 4px 14px;position:relative}
+.timeline li::before{content:"";position:absolute;left:-7px;top:10px;width:11px;height:11px;border-radius:50%;background:#1d4ed8}
+.timeline b{display:inline-block;min-width:3.2em}
+</style>
+</head>
+<body>
+<h1>Same photo, three networks</h1>
+<p class="lead">Three famous image networks, all trained on the same 1.28 million ImageNet photos (1,000 classes), look at the same
+photo. Do they agree? How sure is each one? Pick a photo or use your own; the page shows each network's five most likely classes,
+its size (number of parameters) and how long it takes on your device.</p>
+<div class="cmp-top-row">
+  <img id="cmp-photo" alt="the photo the networks see">
+  <div>
+    <div class="tsp-outhead">Choose a photo</div>
+    <div id="cmp-examples"></div>
+    <label class="tsp-upload">Use your own photo (or the camera on a phone)
+      <input type="file" id="cmp-file" accept="image/*"></label>
+    <p class="tsp-hint">Your photo stays on your device. Each network sees the centre square (224 × 224 pixels, or 299 × 299 for Inception v3).</p>
+  </div>
+</div>
+<div id="cmp-status">Loading…</div>
+<div id="cmp-grid"></div>
+<div class="tsp-why"><b>Things to notice.</b> A network can only answer with one of its 1,000 classes: for a photo of something that is
+not among them (try a flower or a face), it still picks the closest class it knows, sometimes very confidently. MobileNet has about
+4 million parameters, ResNet-50 about 25 million: compare their sizes, speeds and answers. None of these networks can be trained in a
+browser (ImageNet training takes many GPU-days; see the 3D pages for the figures from the papers), so the page uses the published
+weights. Train small versions yourself in the <a href="../studio-2d/cnnarena.html" target="_blank">CNN arena</a>.</div>
+<h2>Twenty years of CNN designs</h2>
+<ul class="timeline">
+  <li><b>1998</b> LeNet-5 (LeCun et al.): convolution and pooling layers, then dense layers; read handwritten digits.</li>
+  <li><b>2012</b> AlexNet (Krizhevsky, Sutskever and Hinton): a much bigger CNN with ReLU and dropout, trained on GPUs; won the ImageNet challenge of 2012.</li>
+  <li><b>2013</b> Network in Network (Lin, Chen and Yan): 1 × 1 convolutions and global average pooling instead of large dense layers.</li>
+  <li><b>2014</b> VGG (Simonyan and Zisserman): deep stacks of small 3 × 3 convolutions.</li>
+  <li><b>2014</b> GoogLeNet (Szegedy et al.): Inception blocks with parallel paths; Inception v3 (Szegedy et al., 2015) refines them.</li>
+  <li><b>2015</b> ResNet (He et al.): residual connections make networks of 50 to 150 layers trainable.</li>
+  <li><b>2016</b> DenseNet (Huang et al.): every layer in a block sees the outputs of all the layers before it.</li>
+  <li><b>2017</b> MobileNet (Howard et al.): depthwise-separable convolutions make networks small and fast enough for phones.</li>
+</ul>
+<p class="credit">Networks: ResNet-50, Inception v3 and MobileNet v1 with Keras Applications ImageNet weights (ResNet-50 weights MIT,
+ported from those released by Kaiming He; Inception v3 and MobileNet Apache-2.0), converted to TensorFlow.js by the TensorSpace team
+(Apache-2.0). Class names: TensorSpace's imagenet_result.js. Example photos: Chelsea the cat (Stéfan van der Walt, CC0), coffee (Rachel
+Michetti, CC0) and a Falcon 9 launch (SpaceX, public domain), from the scikit-image sample data, resized. Page and comparison code:
+Hands-on AI &amp; STEM Teaching Studio (MIT). Library: TensorFlow.js 1.0.0 (Apache-2.0).</p>
+<script src="lib/tf.min.js"></script>
+<script src="resnet50/imagenet_result.js"></script>
+<script src="compare.js"></script>
+</body>
+</html>

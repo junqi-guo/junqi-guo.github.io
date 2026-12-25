@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Stochastic and mini-batch gradient descent, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.sg-main { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.sg-plotbox { flex: 1 1 440px; min-width: 0; max-width: 460px; }
+.sg-plotbox svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; user-select: none; -webkit-user-select: none; }
+.sg-plotbox svg.sg-data { margin-top: 8px; }
+.sg-exp { flex: 1 1 340px; min-width: 0; max-width: 640px; }
+.sg-small { display: block; width: 100%; max-width: 380px; height: auto; margin-top: 8px; }
+.sg-btns { margin-top: 8px; font-size: 13px; color: #52606d; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.sg-btns button { padding: 2px 8px; font-size: 12.5px; }
+.sg-btns button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.s2d-row label { font-size: 13px; }
+.sg-scrub { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin-top: 8px; font-size: 13px; color: #334e68; }
+.sg-scrub input { flex: 1 1 140px; min-width: 0; }
+.sg-scrub #sg-now { flex: 1 0 100%; min-height: 1.4em; }
+.sg-pick, .sg-lim { font-size: 13px; color: #52606d; margin-top: 4px; }
+#sg-plot { cursor: crosshair; }
+</style>
+</head>
+<body>
+<h1>Stochastic and mini-batch gradient descent, step by step</h1>
+<p class="lead">Estimate the gradient from a few examples instead of all of them. Press <b>Next step</b> to follow the idea in twenty steps: a random batch is right on average, its noise shrinks like 1/B, noisy walks start fast and then hover above the minimum, and the learning rate has to fit the batch size. The walks are animated; replay them with the slider. Every number is computed from the twelve points shown.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). The enumerations, walks, noise floors and stability limits match NumPy (demo-builds/check_sgd.py). Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="stepper.js"></script>
+<script src="sgd.js"></script>
+<script>SgdDemo();</script>
+</body>
+</html>

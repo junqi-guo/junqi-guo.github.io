@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Padding and stride, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.pd-main { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.pd-plotbox { flex: 1 1 420px; min-width: 0; max-width: 560px; }
+.pd-plotbox svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; }
+.pd-plotbox svg.pd-bot { margin-top: 8px; }
+.pd-exp { flex: 1 1 340px; min-width: 0; max-width: 560px; }
+.pd-lab { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.pd-btns { margin-top: 8px; font-size: 13px; color: #52606d; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.pd-btns button { padding: 2px 9px; font-size: 12.5px; min-height: 30px; }
+.pd-btns button.on, .s2d-row button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.pd-code { font-size: 12px; background: #f5f7fa; border: 1px solid #e4e7eb; border-radius: 6px; padding: 8px; overflow-x: auto; }
+.pd-ctrls { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 6px 0; }
+.pd-ctl { display: flex; flex-direction: column; font-size: 13px; color: #323f4b; min-width: 140px; flex: 1 1 140px; }
+.pd-ctl input { width: 100%; }
+.pd-try { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; margin: 6px 0 10px; }
+.pd-try svg { display: block; width: 300px; max-width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; }
+.s2d-row button { padding: 3px 8px; font-size: 12.5px; }
+@media (max-width: 600px) { .pd-try svg { width: 100%; } }
+</style>
+</head>
+<body>
+<h1>Padding and stride, step by step</h1>
+<p class="lead">How big is the output of a convolution, and which pixels does it use? Press <b>Next step</b>: watch a 7 × 7 picture shrink without padding, add a border of zeros (or mirrored pixels) to keep its size, jump the window by two or three pixels, derive the output-size formula by counting window positions, find the rows a stride never reaches, follow a 224 × 224 picture through a real network, and see what a stride does to learning a kernel.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI &amp; STEM Teaching Studio (MIT licence). All pictures are made in the page. Every padded output, size and training run is repeated with NumPy and checked against <code>torch.nn.functional.conv2d</code> (padding, stride and padding modes) and a PyTorch training loop (demo-builds/check_padstep.py). Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="stepper.js"></script>
+<script src="padstep.js"></script>
+<script>PadStepDemo();</script>
+</body>
+</html>

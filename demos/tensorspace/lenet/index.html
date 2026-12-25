@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>LeNet in 3D: draw a digit and watch the layers light up</title>
+<link rel="stylesheet" href="../tsp-page.css">
+</head>
+<body>
+<h1>LeNet in 3D: draw a digit and watch the layers light up</h1>
+<p class="lead">A LeNet-style network (two convolution + pooling stages, then three dense layers) reads a 28 × 28 handwritten digit. Draw a digit: the 3D view shows every feature map and the ten output scores.</p>
+<div id="container" class="tsp-3d"></div>
+<p class="tsp-help">3D view: drag to rotate, scroll or pinch to zoom, right-drag or two fingers to move; click (tap) a layer to open or close it. The first load takes a while (the network's weights are 0.4 MB).</p>
+<div id="tsp-status">Loading the network…</div>
+<div id="panel"></div>
+<div class="tsp-why"><b>Trained by the studio.</b> This network has TensorSpace's LeNet layout (ReLU and max pooling, the modern variant; the original LeNet-5 used sigmoid-like activations and average pooling) and weights we trained on the 60,000 MNIST training digits in PyTorch (5 epochs, Adam; test accuracy 98.78%), with the code of the E5.7 notebook. Train LeNet yourself in your browser in the <a href="../../studio-2d/cnnarena.html#arch=lenet" target="_blank">CNN arena</a> (on clothes pictures) or watch it learn digits in 3D in <a href="../training-lenet/" target="_blank">Training LeNet in 3D</a>.</div>
+<p class="credit">3D network: TensorSpace (tensorspace-team, Apache-2.0; layer layout from its LeNet example, unchanged). Input panel, top-class list and page: written for the Hands-on AI &amp; STEM Teaching Studio (MIT). Weights: trained by the studio on MNIST (Yann LeCun and Corinna Cortes, CC BY-SA 3.0) with demo-builds/make_lenet3d_model.py; the random test digits are the first 200 MNIST test digits. Draw-pad pre-processing: the studio's MNIST pad (as in E5.7). Libraries: TensorFlow.js 1.0.0 (Apache-2.0), three.js r102, tween.js, TrackballControls (MIT). Nothing you draw or upload leaves your device.</p>
+<script src="../lib/three.min.js"></script>
+<script src="../lib/tween.min.js"></script>
+<script src="../lib/TrackballControls.js"></script>
+<script src="../lib/tf.min.js"></script>
+<script src="../lib/tensorspace.min.js"></script>
+
+<script>
+/* layer layout copied from TensorSpace's example (Apache-2.0); only "stats" switched off */
+let modelContainer = document.getElementById( "container" );
+
+            let model = new TSP.models.Sequential( modelContainer, {
+
+                animeTime: 200,
+                stats: false
+
+            } );
+
+            model.add( new TSP.layers.GreyscaleInput() );
+
+            model.add( new TSP.layers.Padding2d() );
+
+            model.add( new TSP.layers.Conv2d() );
+
+            model.add( new TSP.layers.Pooling2d() );
+
+            model.add( new TSP.layers.Conv2d() );
+
+            model.add( new TSP.layers.Pooling2d() );
+
+            model.add( new TSP.layers.Dense() );
+
+            model.add( new TSP.layers.Dense() );
+
+            model.add( new TSP.layers.Output1d( {
+
+                outputs: [ "0", "1", "2", "3", "4", "5", "6", "7", "8", "9" ]
+
+            } ) );
+model.load({ type: "tfjs", url: "/lab01-assets-1/tensorspace/lenet/model/mnist.json" });
+window.tspModel = model;
+window.TSP_PAGE = {"kind": "digit", "name": "LeNet", "classes": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"], "testImages": "/lab01-assets-1/tensorspace/lenet/model/mnist-test200.u8", "testLabels": "/lab01-assets-1/tensorspace/lenet/model/mnist-test200-labels.u8"};
+</script>
+<script src="../tsp-page.js"></script>
+</body>
+</html>

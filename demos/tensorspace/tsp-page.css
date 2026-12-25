@@ -1,0 +1,34 @@
+/* Studio TensorSpace pages. Self-written for the Hands-on AI & STEM Teaching Studio. Licence: MIT. */
+* { box-sizing: border-box; }
+body { margin: 0; padding: 12px; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #1f2933; background: #fff; }
+h1 { font-size: 17px; margin: 0 0 4px; }
+.lead { margin: 0 0 10px; color: #52606d; max-width: 980px; }
+.tsp-3d { width: 100%; height: min(62vh, 600px); min-height: 320px; background: #031d32; border-radius: 6px; overflow: hidden; position: relative; touch-action: none; }
+.tsp-help { font-size: 12px; color: #616e7c; margin: 4px 0 8px; }
+#tsp-status { background: #f5f7fa; border-radius: 4px; padding: 6px 10px; font-size: 13px; margin-bottom: 10px; max-width: 980px; }
+.tsp-row { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+.tsp-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.tsp-out { flex: 1 1 280px; max-width: 460px; }
+.tsp-outhead { font-weight: 600; }
+.tsp-ex { display: flex; gap: 8px; flex-wrap: wrap; }
+.tsp-thumb { padding: 0; border: 2px solid #cbd2d9; border-radius: 4px; background: none; cursor: pointer; width: 92px; height: 92px; overflow: hidden; }
+.tsp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tsp-thumb:hover { border-color: #3e7cb1; }
+.tsp-upload { display: inline-block; font-size: 13px; }
+.tsp-upload input { display: block; margin-top: 4px; max-width: 100%; }
+.tsp-hint { font-size: 12px; color: #616e7c; max-width: 300px; }
+.tsp-seen { width: 112px; height: 112px; border: 1px solid #9aa5b1; }
+.tsp-pix { image-rendering: pixelated; }
+.tsp-pad { width: min(280px, 100%); height: auto; aspect-ratio: 1 / 1; border: 1px solid #9aa5b1; border-radius: 4px; touch-action: none; cursor: crosshair; display: block; }
+.tsp-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+button { font: inherit; padding: 5px 9px; border: 1px solid #9aa5b1; border-radius: 4px; background: #f5f7fa; color: inherit; min-height: 34px; cursor: pointer; }
+button:hover { background: #e4e7eb; }
+.tsp-bar { display: flex; align-items: center; gap: 6px; font-size: 12px; margin: 2px 0; }
+.tsp-bar .lab { width: 150px; flex: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tsp-bar .tr { flex: 1; height: 14px; background: #eef1f4; border-radius: 3px; overflow: hidden; }
+.tsp-bar .tr span { display: block; height: 100%; background: #9aa5b1; }
+.tsp-bar.top .tr span { background: #3e7cb1; }
+.tsp-bar .v { width: 48px; text-align: right; font-variant-numeric: tabular-nums; }
+.tsp-why { background: #fff8e6; border: 1px solid #f0d58c; border-radius: 4px; padding: 8px 12px; font-size: 13px; margin-top: 14px; max-width: 980px; }
+.credit { font-size: 11px; color: #7b8794; margin-top: 14px; max-width: 980px; }
+@media (max-width: 600px) { body { padding: 8px; } .tsp-bar .lab { width: 110px; } }

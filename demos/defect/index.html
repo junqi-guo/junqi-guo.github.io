@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Find the defect after seeing only good parts</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:12px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2933;background:#fff}
+h1{font-size:17px;margin:0 0 4px}
+h2{font-size:15px;margin:18px 0 6px;border-top:1px solid #e4e7eb;padding-top:12px}
+h3{font-size:14px;margin:10px 0 4px}
+p{margin:4px 0;max-width:980px}
+.lead{color:#52606d}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:6px;min-width:0}
+button{font:inherit;padding:5px 10px;border:1px solid #9aa5b1;border-radius:4px;background:#f5f7fa;color:inherit;min-height:36px;cursor:pointer}
+button:hover{background:#e4e7eb}
+button:disabled{opacity:.5;cursor:default}
+button.primary{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+select{font:inherit;padding:4px;max-width:100%}
+canvas{display:block;max-width:100%;height:auto;border:1px solid #cbd2d9;border-radius:4px;background:#fff}
+.status{background:#f5f7fa;border-radius:4px;padding:6px 10px;font-size:13px;max-width:980px}
+.hint{font-size:12px;color:#616e7c;max-width:980px}
+.why{background:#fff8e6;border:1px solid #f0d58c;border-radius:4px;padding:8px 12px;font-size:13px;margin-top:10px;max-width:980px}
+.credit{font-size:11px;color:#7b8794;margin-top:16px;max-width:980px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px;max-width:980px}
+.gallery .t{position:relative;cursor:pointer;border:2px solid transparent;border-radius:4px;overflow:hidden;background:#f5f7fa}
+.gallery .t img,.gallery .t canvas{display:block;width:100%;height:auto;border:0;border-radius:0}
+.gallery .t.sel{border-color:#1d4ed8}
+.gallery .t .lab{position:absolute;left:0;right:0;bottom:0;font-size:10px;line-height:1.3;padding:1px 3px;background:rgba(255,255,255,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gallery .t .lab.flag{background:#dc2626;color:#fff}
+.gallery .t .x{position:absolute;top:2px;right:2px;width:20px;height:20px;min-height:0;padding:0;font-size:12px;line-height:18px;border-radius:10px;background:rgba(255,255,255,.9)}
+.verdict{font-size:26px;font-weight:700;min-height:1.3em}
+.verdict.ok{color:#15803d}.verdict.bad{color:#dc2626}
+.kv{font-size:13px;font-variant-numeric:tabular-nums}
+.kv b{display:inline-block;min-width:150px;font-weight:600}
+.step{border:1px solid #e4e7eb;border-radius:6px;padding:8px 12px;max-width:980px;margin:6px 0}
+.step.done{border-color:#86efac;background:#f0fdf4}
+video{display:none}
+label.inline{display:inline-flex;gap:6px;align-items:center}
+input[type=range]{width:min(260px,60vw)}
+</style>
+</head>
+<body>
+<h1>Find the defect after seeing only good parts</h1>
+<p class="lead">On a production line, defects are rare and every one is different, so there are never enough photos of them to train a
+classifier. PatchCore turns the problem round: it remembers what small pieces of good parts look like, and marks every piece of a new
+photo that resembles nothing in its memory. Watch it on the studio's sample parts, then teach it your own object with your phone camera.</p>
+<p class="status" id="model">Loading the network (MobileNet v1, 17 MB)…</p>
+
+<h2>1 · Worked example: the studio's sample parts</h2>
+<p>Drawn by the studio, not photographed: a woven fabric (a texture) and a metal washer that lies at a different angle in every photo
+(an object). The test photos include good parts and parts with defects the model has never seen.</p>
+<div class="btns">
+  <label class="inline">Part <select id="set"><option value="fabric">Woven fabric</option><option value="washer" selected>Metal washer</option></select></label>
+  <label class="inline">Good photos to learn from <select id="ngood"><option>5</option><option>10</option><option selected>20</option><option>30</option></select></label>
+  <label class="inline">Memory <select id="frac"><option value="0.1" selected>10% of the pieces (coreset)</option><option value="1">all pieces</option></select></label>
+  <button type="button" class="primary" id="learn" disabled>Learn what good looks like</button>
+</div>
+<p class="hint">Each photo gives 28 × 28 = 784 pieces (one per 8 × 8 pixels), each described by 768 numbers from the network.
+The coreset keeps a tenth of them, chosen so that every piece is close to a kept one. The last 10 good training photos are never learned:
+they set the threshold, three standard deviations above their average score (or their highest score, if that is higher).</p>
+<div class="status" id="lstatus">Choose a part and press "Learn".</div>
+<h3>Good photos it learns from</h3>
+<div class="gallery" id="goodgal"></div>
+<h3>Test photos <span class="hint" id="testsum"></span></h3>
+<div class="gallery" id="testgal"></div>
+<div class="row" style="margin-top:10px">
+  <div class="col">
+    <canvas id="view" width="448" height="448" aria-label="selected photo with its anomaly map"></canvas>
+    <div class="btns">
+      <label class="inline"><input type="checkbox" id="showmap" checked> anomaly map</label>
+      <label class="inline"><input type="checkbox" id="showgt"> true defect outline</label>
+    </div>
+    <p class="hint">Click on the photo to see the most similar piece in memory and how far away it is.</p>
+  </div>
+  <div class="col" style="flex:1;min-width:260px">
+    <div class="verdict" id="verdict"></div>
+    <div class="kv" id="vinfo"></div>
+    <div class="row" style="gap:10px;margin-top:6px">
+      <div class="col"><span class="hint">your click</span><canvas id="qpatch" width="96" height="96"></canvas></div>
+      <div class="col"><span class="hint">nearest piece in memory</span><canvas id="mpatch" width="96" height="96"></canvas></div>
+    </div>
+    <div class="kv" id="pinfo"></div>
+  </div>
+</div>
+<h3>All test photos: scores and the threshold</h3>
+<canvas id="hist" width="640" height="170" aria-label="scores of good and defective test photos"></canvas>
+<div class="btns" style="margin-top:4px">
+  <label for="thr">Threshold: <b id="thrv">–</b></label>
+  <input type="range" id="thr" min="0" max="1000" value="500">
+  <button type="button" id="thrreset">Back to the calibrated threshold</button>
+</div>
+<div class="kv" id="summary"></div>
+
+<h2>2 · Your own parts</h2>
+<div class="step" id="s1"><b>Step 1 · Good photos.</b> Choose one kind of object you have many of (bottle caps, nuts, biscuits, coins, pencils).
+Put each on the same plain background, under the same light, filling the square; take 24–40 photos of <i>different</i> good pieces (at least 12).
+Keep the phone at the same height. A quarter of them are kept aside to set the threshold.</div>
+<div class="btns">
+  <button type="button" id="camon">Start camera</button>
+  <button type="button" class="primary" id="snapgood" disabled>Add good photo</button>
+  <label class="inline"><span>or choose files</span> <input type="file" id="filegood" accept="image/*" multiple></label>
+  <button type="button" id="clearown">Remove all</button>
+</div>
+<div class="row" style="margin-top:6px">
+  <div class="col">
+    <canvas id="cam" width="336" height="336" aria-label="camera view (centre square)"></canvas>
+    <video id="video" playsinline muted></video>
+  </div>
+  <div class="col" style="flex:1;min-width:240px">
+    <div class="gallery" id="owngood"></div>
+    <div class="status" id="ostatus">No photos yet.</div>
+  </div>
+</div>
+<div class="step" id="s2"><b>Step 2 · Learn.</b>
+  <button type="button" class="primary" id="ownlearn" disabled>Learn what good looks like</button></div>
+<div class="step" id="s3"><b>Step 3 · Test.</b> Now damage a few pieces on purpose (a scratch, a missing corner, a spot of ink) or show
+a different object. With "Live check" on, the camera view gets its anomaly map several times a second; "Add test photo" keeps one.
+<div class="btns" style="margin-top:6px">
+  <label class="inline"><input type="checkbox" id="live" disabled> Live check</label>
+  <button type="button" id="snaptest" disabled>Add test photo</button>
+  <label class="inline"><span>or choose files</span> <input type="file" id="filetest" accept="image/*" multiple disabled></label>
+  <label for="othr">Threshold: <b id="othrv">–</b></label>
+  <input type="range" id="othr" min="0" max="1000" value="500" disabled>
+</div>
+<div class="verdict" id="overdict"></div>
+<div class="gallery" id="owntest"></div>
+</div>
+<div class="step" id="s4"><b>Step 4 · Keep your photos for the project.</b> Download them as a .zip (folders <code>good/</code> and <code>test/</code>)
+and upload it in the project notebook. Nothing leaves your phone unless you download it.
+<div class="btns" style="margin-top:6px"><button type="button" id="zipdl" disabled>Download my photos (.zip)</button></div></div>
+
+<div class="why"><b>Why does this work?</b> The network was trained on ImageNet photos, not on your object, but its middle layers describe
+small pieces of any picture: edges, textures, corners, colours. A scratch makes a piece unlike every piece of every good photo, so its
+distance to memory is large. Nothing about defects is ever learned, which is why a new kind of defect is found as easily as a known one.
+Its weakness is the other side of the same idea: anything new looks suspicious, such as a different background, light or angle,
+so the photos must be taken the same way every time.</div>
+
+<p class="credit">Method: PatchCore, K. Roth, L. Pemula, J. Zepeda, B. Schölkopf, T. Brox and P. Gehler, "Towards Total Recall in Industrial
+Anomaly Detection", CVPR 2022 (re-implemented by the studio; no code taken). Network: MobileNet v1 with Keras ImageNet weights, TensorSpace
+conversion (Apache-2.0). Sample parts drawn by the studio's script (MIT). TensorFlow.js 3.21.0 (Apache-2.0). Page: Hands-on AI &amp; STEM
+Teaching Studio, MIT licence.</p>
+
+<script src="lib/tf.min.js"></script>
+<script src="defect-core.js"></script>
+<script src="defect.js"></script>
+</body>
+</html>
