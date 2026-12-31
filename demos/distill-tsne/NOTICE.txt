@@ -1,0 +1,4 @@
+This folder is a self-hosted build of the opening playground of "How to Use t-SNE Effectively" by Martin Wattenberg, Fernanda Viégas and Ian Johnson (Distill, 2016, doi:10.23915/distill.00002).
+Source: https://github.com/distillpub/post--misread-tsne (commit f2492b4)
+Licence: CC BY 4.0 (LICENSE in the repository). Files keep their own headers: playground.js, demo-configs.js, visualize.js and figures.js are Copyright 2018 Google LLC, Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0); tsne.js is Copyright (c) 2015 Andrej Karpathy, MIT; d3 v4.2.2 is BSD-3-Clause; Material Icons font, Apache 2.0 (Google) (full text in the LICENSE file in this folder).
+Changes: Only the playground is kept, on its own page; the Distill page template (loaded from distill.pub) is not used; the icon font is self-hosted; CSS added so the layout stacks on narrow screens. Presets work as in the original (#perplexity=..&epsilon=..&demo=..&demoParams=..).

@@ -1,0 +1,4 @@
+This folder is a self-hosted build of MLU-Explain: Logistic Regression (Amazon Machine Learning University).
+Source: https://github.com/aws-samples/aws-mlu-explain
+Licence: Text and figures CC BY-SA 4.0; sample code MIT-0 (full text in the LICENSE file in this folder).
+Changes: Google Analytics removed; the proprietary Amazon Ember font (not licensed for redistribution) removed and replaced by system fonts; otherwise unmodified.

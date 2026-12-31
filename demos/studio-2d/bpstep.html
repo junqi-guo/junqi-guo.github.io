@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Backpropagation, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.sv-main { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.sv-plotbox { flex: 1 1 440px; min-width: 0; max-width: 560px; }
+.sv-plotbox svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; user-select: none; -webkit-user-select: none; }
+.sv-exp { flex: 1 1 340px; min-width: 0; max-width: 560px; }
+.sv-small { display: block; width: 100%; max-width: 420px; height: auto; margin-top: 8px; }
+.sv-lab { paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.sv-draw { display: block; width: 224px; height: 224px; background: #000; border-radius: 6px; touch-action: none; cursor: crosshair; }
+.sv-tpl { display: block; width: 100%; max-width: 420px; height: auto; margin-top: 8px; }
+.sv-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; }
+.sv-btns button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.sv-out { font-size: 13px; line-height: 1.6; margin-top: 6px; }
+.sv-verdict { font-size: 20px; font-weight: 700; margin: 6px 0 2px; }
+.sv-code { font-size: 12px; background: #f5f7fa; border: 1px solid #e4e7eb; border-radius: 6px; padding: 8px; overflow-x: auto; }
+.st-tbl tr.hl td { background: #ede9fe; }
+.s2d-row label { font-size: 13px; }
+.s2d-row button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.sv-wide { max-width: 560px; }
+.bp-hit { cursor: pointer; } .bp-hit:hover rect { stroke: #1d4ed8; }
+.bp-num { width: 5.2em; }
+.pt-pics { display: flex; gap: 10px; flex-wrap: wrap; } .pt-pics div { text-align: center; } .pt-pics img { display: block; width: 112px; height: 112px; image-rendering: pixelated; border: 1px solid #cbd2d9; } .pt-pics span { font-size: 12px; color: #52606d; }
+.pt-yes { color: #1d4ed8; } .pt-no { color: #b42318; }
+</style>
+</head>
+<body>
+<h1>Backpropagation, step by step</h1>
+<p class="lead">One small network, one training step, and every number on screen. Press <b>Next step</b> and follow the values forward and the error signals back. Below, <b>train your own small network</b> and test every gradient, or <b>watch the signals in a deep network</b> while it learns.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI Teaching Studio (MIT licence). The starting numbers are those of Matt Mazur’s “A Step by Step Backpropagation Example” (reference; no text or code taken). The ReLU example uses the numbers of Dive into Deep Learning (CC BY-SA 4.0). All other data are invented. Results are checked against NumPy and PyTorch. Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="stepper.js"></script>
+<script src="mlpcalc.js"></script>
+<script src="actcalc.js"></script>
+<script src="bpcalc.js"></script>
+<script src="bpstep.js"></script>
+<script>var BpStepApi = BpStepDemo();</script>
+</body>
+</html>

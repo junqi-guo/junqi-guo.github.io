@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Optimizers and learning-rate schedules, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.sv-main { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.sv-plotbox { flex: 1 1 440px; min-width: 0; max-width: 560px; }
+.sv-plotbox svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; user-select: none; -webkit-user-select: none; }
+.sv-exp { flex: 1 1 340px; min-width: 0; max-width: 560px; }
+.sv-small { display: block; width: 100%; max-width: 420px; height: auto; margin-top: 8px; }
+.sv-lab { paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.sv-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; }
+.sv-btns button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.sv-out { font-size: 13px; line-height: 1.6; margin-top: 6px; }
+.sv-verdict { font-size: 20px; font-weight: 700; margin: 6px 0 2px; }
+.sv-code { font-size: 12px; background: #f5f7fa; border: 1px solid #e4e7eb; border-radius: 6px; padding: 8px; overflow-x: auto; }
+.st-tbl tr.hl td { background: #ede9fe; }
+.s2d-row label { font-size: 13px; }
+.s2d-row button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.sv-wide { max-width: 560px; }
+.bp-hit { cursor: pointer; } .bp-hit:hover rect { stroke: #1d4ed8; }
+.bp-num { width: 5.2em; }
+select { max-width: min(100%, calc(100vw - 48px)); }
+.op-frame { display: none; margin-top: 12px; } .op-frame iframe { width: 100%; height: 460px; border: 1px solid #e4e7eb; border-radius: 6px; background: #fff; } @media (max-width: 640px) { .op-frame iframe { height: 620px; } }
+.op-off { display: none; } .op-tab { font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Optimizers and learning-rate schedules, step by step</h1>
+<p class="lead">How should a network take its steps? Press <b>Next step</b>: follow gradient descent, momentum, RMSProp and Adam through a narrow valley, then watch what a falling learning rate and the batch size do. Below, <b>race the optimizers</b> on four surfaces, or <b>train a network</b> with your own settings.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI Teaching Studio (MIT licence). The valley f = 0.1 x₁² + 2 x₂² is the test function of Dive into Deep Learning (CC BY-SA 4.0). Step 13 embeds the opening figure of “Why Momentum Really Works” by Gabriel Goh (Distill, 2017, CC BY 4.0), hosted on this site. The banana is a milder form of the test function by Rosenbrock (1960). The data are invented, except the measured points in the last step: they come from a small network trained by us on the scikit-learn digits. Results are checked against NumPy and PyTorch. Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="stepper.js"></script>
+<script src="mlpcalc.js"></script>
+<script src="optcalc.js"></script>
+<script src="optstep.js"></script>
+<script>var OptStepApi = OptStepDemo();</script>
+</body>
+</html>

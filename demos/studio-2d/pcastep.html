@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PCA, step by step — interactive</title>
+<link rel="stylesheet" href="studio2d.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+.sv-main { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.sv-plotbox { flex: 1 1 440px; min-width: 0; max-width: 560px; }
+.sv-plotbox svg { display: block; width: 100%; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; user-select: none; -webkit-user-select: none; }
+.sv-exp { flex: 1 1 340px; min-width: 0; max-width: 560px; }
+.sv-small { display: block; width: 100%; max-width: 420px; height: auto; margin-top: 8px; }
+.sv-lab { paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.sv-draw { display: block; width: 224px; height: 224px; background: #000; border-radius: 6px; touch-action: none; cursor: crosshair; }
+.sv-tpl { display: block; width: 100%; max-width: 420px; height: auto; margin-top: 8px; }
+.sv-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; }
+.sv-btns button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.sv-out { font-size: 13px; line-height: 1.6; margin-top: 6px; }
+.sv-verdict { font-size: 20px; font-weight: 700; margin: 6px 0 2px; }
+.sv-code { font-size: 12px; background: #f5f7fa; border: 1px solid #e4e7eb; border-radius: 6px; padding: 8px; overflow-x: auto; }
+.st-tbl tr.hl td { background: #ede9fe; }
+#sv-paint { display: block; width: 100%; max-width: 560px; height: auto; border: 1px solid #e4e7eb; border-radius: 6px; background: #fcfcfd; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.s2d-row label { font-size: 13px; }
+.s2d-row button.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.sv-wide { max-width: 560px; }
+.pc-three { display: flex; gap: 10px; flex-wrap: wrap; } .pc-three div { text-align: center; } .pc-three img { display: block; width: 104px; height: 104px; image-rendering: pixelated; border: 1px solid #cbd2d9; } .pc-three span { font-size: 12px; color: #52606d; }
+.pc-mix { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4px 18px; margin: 10px 0; } .pc-mix div { display: flex; align-items: center; gap: 8px; font-size: 13px; } .pc-mix img { width: 40px; height: 40px; image-rendering: pixelated; border: 1px solid #cbd2d9; } .pc-mix input { flex: 1 1 80px; min-width: 60px; } .pc-mix label { width: 92px; } .pc-mix b { width: 34px; text-align: right; }
+</style>
+</head>
+<body>
+<h1>PCA, step by step</h1>
+<p class="lead">Five students wrote two quizzes. Which <b>one</b> number tells the most about each of them? Press <b>Next step</b>. Find the best line for five points, turn a cloud in space, build a photo from layers and take handwritten digits apart. Below, paint your own cloud, or write a digit and change it with sliders.</p>
+<div id="app"></div>
+<p class="credit">Interactive written for the Hands-on AI Teaching Studio (MIT licence). Digits: MNIST by Yann LeCun, Corinna Cortes and Christopher J.C. Burges (CC BY-SA 3.0), 5,000 images reduced to 14 × 14 pixels. Photo: the cat Chelsea by Stéfan van der Walt (CC0). All other points are invented. Results are checked against NumPy and scikit-learn. Formulas typeset with KaTeX (MIT licence).</p>
+<script src="lib/katex/katex.min.js"></script>
+<script src="stepper.js"></script>
+<script src="softmax-digits.js"></script>
+<script src="pc-photo.js"></script>
+<script src="kmlib.js"></script>
+<script src="pclib.js"></script>
+<script src="pcastep.js"></script>
+<script>var PcaStepApi = PcaStepDemo();</script>
+</body>
+</html>

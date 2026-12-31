@@ -1,0 +1,4 @@
+This folder is a self-hosted build of "Understanding UMAP" by Andy Coenen and Adam Pearce (Google PAIR, 2019).
+Source: https://github.com/PAIR-code/understanding-umap (commit 1ff6f3a)
+Licence: Apache License 2.0 (LICENSE). Bundled libraries keep their own licences: d3 5.12.0, BSD-3-Clause (LICENSE-d3); three.js 0.106.2, MIT (LICENSE-three); umap-js and scatter-gl (Google PAIR), Apache 2.0 (full text in the LICENSE file in this folder).
+Changes: Built from source with the repository's own toolchain (npm run build). d3 and three.js are self-hosted instead of being loaded from public CDNs; root-relative paths changed to relative ones; a noindex tag and one CSS line (no sideways scrolling on narrow screens) added. The article text and figures are unmodified.

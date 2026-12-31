@@ -1,0 +1,210 @@
+Interactive demos written for the Hands-on AI Teaching Studio (MIT licence, see LICENSE):
+  knn.html, svm.html, tree.html, roc.html, cluster.html, pca.html, nb.html,
+  linreg.html, boost.html, hclust.html, autodiff.html, backprop.html, netlab.html, convgrad.html,
+  biasvar.html, ddescent.html, bptt.html, charrnn.html, birnn.html, autoenc.html, cnnarena.html, linfit.html, gd.html, logfit.html, softmax.html, perceptron.html, percstep.html, mlpfwd.html, mlpstep.html, actstep.html, bpstep.html, adstep.html, sgd.html, regpath.html, dropout.html, optim.html, optstep.html, init.html, bn.html, resid.html, svmstep.html, kernelstep.html, treestep.html, foreststep.html, pcastep.html, nestep.html, adastep.html, gbstep.html, nbstep.html, evalstep.html, prepstep.html, kmstep.html, gmstep.html, dcstep.html, convstep.html, padstep.html, chstep.html, poolstep.html,
+  frame.js, models.js, roc.js, cluster.js, pca.js, nb.js, nb-scores.js, linreg.js, boost.js, hclust.js,
+  autodiff.js, backprop.js, netlab.js, convgrad.js, lsq.js, biasvar.js, ddescent.js, rnnlib.js, bptt.js, charrnn.js, birnn.js, mlplib.js, autoenc.js,
+  cnnarena.js, cnnarena-models.js, linfit.js, gd.js, logfit.js, softmax.js, knn.js, perceptron.js, percstep.js, perclib.js, mlpfwd.js, mlpstep.js, mlpcalc.js, actstep.js, actcalc.js, bpstep.js, bpcalc.js, adstep.js, adcalc.js, sgd.js, regpath.js, dropout.js, optim.js, optstep.js, optcalc.js, init.js, bn.js, resid.js, svmstep.js, kernelstep.js, treestep.js, foreststep.js, pcastep.js, nestep.js, nelib.js, ne-maps.js, adastep.js, gbstep.js, nbstep.js, evalstep.js, prepstep.js, prep-data.js, kmstep.js, kmlib.js, km-data.js, gmstep.js, dclib.js, dcstep.js, pclib.js, gmlib.js, gm-data.js, convstep.js, padstep.js, chstep.js, poolstep.js, stepper.js (shared step-by-step engine), studio2d.css, stepper.css.
+
+lib/tf.min.js is TensorFlow.js 3.21.0 (https://github.com/tensorflow/tfjs, npm package @tensorflow/tfjs, dist/tf.min.js),
+copied unmodified; Apache License 2.0, Copyright Google LLC; see lib/LICENSE-tfjs-Apache-2.0.txt.
+lib/katex/ is KaTeX 0.19.1 (https://github.com/KaTeX/KaTeX, npm package katex: dist/katex.min.js, katex.min.css and the woff2 fonts),
+copied unmodified; MIT licence, Copyright (c) 2013-2020 Khan Academy and other contributors; see lib/katex/LICENSE. Used by backprop.html and the step-by-step demos (stepper.js).
+backprop.html: the starting numbers are those of Matt Mazur's worked example "A Step by Step Backpropagation Example" (2015),
+recomputed (reference only, no text or code taken); values, gradients and updates checked against PyTorch by demo-builds/check_backprop.py.
+cnnarena-models.js: ten small CNNs (LeNet, AlexNet, VGG, NiN, GoogLeNet, ResNet, DenseNet, MobileNet, EfficientNet, ConvNeXt) built with
+TensorFlow.js layers; they match the PyTorch models of demo-builds/cnnarena_torch.py and the E6.x notebooks: same parameter
+counts, and with the same weights the same outputs, loss and gradients (checked by demo-builds/check_cnnarena.mjs).
+fashion/: 12,000 training and 2,000 test pictures of Fashion-MNIST (Han Xiao, Kashif Rasul, Roland Vollgraf, Zalando Research,
+https://github.com/zalandoresearch/fashion-mnist, MIT licence, Copyright (c) 2017 Zalando SE), the first 12,000 / 2,000 of the
+official training / test files, stored as raw bytes; no other change.
+
+adastep.html: the ten-point example is that of Li Hang, Statistical Learning Methods (2012), Example 8.1 (data only,
+recomputed; no text or code taken). Steps 21 to 24 and the digit lab use the MNIST digits of softmax-digits.png/.js (see below); the
+rectangle rules follow the idea of Viola and Jones (2001), no code taken. demo-builds/check_adastep.py checks stumps, votes, bounds,
+margins and detectors against NumPy and scikit-learn's AdaBoostClassifier (SAMME).
+gbstep.html: self-written. The interface idea (each new tree shown next to the residuals it fits) comes from Alex Rogozhnikov's
+"Gradient Boosting explained" (see below); no code, text or graphics taken. Steps 24 to 26 and the digit lab use the MNIST digits of
+softmax-digits.png/.js (see below). demo-builds/check_gbstep.py checks predictions, leaf values, gains and digit scores against
+scikit-learn, NumPy, XGBoost and LightGBM.
+
+nbstep.html uses nb-model.json (the word counts of nb.html) and nb-scores.js (scores of 1,115 test messages and ten word weights, without
+any message text), both from the SMS Spam Collection v.1 (Tiago A. Almeida, José María Gómez Hidalgo; CC BY 4.0), and the MNIST digits of
+softmax-digits.png/.js (see below). The six short training messages are self-written. The counts of the two-word filter (step 6) are from
+Dive into Deep Learning (CC BY-SA 4.0). demo-builds/check_nbstep.py checks every number against scikit-learn (MultinomialNB, BernoulliNB,
+GaussianNB, LinearDiscriminantAnalysis, LogisticRegression).
+
+svmstep.html uses the MNIST digits of softmax-digits.png/.js (see below). The eight points of step 12 are from Dive into Deep Learning
+(CC BY-SA 4.0); all other points are self-written or generated in the page. demo-builds/check_svmstep.py checks the solutions against
+scikit-learn's SVC and LinearSVC.
+
+kernelstep.html uses the MNIST digits of softmax-digits.png/.js (see below). The curve of step 15 is from Dive into Deep Learning
+(CC BY-SA 4.0); all other points are self-written or generated in the page. The idea of tapping points into the plane follows svmjs by
+Andrej Karpathy (MIT); no code is taken from it. demo-builds/check_kernelstep.py checks the solutions against scikit-learn's SVC.
+treestep.html uses the MNIST digits of softmax-digits.png/.js (see below). The four letters of step 4 and the curve of step 14 are
+from Dive into Deep Learning (CC BY-SA 4.0). demo-builds/check_treestep.py checks the trees, the pruning path, the cross-validation
+and the regression tree against NumPy and scikit-learn.
+
+foreststep.html uses the MNIST digits of softmax-digits.png/.js (see below). The curve of steps 10 and 11 is from Dive into Deep
+Learning (CC BY-SA 4.0); the interface idea of the first lab is from Andrej Karpathy's forestjs demo (no code taken).
+demo-builds/check_foreststep.py checks votes, splits, out-of-bag results, importances and accuracies against NumPy and scikit-learn.
+
+convstep.html generates all its pictures in the page (a 5x5 example, a 7x7 picture from a fixed random generator,
+32x32 drawing pictures); demo-builds/check_convstep.py checks every output, gradient and training step against NumPy,
+torch.nn.functional.conv2d and PyTorch autograd.
+
+padstep.html generates all its pictures in the page (a 7x7 example picture, the 7x7 picture of convstep.html from a fixed
+random generator); demo-builds/check_padstep.py checks every padded output, size, coverage count, gradient and training run
+against NumPy, torch.nn.functional.conv2d (padding, stride, padding modes) and a PyTorch SGD loop.
+
+chstep.html generates all its pictures in the page (a 4x4 colour example, a 16x16 colour picture from a fixed random
+generator, 32x32 drawing pictures); demo-builds/check_chstep.py checks every output, parameter count, gradient and training
+run against NumPy, torch.nn.functional.conv2d, nn.Conv2d and a PyTorch SGD loop.
+
+poolstep.html generates all its pictures in the page (a 6x6 feature map, 8x8 and 12x12 stripe pictures from a fixed
+random generator, 16x16 drawing pictures); demo-builds/check_poolstep.py checks every pooled value, gradient, feature map and
+training run against NumPy, torch.nn.functional.max_pool2d / avg_pool2d, autograd and a PyTorch training loop.
+
+evalstep.html: self-written. Steps 1 to 26 and 31 generate their data in the page (ten scored examples, points from a fixed random
+generator); steps 27 to 30 and the digit lab use the MNIST digits of softmax-digits.png/.js (see below).
+demo-builds/check_evalstep.py and check_evalstep_more.py check the numbers against scikit-learn, SciPy and NumPy.
+prepstep.html: self-written. prep-data.js holds two tables from the UCI Machine Learning Repository, both CC BY 4.0: Automobile
+(J. C. Schlimmer, 1987, doi 10.24432/C5B01C; the original file, unchanged) and Bank Marketing (S. Moro, P. Rita and P. Cortez, 2014,
+doi 10.24432/C5K306; bank-additional.csv with 4,119 rows, words replaced by their number in a list).
+demo-builds/check_prepstep.py checks the numbers against pandas and scikit-learn.
+kmstep.html: self-written. The soft groups of steps 26 and 27 adapt an example of Dive into Deep Learning (section on latent variables
+and EM, CC BY-SA 4.0). km-data.js holds the Wine table (S. Aeberhard and M. Forina, UCI Machine Learning Repository, doi 10.24432/C5PC7J,
+CC BY 4.0; the copy of scikit-learn, 178 rows, 13 columns); steps 28 to 31 and the digit lab use the MNIST digits of
+softmax-digits.png/.js (see below). All other points are invented or generated in the page.
+demo-builds/check_kmstep.py checks the numbers against scikit-learn and NumPy.
+
+gmstep.html: self-written. Three steps of the part "Why it works" and the step with the sigmoid adapt a numerical example of Dive into
+Deep Learning (section "Latent Variables, EM, and the ELBO", CC BY-SA 4.0): two bell curves at -1 and 1 and the point 0.5. No code or
+graphics taken. gm-data.js holds the iris measurements (R. A. Fisher, UCI Machine Learning Repository, doi 10.24432/C56C76, CC BY 4.0).
+Digits: MNIST by Yann LeCun, Corinna Cortes and Christopher J.C. Burges (CC BY-SA 3.0), softmax-digits.png, used in black and white.
+demo-builds/check_gmstep.py checks the numbers against scikit-learn, SciPy and NumPy.
+
+dcstep.html: self-written, with dclib.js (DBSCAN, linkages, shortest road network, HDBSCAN). It takes over everything of the older
+demos cluster.html (DBSCAN part) and hclust.html. Data: wine from km-data.js (see kmstep.html); digits: MNIST (CC BY-SA 3.0),
+softmax-digits.png; all other points are invented or generated in the page.
+demo-builds/check_dcstep.py checks the numbers against scikit-learn, SciPy and NumPy.
+
+pcastep.html: self-written, with pclib.js (covariance, eigenvectors, SVD). It takes over everything of the older demo pca.html.
+pc-photo.js holds the photo of the cat Chelsea by Stéfan van der Walt (CC0, from scikit-image), in grey and reduced to 96 x 144 pixels.
+Digits: MNIST by Yann LeCun, Corinna Cortes and Christopher J.C. Burges (CC BY-SA 3.0), softmax-digits.png; components, scores and
+rebuilt pictures are computed in the page. All other points are invented or generated in the page.
+demo-builds/check_pcastep.py checks the numbers against scikit-learn and NumPy.
+
+percstep.html: self-written, with perclib.js (the perceptron rule, the widest margin, digits as pictures). It takes over everything of the older demo perceptron.html.
+The rule follows Rosenblatt (1958), the bound Novikoff (1962); no code was taken from other projects.
+Digits: MNIST by Yann LeCun, Corinna Cortes and Christopher J.C. Burges (CC BY-SA 3.0), softmax-digits.png (5,000 pictures reduced to 14 x 14 pixels).
+Iris: R. A. Fisher, UCI Machine Learning Repository (CC BY 4.0). All other points are invented or generated in the page.
+demo-builds/check_percstep.py checks the numbers against NumPy, SciPy and scikit-learn.
+
+mlpstep.html: self-written, with mlpcalc.js (networks of any depth, their training, sums of hinges). The lamp network, the clouds and the painting come from the older demo mlpfwd.html.
+The weights of the lamp network are from I. Goodfellow, Y. Bengio and A. Courville, Deep Learning (2016), section 6.1. No code was taken from other projects.
+Digits: MNIST by Yann LeCun and Corinna Cortes (CC BY-SA 3.0), softmax-digits.png (5,000 pictures reduced to 14 x 14 pixels). All other points are invented or generated in the page.
+demo-builds/check_mlpstep.py checks the numbers against NumPy and PyTorch.
+actstep.html: self-written, with actcalc.js (ten activation functions, networks with any activation, also with a curve drawn by hand) and mlpcalc.js (random numbers, data sets).
+demo-builds/check_actstep.py checks the numbers against NumPy and PyTorch.
+bpstep.html: self-written, with bpcalc.js (one small network by hand, its training and typical mistakes), mlpcalc.js and actcalc.js. The starting numbers are those of
+Matt Mazur's worked example "A Step by Step Backpropagation Example" (2015; reference only, no text or code taken). The numbers of the ReLU example come from Dive into Deep
+Learning (CC BY-SA 4.0). Drawing a neuron as two halves (net, out) follows an idea of Google's Machine Learning Crash Course (no code taken).
+Its gradients and training runs match NumPy and PyTorch.
+adstep.html: self-written, with adcalc.js (an engine for single numbers, a small network made of its values), autodiff.js (formulas typed by hand) and mlpcalc.js (data sets).
+The design idea of the engine comes from Andrej Karpathy's micrograd (MIT; reference only, no code taken). The program that doubles its input follows an example of
+Dive into Deep Learning (CC BY-SA 4.0). The repeated formula l = 4 l (1 - l) is an example from Baydin et al. (2018; reference only). The gradients of the examples were compared with NumPy and PyTorch.
+optstep.html: self-written, with optcalc.js (surfaces, optimizers, schedules, noise and batch size) and mlpcalc.js (the network). The surfaces and optimizers come from the older demo optim.html, the schedules
+from netlab.html. The valley is the test function of Dive into Deep Learning (CC BY-SA 4.0). Step 13 shows the opening figure of "Why Momentum Really Works" by Gabriel Goh (Distill, 2017, CC BY 4.0; folder
+distill-momentum). The banana is a milder form of the test function by Rosenbrock (1960). The points of step 33 were measured by us with a small network on the scikit-learn digits. Walks, schedules and
+training steps match NumPy and PyTorch.
+
+nestep.html: self-written, with nelib.js (chances, perplexity, t-SNE, the graph of UMAP and its layout) and ne-maps.js (600 digits and maps).
+The method follows the published formulas of van der Maaten and Hinton (2008) and McInnes, Healy and Melville (2018); no code was taken from tsne.js, umap-js,
+scikit-learn or umap-learn. The ideas for the toy data (sizes, gaps, noise, rings, thin line) follow "How to Use t-SNE Effectively" by Wattenberg, Viegas and
+Johnson, Distill 2016 (CC BY 2.0); the data are our own. ne-maps.js was computed with scikit-learn and umap-learn (both BSD-3-Clause).
+Digits: MNIST by Y. LeCun and C. Cortes, reduced to 14 x 14 pixels, CC BY-SA 3.0. Iris: R. A. Fisher, UCI, CC BY 4.0. All other points are invented.
+demo-builds/check_nestep.py checks the tables against scikit-learn and umap-learn.
+
+nb-model.json holds word statistics of a Naive Bayes spam filter trained by the Studio
+(demo-builds/make_nb_model.py) on the SMS Spam Collection v.1 by Tiago A. Almeida and
+José María Gómez Hidalgo (UCI Machine Learning Repository, doi:10.24432/C5CC84),
+licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: only derived
+per-word statistics are stored (no messages); runs of 5 or more digits were replaced by
+the token "longnumber".
+The interface of svm.html and tree.html is adapted from Andrej Karpathy's svmjs and forestjs demos
+(https://github.com/karpathy/svmjs, https://github.com/karpathy/forestjs, MIT licence).
+
+svm.js is copied unmodified from https://github.com/karpathy/svmjs (commit b75b71289dd81fc909a5b3fb8b1caf20fbe45121),
+MIT licence, Copyright (c) Andrej Karpathy; see LICENSE-svmjs.
+
+The models were checked against scikit-learn: KNN and single decision trees give identical
+predictions; the SVM's decision values agree closely with sklearn.svm.SVC.
+K-Means (same starting centres), DBSCAN, PCA and the Naive Bayes probabilities match
+scikit-learn's KMeans, DBSCAN, PCA and MultinomialNB.
+linreg.js: the normal-equation solution matches NumPy's least squares and scikit-learn's
+LinearRegression, and every gradient-descent step matches the same update computed in NumPy.
+boost.js: AdaBoost's stumps, errors and votes match scikit-learn's AdaBoostClassifier (SAMME)
+(one tested case had two exactly tied splits, where the programs picked different ones);
+gradient boosting matches GradientBoostingRegressor (squared error).
+hclust.js: merges, merge heights, cuts and leaf order match scipy.cluster.hierarchy
+(single, complete, average and Ward linkage).
+The interface idea of boost.html's gradient-boosting mode (each new tree shown next to the
+residuals it fits) comes from Alex Rogozhnikov's "Gradient Boosting explained"
+(https://arogozhnikov.github.io/2016/06/24/gradient_boosting_explained.html); no code, text
+or graphics were taken.
+autodiff.js: node values and gradients match PyTorch's autograd for 200 random formulas; its
+training mode (gradient descent on chosen variables) matches torch.optim.SGD step for step.
+nb.js: "Teach the filter" adds labelled messages to the word counts; the resulting probabilities
+match MultinomialNB refitted with scikit-learn on the training messages plus the added ones.
+lsq.js: minimum-norm least squares (Jacobi SVD) matches numpy.linalg.lstsq.
+biasvar.js and ddescent.js use the same data, features and least squares as the polynomial-regression
+and double-descent notebooks; every fit matches numpy.linalg.lstsq.
+netlab.js: with the same starting weights, batches and noise, every step's loss and learning
+rate and the final weights match the same network trained in PyTorch (torch.optim.SGD with
+momentum; MultiStepLR, CosineAnnealingLR, LinearLR + SequentialLR; BatchNorm1d, LayerNorm).
+rnnlib.js: the RNN, LSTM and GRU cells (PyTorch's equations and gate order), backpropagation through
+time, global-norm clipping and Adam match torch.nn.RNN / LSTM / GRU, torch.nn.utils.clip_grad_norm_ and
+torch.optim.Adam: loss, every gradient, the gradient reaching each hidden state and the weights after
+three Adam steps agree to about 1e-15 (one-hot and dense inputs).
+bptt.js: the "remember the first symbol" task of the RNN notebook, trained with rnnlib.js.
+charrnn.js: a character-level language model trained in the browser with rnnlib.js. Its interface idea
+comes from Andrej Karpathy's RecurrentJS character demo (https://cs.stanford.edu/people/karpathy/recurrentjs/)
+and the LSTMVis hidden-state views of Strobelt, Gehrmann, Pfister and Rush (https://lstm.seas.harvard.edu/);
+no code, text or graphics were taken from either.
+birnn.js: fill-in-the-blank with left-to-right, right-to-left and bidirectional GRUs (rnnlib.js); the
+bidirectional network's loss and gradients match torch.nn.GRU(bidirectional=True) + nn.Linear.
+models/birnn/: the same four networks trained by the Studio in PyTorch (demo-builds/make_birnn_models.py,
+the same code as the bidirectional-RNN notebook) and saved after 275, 2,750 and 12,000 batches of 64 windows; settings and
+held-out accuracies are in birnn.json.
+mlplib.js: fully connected layers, binary cross-entropy and Adam; gradients, losses and weights after
+three Adam steps match PyTorch (nn.Linear, nn.BCELoss, torch.optim.Adam) to float32 rounding.
+softmax-digits.png/.js: the first 4,000 training and 1,000 test digits of MNIST (Yann LeCun, Corinna Cortes and
+Christopher J.C. Burges, CC BY-SA 3.0), averaged to 14 x 14 pixels and rounded to 16 grey levels.
+autoenc.js: draw-pad, latent map, interpolation and noise/eraser comparison for the autoencoder notebooks.
+Its interface idea (drag in the latent space and watch the decoder draw) comes from Eric Zhang's
+vae-cnn-mnist demo (https://github.com/ekzhang/vae-cnn-mnist); no code, text or graphics were taken.
+models/autoenc/: ae2.bin, ae32.bin and dae32.bin are autoencoders trained by the Studio
+(demo-builds/make_autoenc_models.py, the same code as the autoencoder notebooks) on MNIST; settings and
+results are in autoenc.json. mnist-test2000*.bin and mnist-train6000.bin are 2,000 test and 6,000 training
+digits of MNIST (Yann LeCun and Corinna Cortes, http://yann.lecun.com/exdb/mnist/, CC BY-SA 3.0),
+stored as raw bytes; no other change.
+data/timemachine.txt: "The Time Machine" by H. G. Wells (public domain), the copy distributed by
+Dive into Deep Learning (http://d2l-data.s3-accelerate.amazonaws.com/timemachine.txt), unmodified.
+data/verne.txt: an excerpt of Jules Verne (public domain), the copy used by the TensorFlow.js
+lstm-text-generation example (https://storage.googleapis.com/tfjs-examples/lstm-text-generation/data/t1.verne.txt), unmodified.
+convgrad.js: input and kernel gradients match PyTorch's autograd through F.conv2d for 293
+random settings of size, kernel, stride, padding and upstream gradient.
+The interface idea of autodiff.html (a formula drawn as a graph, stepped forward and backward)
+comes from Sean Chen's interactive-computational-graph (https://github.com/sc420/interactive-computational-graph),
+and the idea of netlab.html's initialisation view from the deeplearning.ai note "Initializing
+neural networks" (https://www.deeplearning.ai/ai-notes/initialization/); neither states a
+licence, and no code, text or graphics were taken from them.
+
+Hosting: the files of "Studio autoencoders (2- and 32-number codes, denoising) + MNIST samples" are served from the Studio's model site at /lab01-assets-1/studio-2d/models/autoenc/ (repository junqi-guo/lab01-assets-1), unchanged and under the licences above.
+
+Hosting: the files of "Studio fill-the-blank networks (left, right, both)" are served from the Studio's model site at /lab01-assets-1/studio-2d/models/birnn/ (repository junqi-guo/lab01-assets-1), unchanged and under the licences above.
+
+Hosting: the files of "Text corpora: The Time Machine, Jules Verne excerpt" are served from the Studio's model site at /lab01-assets-1/studio-2d/data/ (repository junqi-guo/lab01-assets-1), unchanged and under the licences above.
+
+Hosting: the files of "Fashion-MNIST subset for the CNN arena (12,000 train + 2,000 test)" are served from the Studio's model site at /lab01-assets-1/studio-2d/fashion/ (repository junqi-guo/lab01-assets-1), unchanged and under the licences above.
